@@ -1,3 +1,3 @@
-# Installing GalSim: the modular galaxy image simulation toolkit
+# Installing GalSim
 
 TODO: Put stuff in here!
