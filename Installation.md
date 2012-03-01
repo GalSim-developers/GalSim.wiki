@@ -99,7 +99,7 @@ version of Python; see below).
 followed by
 
 **./b2 link=shared**
-**./b2 --prefix=_INSTALL_DIR_ link=shared install**
+**./b2 --prefix=_INSTALL_DIR_   link=shared install**
 (if you are installing to a system directory, the second needs to be run as
  root, of course ./b2...)
 
@@ -130,30 +130,30 @@ script (defaults in [] brackets):
 TODO: Add Windows checks??
 
 
-vi) CFITSIO
+### vi) CFITSIO
 
 Install CFITSIO.
 
-#TODO: Remove this once we handle all FITS i/o in python. But for now, we do need it.
+TODO: Remove this once we handle all FITS i/o in python. But for now, we do need it.
 
 
 ## 2. Installing the galsim Python package
 
 From the GalSim base directory (in which this INSTALL file is found) type
 
-scons
+**scons**
 
 If everything above was installed, you *might* be lucky enough to have this work first time.
 Otherwise, you may have to tell SCons where to find some of those libraries. There are quite a few
 options that you can use to tell SCons where to look, as well as other things about the build
 process. To see a list of options you can pass to SCons, type
 
-scons -h
+**scons -h**
 
 (See also section 5 below.)
 For example, to specify where your TMV library is located, you can type
 
-scons TMV_DIR=_mylibdir_
+**scons TMV_DIR=_mylibdir_**
 
 where _mylibdir_ would be the same as the PREFIX you specified when installing TMV. i.e. The TMV
 library and include files are installed in _mylibdir_/lib and _mylibdir_/include.
@@ -161,7 +161,7 @@ library and include files are installed in _mylibdir_/lib and _mylibdir_/include
 Another common option is CXX=_c++compiler_. So to compile with icpc rather than the default g++,
 type
 
-scons CXX=icpc
+**scons CXX=icpc**
 
 One nice feature of SCons is that once you have specified a parameter, it will save that value for
 future builds in the file gs_scons.conf, so once you have the build process working, for later
@@ -176,13 +176,13 @@ you are initally setting things up. For example, you might recompile the boost l
 different compiler or python version. In this case, you can tell SCons not to cache the results
 of previous library tests with
 
-scons CACHE_LIB=false
+**scons CACHE_LIB=false**
 
 Once everything is working, you can set it back to true. Sometimes (rarely) this won't be
 sufficient, and you might need to completely blow away everything scons knows about what it has
 tried to build previously. You can do this with
 
-/bin/rm -rf .scon*
+**/bin/rm -rf .scon***
 
 This will force SCons to recheck and recompile everything from scratch.
 
@@ -193,15 +193,17 @@ TODO: Windows?
 Once you have a successful build, you can install the GalSim library, python modules, and header
 files into standard locations (like /usr/local and your Python site-packages directory) with
 
-scons install
+**scons install**
+
 or
-sudo scons install
+
+**sudo scons install**
 
 If you want to install into a different location, the prefix for the library and header files can
 be specified with PREFIX=_installdir_, and the location for the python modules can be specified
 with PYPREFIX=_pythondir_. So the command would be
 
-scons install PREFIX=_installdir_ PYPREFIX=_pythondir_
+**scons install PREFIX=_installdir_ PYPREFIX=_pythondir_**
 
 The installed files are removed with the command
 
