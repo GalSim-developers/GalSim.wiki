@@ -246,14 +246,14 @@ This should compile the test suite and run it.
 
 ## 4. Platform-specific notes
 
-i) Linux
+### i) Linux
 
 The vast majority of Linux distributions provide installable packages for most of our dependencies.
 In may cases, however, it is also necessary to install "-devel" or "-dev" packages (e.g. python-dev
 or libboost-dev on Debian-derivatives).
 
 
-ii) Mac OSX (TODO: Expand this, maybe move it to a Wiki FAQ)
+### ii) Mac OSX (_TODO: Expand this, maybe move it to a Wiki FAQ_)
 
 a) Use of Fink -- the fink (http://www.finkproject.org) package management software is popular with
 Mac users. Once it is installed, many of the library dependencies of GalSim can be added simply by
