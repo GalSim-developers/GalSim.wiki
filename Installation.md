@@ -300,31 +300,37 @@ You can list these options from the command line with
 
   **scons -h**
 
-Basic flags about the C++ compilation:
+### Basic flags about the C++ compilation:
 
   CXX=g++ specifies which C++ compiler to use.
+
   FLAGS='' specifies the basic flags to pass to the compiler.
            The default behavior is to automatically choose good flags to use according
 to which kind of compiler you are using. This option overrides that and
 lets you specify exactly what flags to use.
+
   EXTRA_FLAGS='' specifies some extra flags that you want to use in addition to
            the defaults that SCons determines on its own. Unlike the above option,
 this doesn't override the defaults, it just adds to them.
+
   DEBUG=true specifies whether to keep the debugging assert statements in the compiled
            library code. They aren't much of a performance hit, so it is generally worth
 keeping them in, but if you need to squeeze out every last bit of performance,
 you can set this to false.
+
   WARN=false specifies whether to add warning compiler flags such as -Wall.
            Developers should set this to true and fix everything that comes up as a warning
 (on both g++ and icpc). However, end users can leave it as false in case their
 compiler is a stickler for something that didn't get caught in development.
-#TODO: Move this prescription that developers should set it to true somewhere
-else. Maybe in the credo.txt file?
+_TODO: Move this prescription that developers should set it to true somewhere_
+_else. Maybe in the credo.txt file?_
+
   WITH_OPENMP=true specifies whether to use OpenMP to parallelize some parts of the code.
 
-Flags about where to install the library and modules:
+### Flags about where to install the library and modules:
 
   PREFIX=/usr/local specifies where to install the library when running scons install.
+
   PYPREFIX=[your python dir]/site-packages specifies where to install the Python
            modules when running scons install.
 
@@ -332,14 +338,19 @@ Flags that specify where to look for external libraries:
 
   TMV_DIR='' specifies the location of TMV if it is not in a standard location.
            This should be the same value as you used for PREFIX when installing TMV.
+
   TMV_LINK='' specifies the location of the tmv-link file. Normally, this is in
            TMV_DIR/share, but if not, you can specify the correct location here.
+
   FFTW_DIR='' specifies the root location of FFTW. The header files should be in
            FFTW_DIR/include and the library files in FFTW_DIR/lib.
+
   CFITSIO_DIR='' specifies the root location of CFITSIO The header files should be in
            CFITSIO_DIR/include and the library files in CFITSIO_DIR/lib.
+
   BOOST_DIR='' specifies the root location of BOOST The header files should be in
            BOOST_DIR/include/boost and the library files in BOOST_DIR/lib.
+
   EXTRA_INCLUDE_PATH='' specifies extra directories in which to search for
            header files in addition to the standard locations such as /usr/include and
            /usr/local/include and the ones derived from the above options.
@@ -347,41 +358,50 @@ Sometimes the above options don't quite work, so you may need to specify
 other locations, which is what this option is for. These directories are
 specified as -I flags to the compiler. If you are giving multiple directories,
 they should be separated by colons.
+
   EXTRA_LIB_PATH='' specifies extra directories in which to search for libraries
            in addition to the standard locations such as /usr/lib and /usr/local/lib.
 These directories are specified as -L flags to the linker. If you are giving
            multiple directories, they should be separated by colons.
+
   EXTRA_PATH='' specifies directories in which to search for executables (notably the
            compiler, although you can also just give the full path in the CXX parameter)
 in addition to the standard locations such as /usr/bin and /usr/local/bin.
 If you are giving multiple directories, they should be separated by colons.
+
   IMPORT_PATHS=false specifies whether to import extra path directories from the
            environment variables: PATH, C_INCLUDE_PATH, LD_LIBRARY_PATH and LIBRARY_PATH.
 If you have a complicated setup in which you use these environment variables to
 control everything, this can be an easy way to let SCons know about these
 locations.
+
   IMPORT_ENV=true specifies whether to import the entire environment from the calling
            shell. The default is for SCons to use the same environment as the shell from
 which it is called. However, sometimes it can be useful to start with a clean
 environment and manually add paths for various things, in which case you would
 want to set this to false.
+
   EXTRA_LIBS='' specifies libraries to use in addition to what SCons finds on
            its own. This might be useful if you have a non-standard name for one of
 the external libraries. e.g. If you want to use the Intel MKL library for
 the fftw3 library, SCons won't automatically try that, so you could add those
 libraries here. If there is more than one, they should be quoted with
 spaces between the different libraries. e.g.
+
 EXTRA_LIBS = "mkl_intel mkl_intel_thread mkl_core"
 
-Miscellaneous flags:
+### Miscellaneous flags:
 
   CACHE_LIB=true specifies whether to cache the results of the library checks
            While you are working one getting the prerequisites installed properly, it can
 be useful to set this to false to force SCons to redo all of its library checks
 each time. Once you have a successful build, you should set it back to true
 so that later builds can skip those checks.
+
   WITH_PROF=false specifies whether to use the compiler flag -pg to include profiling
            info for gprof.
+
   MEM_TEST=false specifies whether to test the code for memory leaks.
+
   TMV_DEBUG=false specifies whether to turn on extra (slower) debugging statements
            within the TMV library.
