@@ -1,10 +1,6 @@
 # Installing GalSim
 
-Here are some notes on the installation of the GalSim toolkit, which uses SCons as its primary build
-system. Currently, these notes are aimed at GalSim developers: they may need to be tightened up for
-public consumption!  These notes are currently based on the contents of the INSTALL file in the
-base directory of the GalSim repository, but will hopefully grow to take advantage of the full
-set of functions available to a Wiki as time goes on.
+Here are some notes on the installation of the GalSim toolkit, which uses SCons as its primary build system. Currently, these notes are aimed at GalSim developers: they may need to be tightened up for public consumption!  These notes are currently based on the contents of the INSTALL file in the base directory of the GalSim repository, but will hopefully grow to take advantage of the full set of functions available to a Wiki as time goes on.
 
 For info regarding SCons usage (once installed, see below) you can type
 
@@ -13,21 +9,24 @@ scons --help
 or see http://www.scons.org/documentation.php
 
 Table of Contents:
+
 1. Libraries/software required before building
+
 2. Installing the galsim Python package
+
 3. Installing example executables
+
 4. Platform-specific notes
+
 5. More SCons options
 
 ## 1. Libraries/software required before building
 
-i) SCons (http://www.scons.org)
+### i) SCons (http://www.scons.org)
 
-This build system manager needs to be installed, as it is used by the GalSim installation process.
-Versions 2.0 and 2.1 get reasonable testing, but it should also work with 1.x versions. Check
-if it is installed, and if so which version, by typing
+This build system manager needs to be installed, as it is used by the GalSim installation process.  Versions 2.0 and 2.1 get reasonable testing, but it should also work with 1.x versions. Check  if it is installed, and if so which version, by typing
 
-scons --version
+**scons --version**
 
 See Section 4 of this document (platform-specific notes) for some easy-to-install sources of the
 SCons software.
@@ -36,8 +35,7 @@ SCons itself is written in Python, and running "scons" invokes a Python interpre
 be configured to build against the same Python that is being used to run SCons. Making sure that
 matches the Python you'd like to use can help you avoid a lot of problems later on.
 
-
-ii) Python (with Numpy and Pyfits modules installed)
+### ii) Python (with Numpy and Pyfits modules installed)
 
 The heart of this code is the Python package galsim and its associated modules. So you need Python
 (#TODO: Make a decision about versions).
