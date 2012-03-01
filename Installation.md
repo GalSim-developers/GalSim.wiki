@@ -35,18 +35,20 @@ SCons itself is written in Python, and running "scons" invokes a Python interpre
 be configured to build against the same Python that is being used to run SCons. Making sure that
 matches the Python you'd like to use can help you avoid a lot of problems later on.
 
+
 ### ii) Python (with Numpy and Pyfits modules installed)
 
 The heart of this code is the Python package galsim and its associated modules. So you need Python
-(#TODO: Make a decision about versions).
+(TODO: Make a decision about versions).
 
 The galsim package will also assume that the Numpy (http://numpy.scipy.org) module and the
 astronomical FITS file format input/output module Pyfits
 (http://www.stsci.edu/institute/software_hardware/pyfits) are installed onto your Python system so
 that they can both be imported by
 
-import numpy
-import pyfits
+**import numpy**
+
+**import pyfits**
 
 You can test this by loading up the Python interpreter for the version of python you'll be using
 with the GalSim toolkit, and typing the two import commands above. If you get no warning message,
@@ -61,19 +63,19 @@ the Boost libraries (see 1.v, below). See Section 4 of this document for some su
 getting Python, numpy, pyfits and Boost all working well together on your specfic system.
 
 
-iii) FFTW (http://www.fftw.org)
+### iii) FFTW (http://www.fftw.org)
 
 These Fast Fourier Transform libraries must be installed; see Section 4 for some suggestions about
 installing this on your platform.
 
 
-iv) TMV (http://code.google.com/p/tmv-cpp/)
+### iv) TMV (http://code.google.com/p/tmv-cpp/)
 
 GalSim uses the TMV library for its linear algebra routines. You should download it from the
 above site and follow the instructions in its INSTALL file for how to install it. Usually it
 just requires the command
 
-scons install PREFIX=<installdir>
+**scons install PREFIX=<installdir>**
 
 but there are additional options you might consider, so you should read its INSTALL file for full
 details (also note, you may not need to specify the installation directory if you are comfortable
@@ -81,7 +83,7 @@ with the default that is noted in the scons INSTALL file). Note: if you are tryi
 a system directory then you need to use sudo, i.e. sudo scons install PREFIX=<installdir>
 
 
-v) Boost C++ (http://www.boost.org)
+### v) Boost C++ (http://www.boost.org)
 
 GalSim makes use of some of the Boost C++ libraries, and Boost must be installed. It is
 particularly important that your installed Boost library links to the version of Python you will
@@ -89,15 +91,15 @@ be running the galsim package from, and on which you have installed Numpy and Py
 above). Boost can be downloaded from the above website, and must be installed per the (rather
 limited) instructions there, which essentially amount to using a command
 
-./bootstrap.sh
+**./bootstrap.sh**
 
 (Additional to bootstrap.sh options may be necessary to ensure Boost is built against the correct
 version of Python; see below).
 
 followed by
 
-./b2 link=shared
-./b2 --prefix=<INSTALL_DIR> link=shared install
+**./b2 link=shared**
+**./b2 --prefix=<INSTALL_DIR> link=shared install**
 (if you are installing to a system directory, the second needs to be run as
  root, of course ./b2...)
 
@@ -112,19 +114,19 @@ installing these two seems like the best bet for now.
 Once you have installed Boost, you can check that it links to the version of python that will be
 used for GalSim and on which you have installed Numpy and Pyfits by typing
 
-ldd <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.so (on Linux)
-otool -L <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.dylib (on OSX)
+**ldd <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.so** (on Linux)
+**otool -L <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.dylib** (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced
 to use a different version by specifying the following options to the ./bootstrap.sh installation
 script (defaults in [] brackets):
 
-  --with-python=PYTHON specify the Python executable [python]
-  --with-python-root=DIR specify the root of the Python installation
+  **--with-python=PYTHON** specify the Python executable [python]
+  **--with-python-root=DIR** specify the root of the Python installation
                             [automatically detected, but some users have found they have to
                             force it to use a specific one because it detected the wrong one]
 
-#TODO: Add Windows checks??
+TODO: Add Windows checks??
 
 
 vi) CFITSIO
