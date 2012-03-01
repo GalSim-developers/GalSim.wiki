@@ -4,7 +4,7 @@ Here are some notes on the installation of the GalSim toolkit, which uses SCons 
 
 For info regarding SCons usage (once installed, see below) you can type
 
-scons --help
+  **scons --help**
 
 or see http://www.scons.org/documentation.php
 
@@ -20,13 +20,14 @@ Table of Contents:
 
 5. More SCons options
 
+
 ## 1. Libraries/software required before building
 
 ### i) SCons (http://www.scons.org)
 
 This build system manager needs to be installed, as it is used by the GalSim installation process.  Versions 2.0 and 2.1 get reasonable testing, but it should also work with 1.x versions. Check  if it is installed, and if so which version, by typing
 
-**scons --version**
+  **scons --version**
 
 See Section 4 of this document (platform-specific notes) for some easy-to-install sources of the
 SCons software.
@@ -39,16 +40,16 @@ matches the Python you'd like to use can help you avoid a lot of problems later 
 ### ii) Python (with Numpy and Pyfits modules installed)
 
 The heart of this code is the Python package galsim and its associated modules. So you need Python
-(TODO: Make a decision about versions).
+_(TODO: Make a decision about versions)_.
 
 The galsim package will also assume that the Numpy (http://numpy.scipy.org) module and the
 astronomical FITS file format input/output module Pyfits
 (http://www.stsci.edu/institute/software_hardware/pyfits) are installed onto your Python system so
 that they can both be imported by
 
-**import numpy**
+  **import numpy**
 
-**import pyfits**
+  **import pyfits**
 
 You can test this by loading up the Python interpreter for the version of python you'll be using
 with the GalSim toolkit, and typing the two import commands above. If you get no warning message,
@@ -75,7 +76,7 @@ GalSim uses the TMV library for its linear algebra routines. You should download
 above site and follow the instructions in its INSTALL file for how to install it. Usually it
 just requires the command
 
-**scons install PREFIX=_installdir_**
+  **scons install PREFIX=_installdir_**
 
 but there are additional options you might consider, so you should read its INSTALL file for full
 details (also note, you may not need to specify the installation directory if you are comfortable
@@ -91,15 +92,15 @@ be running the galsim package from, and on which you have installed Numpy and Py
 above). Boost can be downloaded from the above website, and must be installed per the (rather
 limited) instructions there, which essentially amount to using a command
 
-**./bootstrap.sh**
+  **./bootstrap.sh**
 
 (Additional to bootstrap.sh options may be necessary to ensure Boost is built against the correct
 version of Python; see below).
 
 followed by
 
-**./b2 link=shared**
-**./b2 --prefix=_INSTALL_DIR_   link=shared install**
+  **./b2 link=shared**
+  **./b2 --prefix=_INSTALL_DIR_   link=shared install**
 (if you are installing to a system directory, the second needs to be run as
  root, of course ./b2...)
 
@@ -114,9 +115,9 @@ installing these two seems like the best bet for now.
 Once you have installed Boost, you can check that it links to the version of python that will be
 used for GalSim and on which you have installed Numpy and Pyfits by typing
 
-**ldd _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.so** (on Linux)
+  **ldd _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.so** (on Linux)
 
-**otool -L _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
+  **otool -L _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced
 to use a different version by specifying the following options to the ./bootstrap.sh installation
@@ -127,33 +128,33 @@ script (defaults in [] brackets):
                             [automatically detected, but some users have found they have to
                             force it to use a specific one because it detected the wrong one]
 
-TODO: Add Windows checks??
+_TODO: Add Windows checks??_
 
 
 ### vi) CFITSIO
 
 Install CFITSIO.
 
-TODO: Remove this once we handle all FITS i/o in python. But for now, we do need it.
+_TODO: Remove this once we handle all FITS i/o in python. But for now, we do need it._
 
 
 ## 2. Installing the galsim Python package
 
 From the GalSim base directory (in which this INSTALL file is found) type
 
-**scons**
+  **scons**
 
 If everything above was installed, you *might* be lucky enough to have this work first time.
 Otherwise, you may have to tell SCons where to find some of those libraries. There are quite a few
 options that you can use to tell SCons where to look, as well as other things about the build
 process. To see a list of options you can pass to SCons, type
 
-**scons -h**
+  **scons -h**
 
 (See also section 5 below.)
 For example, to specify where your TMV library is located, you can type
 
-**scons TMV_DIR=_mylibdir_**
+  **scons TMV_DIR=_mylibdir_**
 
 where _mylibdir_ would be the same as the PREFIX you specified when installing TMV. i.e. The TMV
 library and include files are installed in _mylibdir_/lib and _mylibdir_/include.
@@ -161,7 +162,7 @@ library and include files are installed in _mylibdir_/lib and _mylibdir_/include
 Another common option is CXX=_c++compiler_. So to compile with icpc rather than the default g++,
 type
 
-**scons CXX=icpc**
+  **scons CXX=icpc**
 
 One nice feature of SCons is that once you have specified a parameter, it will save that value for
 future builds in the file gs_scons.conf, so once you have the build process working, for later
@@ -176,42 +177,42 @@ you are initally setting things up. For example, you might recompile the boost l
 different compiler or python version. In this case, you can tell SCons not to cache the results
 of previous library tests with
 
-**scons CACHE_LIB=false**
+  **scons CACHE_LIB=false**
 
 Once everything is working, you can set it back to true. Sometimes (rarely) this won't be
 sufficient, and you might need to completely blow away everything scons knows about what it has
 tried to build previously. You can do this with
 
-**/bin/rm -rf .scon***
+  **/bin/rm -rf .scon***
 
 This will force SCons to recheck and recompile everything from scratch.
 
-TODO: Add more here... perhaps link to Wiki FAQs?
+_TODO: Add more here... perhaps link to Wiki FAQs?_
 
-TODO: Windows?
+_TODO: Windows?_
 
 Once you have a successful build, you can install the GalSim library, python modules, and header
 files into standard locations (like /usr/local and your Python site-packages directory) with
 
-**scons install**
+  **scons install**
 
 or
 
-**sudo scons install**
+  **sudo scons install**
 
 If you want to install into a different location, the prefix for the library and header files can
 be specified with PREFIX=_installdir_, and the location for the python modules can be specified
 with PYPREFIX=_pythondir_. So the command would be
 
-**scons install PREFIX=_installdir_ PYPREFIX=_pythondir_**
+  **scons install PREFIX=_installdir_ PYPREFIX=_pythondir_**
 
 The installed files are removed with the command
 
-scons uninstall
+  **scons uninstall**
 
 Finally, to clean all compiled objects from the GalSim directory, you can use
 
-scons -c
+  **scons -c**
 
 This is rather like a "make clean" command.
 
@@ -224,21 +225,21 @@ development particularly outside the python layer.
 
 These can be built by typing
 
-scons examples
+  **scons examples**
 
 The executables will then be visible in GalSim/bin/. If you wish to install them to some other
 directory (e.g. one visible to $PATH) then this can be done by
 
-scons install examples PREFIX=_installdir_
+  **scons install examples PREFIX=_installdir_**
 
 where _installdir_ is the directory you wish to install to (default if unset is /usr/local). These
 changes can be reversed using
 
-scons uninstall examples
+  **scons uninstall examples**
 
 We don't have any test programs yet, but once we do, they will be built and run by typing
 
-scons tests
+  **scons tests**
 
 This should compile the test suite and run it.
 
@@ -258,11 +259,11 @@ a) Use of Fink -- the fink (http://www.finkproject.org) package management softw
 Mac users. Once it is installed, many of the library dependencies of GalSim can be added simply by
 commands such as
 
-**fink install cfitsio**
+  **fink install cfitsio**
 
-**fink install fftw**
+  **fink install fftw**
 
-**fink install scons**
+  **fink install scons**
 
 TMV may soon be added to the list of fink packages, which would make GalSim installation even
 easier. However, there is a slight caveat regarding the use of fink-installed Boost C++ and the
@@ -281,8 +282,8 @@ Boost C++ library. For GalSim to work, it needs to be.
 The solution is then to install Boost C++ manually, which luckily is relatively straightforward.
 This can be done by following the instructions of Section 1.v), above.
 
-(#TODO: This maybe is not even truly a Mac-only issue, as EPD is also available for Linux and
-Windows...)
+(_TODO: This maybe is not even truly a Mac-only issue, as EPD is also available for Linux and_
+_Windows..._)
 
 
 ## 5. More SCons options
@@ -292,12 +293,12 @@ The options are listed with their default value. You change them simply by speci
 value on the command line.
 For example:
 
-  scons CXX=icpc TMV_DIR=~
+  **scons CXX=icpc TMV_DIR=~**
 
 (Unlike autotools, SCons correctly expands ~ to your home directory.)
 You can list these options from the command line with
 
-  scons -h
+  **scons -h**
 
 Basic flags about the C++ compilation:
 
