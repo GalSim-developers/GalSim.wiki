@@ -75,7 +75,7 @@ GalSim uses the TMV library for its linear algebra routines. You should download
 above site and follow the instructions in its INSTALL file for how to install it. Usually it
 just requires the command
 
-**scons install PREFIX=<installdir>**
+**scons install PREFIX=_installdir_**
 
 but there are additional options you might consider, so you should read its INSTALL file for full
 details (also note, you may not need to specify the installation directory if you are comfortable
@@ -99,7 +99,7 @@ version of Python; see below).
 followed by
 
 **./b2 link=shared**
-**./b2 --prefix=<INSTALL_DIR> link=shared install**
+**./b2 --prefix=_INSTALL_DIR_ link=shared install**
 (if you are installing to a system directory, the second needs to be run as
  root, of course ./b2...)
 
@@ -114,15 +114,16 @@ installing these two seems like the best bet for now.
 Once you have installed Boost, you can check that it links to the version of python that will be
 used for GalSim and on which you have installed Numpy and Pyfits by typing
 
-**ldd <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.so** (on Linux)
-**otool -L <YOUR_BOOST_LIB_LOCATION>/libboost_python<POSSIBLE_SUFFFIX>.dylib** (on OSX)
+**ldd _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.so** (on Linux)
+
+**otool -L _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced
 to use a different version by specifying the following options to the ./bootstrap.sh installation
 script (defaults in [] brackets):
 
-  **--with-python=PYTHON** specify the Python executable [python]
-  **--with-python-root=DIR** specify the root of the Python installation
+  **--with-python=_PYTHON_** specify the Python executable [python]
+  **--with-python-root=_DIR_** specify the root of the Python installation
                             [automatically detected, but some users have found they have to
                             force it to use a specific one because it detected the wrong one]
 
@@ -152,12 +153,12 @@ scons -h
 (See also section 5 below.)
 For example, to specify where your TMV library is located, you can type
 
-scons TMV_DIR=<mylibdir>
+scons TMV_DIR=_mylibdir_
 
-where <mylibdir> would be the same as the PREFIX you specified when installing TMV. i.e. The TMV
-library and include files are installed in <mylibdir>/lib and <mylibdir>/include.
+where _mylibdir_ would be the same as the PREFIX you specified when installing TMV. i.e. The TMV
+library and include files are installed in _mylibdir_/lib and _mylibdir_/include.
 
-Another common option is CXX=<c++compiler>. So to compile with icpc rather than the default g++,
+Another common option is CXX=_c++compiler_. So to compile with icpc rather than the default g++,
 type
 
 scons CXX=icpc
@@ -185,8 +186,9 @@ tried to build previously. You can do this with
 
 This will force SCons to recheck and recompile everything from scratch.
 
-#TODO: Add more here... perhaps link to Wiki FAQs?
-#TODO: Windows?
+TODO: Add more here... perhaps link to Wiki FAQs?
+
+TODO: Windows?
 
 Once you have a successful build, you can install the GalSim library, python modules, and header
 files into standard locations (like /usr/local and your Python site-packages directory) with
@@ -196,10 +198,10 @@ or
 sudo scons install
 
 If you want to install into a different location, the prefix for the library and header files can
-be specified with PREFIX=<installdir>, and the location for the python modules can be specified
-with PYPREFIX=<pythondir>. So the command would be
+be specified with PREFIX=_installdir_, and the location for the python modules can be specified
+with PYPREFIX=_pythondir_. So the command would be
 
-scons install PREFIX=<installdir> PYPREFIX=<pythondir>
+scons install PREFIX=_installdir_ PYPREFIX=_pythondir_
 
 The installed files are removed with the command
 
@@ -225,9 +227,9 @@ scons examples
 The executables will then be visible in GalSim/bin/. If you wish to install them to some other
 directory (e.g. one visible to $PATH) then this can be done by
 
-scons install examples PREFIX=<installdir>
+scons install examples PREFIX=_installdir_
 
-where <installdir> is the directory you wish to install to (default if unset is /usr/local). These
+where _installdir_ is the directory you wish to install to (default if unset is /usr/local). These
 changes can be reversed using
 
 scons uninstall examples
@@ -248,15 +250,17 @@ In may cases, however, it is also necessary to install "-devel" or "-dev" packag
 or libboost-dev on Debian-derivatives).
 
 
-ii) Mac OSX (#TODO: Expand this, maybe move it to a Wiki FAQ)
+ii) Mac OSX (TODO: Expand this, maybe move it to a Wiki FAQ)
 
 a) Use of Fink -- the fink (http://www.finkproject.org) package management software is popular with
 Mac users. Once it is installed, many of the library dependencies of GalSim can be added simply by
 commands such as
 
-fink install cfitsio
-fink install fftw
-fink install scons
+**fink install cfitsio**
+
+**fink install fftw**
+
+**fink install scons**
 
 TMV may soon be added to the list of fink packages, which would make GalSim installation even
 easier. However, there is a slight caveat regarding the use of fink-installed Boost C++ and the
