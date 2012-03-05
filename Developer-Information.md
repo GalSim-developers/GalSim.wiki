@@ -1,0 +1,8 @@
+This is a page where we're collecting useful links and information for GalSim developers.
+
+
+[System-wide GalSim tasks document](http://dl.dropbox.com/u/495780/GalSim/code_tasks_systemwide.pdf)
+
+[Code module GalSim tasks document](http://dl.dropbox.com/u/495780/GalSim/code_tasks_modules.pdf)
+
+[Inputs for GalSim tasks document](http://dl.dropbox.com/u/495780/GalSim/code_tasks_inputs.pdf)
