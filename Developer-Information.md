@@ -1,6 +1,8 @@
 This is a page where we're collecting useful links and information for GalSim developers.
 
 # Documents describing tasks for GalSim developers
+Barney and Rachel have put together draft documents describing the main tasks that need to be addressed in the GalSim project, and split these into three broad topics:
+
 [System-wide GalSim tasks document](http://dl.dropbox.com/u/495780/GalSim/code_tasks_systemwide.pdf)
 
 [Code module GalSim tasks document](http://dl.dropbox.com/u/495780/GalSim/code_tasks_modules.pdf)
