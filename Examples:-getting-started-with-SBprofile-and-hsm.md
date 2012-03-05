@@ -1,0 +1,56 @@
+This page includes a short guide for people who want some examples of proper use for the example codes that come with SBProfile (sbdraw) and the HSM shapes code (meas_moments and meas_shape).  It assumes you've built the code and have executables sbdraw, meas_moments, and meas_shape.
+
+Let's say I want to play with an example case corresponding to a Sersic profile with n=2, with half-light radius of 2 units and a pixel scale of 0.2 units, which has been sheared by (0.2, 0.2).  To generate this test case, use the command
+
+sbdraw "sersic 2 2 S 0.2 0.2" test1.fits 0.2
+
+Here, the 2=sersic index, the next 2=half-light radius, the "S 0.2 0.2" tells sbdraw that you want to shear by 0.2, 0.2, the output file is test1.fits, and the final 0.2 indicates the pixel scale.  Note that we have only made a sersic profile and sampled it at the 0.2 pixel scale, we did not actually convolve with a pixel response.  Thus, if we measure its adaptive moments using
+
+meas_moments test1.fits 10
+
+the result is
+
+0     15.031979     10.016481      2.503942      0.200232      0.199928 088       5.765417     87.000000     87.000000
+
+The 0 indicates a successful measurement of adaptive moments.  The next 3 numbers are Mxx, Myy, Mxy.  The following 2 numbers are (e1, e2) = (0.200232, 0.199928).  The 088 is the number of iterations needed, the 5.765417 gives a measure of the flux, and the (87, 87) is the centroid.  The key thing to note here is that since adaptive moments do not take into account pixel response, and the image was generated without a pixel response, the resulting ellipticity is within a few x 10^{-4} of the one we expect from sbdraw.
+
+If I want to include the pixel response function, then I can say
+
+sbdraw "(sersic 2 2 S 0.2 0.2) * box 0.2" test2.fits 0.2
+
+The "* box 0.2" tells sbdraw to convolve the sersic profile with a box with scale length 0.2, the same as our pixel scale.  If I measure the moments of the result, using
+
+meas_moments test2.fits 10
+
+then the result has an ellipticity of (0.198, 0.198), slightly rounder than the true ellipticity because the pixel response effectively has a slight rounding effect.   Now let's say I want a Gaussian PSF with sigma=0.4, and want to carry out PSF correction.  I first make the PSF-convolved galaxy image:
+
+sbdraw "(sersic 2 2 S 0.2 0.2) * (gauss 0.4) * box 0.2" test3.fits 0.2
+
+and the PSF image:
+
+sbdraw "(gauss 0.4) * box 0.2" testpsf3.fits 0.2
+
+which I then run through the regaussianization code:
+
+meas_shape test3.fits testpsf3.fits 100 100 0.01 REGAUSS 0.0
+
+with the following result:
+
+0   0.200071745   0.200076634 e   1.000000000   0.861709176   0.116502864   5.366167313  18.948368543
+
+The 0 indicates a successful measurement, the PSF-corrected galaxy shape is (0.200071745, 0.200076634) which is quite close to the real value of (0.2, 0.2).  (The "e" says that this shape measurement method returns an ellipticity, not a shear.)  The resolution factor of 0.8617 means that this galaxy is quite well-resolved, which is visually apparent from the image.  We could also run KSB using
+
+meas_shape test3.fits testpsf3.fits 100 100 0.01 KSB 0.0
+
+and the result is:
+
+0   0.103491021   0.103493198 g   1.000000000   0.856951815   0.143633751   5.343105760  15.388128250
+
+For KSB, the "g" indicates that the shape measurement method is telling us a shear, which is 0.10349 per component.
+
+The PSF correction is quite important despite the fact that the galaxy is fairly well-resolved.  We can see this if we measure the adaptive moments of test3.fits:
+
+meas_moments test3.fits 10
+
+tells me that the shape of the PSF-convolved galaxy is (0.1568, 0.1568).
+
