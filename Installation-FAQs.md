@@ -11,7 +11,7 @@ Type **scons -c** at prompt.
 
 ### Scons is not finding some of my include files for the various libraries.  What can I do about that?
 
-For now, per Mike's response to issue #16, you can put an extra argument for scons, e.g. 
+This is a known issue for RHEL citsio, but could conceivably come up in other circumstances.  For now, per Mike's response to issue #16, you can put an extra argument for scons, e.g. 
 
 scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio
 
