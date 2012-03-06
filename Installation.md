@@ -127,10 +127,7 @@ script (defaults in [] brackets):
 
   **--with-python=_PYTHON_** specify the Python executable [python]
 
-  **--with-python-root=_DIR_** specify the root of the Python installation
-
-                            [automatically detected, but some users have found they have to
-                            force it to use a specific one because it detected the wrong one]
+  **--with-python-root=_DIR_** specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
 _TODO: Add Windows checks??_
 
