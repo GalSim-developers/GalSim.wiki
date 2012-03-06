@@ -1,4 +1,4 @@
-Welcome to the GalSim wiki!
+Welcome to the GalSim Wiki!
 
 ## GalSim Install Information
 
