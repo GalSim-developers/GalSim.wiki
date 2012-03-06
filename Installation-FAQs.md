@@ -11,7 +11,7 @@ This is a known issue for RHEL citsio, but could conceivably come up in other ci
 
 Ultimately we will want to fix these issues by changing where scons looks, but this is the quick fix for now.
 
-### I can't build against Boost.Python, what might be wrong?
+### SCons says I can't build against Boost.Python. What might be wrong?
 
 Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
 
