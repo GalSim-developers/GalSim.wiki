@@ -1,9 +1,9 @@
 TODO: Build up better questions, and better answers, over time...
 
-### How do I "make clean" using scons?
+## How do I "make clean" using scons?
 Type **scons -c** at prompt.
 
-### Scons is not finding some of my include files for the various libraries.  What can I do about that?
+## Scons is not finding some of my include files for the various libraries.  What can I do about that?
 
 This is a known issue for RHEL citsio, but could conceivably come up in other circumstances.  For now, per Mike's response to issue #16, you can put an extra argument for scons, e.g. 
 
@@ -11,7 +11,7 @@ This is a known issue for RHEL citsio, but could conceivably come up in other ci
 
 Ultimately we will want to fix these issues by changing where scons looks, but this is the quick fix for now.
 
-### SCons says I can't build against Boost.Python. What might be wrong?
+## SCons says I can't build against Boost.Python. What might be wrong?
 
 Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
 
@@ -25,5 +25,5 @@ If the Python library listed is the one you will be using, all is well. If not, 
 
   **--with-python-root=**_DIR_ specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
-### In Mac OSX, can I use fink to handle all my GalSim library dependencies?
+## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
 TODO: Say something.
