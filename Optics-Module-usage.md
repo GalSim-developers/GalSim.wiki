@@ -1,0 +1,1 @@
+The GalSim optics module is a collection of simple Python commands for generating images of simple, generic PSFs such as come from Telescope optics, modelled with low order aberrations.
