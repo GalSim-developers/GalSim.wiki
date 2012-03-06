@@ -100,7 +100,9 @@ version of Python; see below).
 followed by
 
   **./b2 link=shared**
+
   **./b2 --prefix=_INSTALL_DIR_   link=shared install**
+
 (if you are installing to a system directory, the second needs to be run as
  root, of course ./b2...)
 
@@ -124,7 +126,9 @@ to use a different version by specifying the following options to the ./bootstra
 script (defaults in [] brackets):
 
   **--with-python=_PYTHON_** specify the Python executable [python]
+
   **--with-python-root=_DIR_** specify the root of the Python installation
+
                             [automatically detected, but some users have found they have to
                             force it to use a specific one because it detected the wrong one]
 
