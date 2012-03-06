@@ -119,7 +119,7 @@ used for GalSim and on which you have installed Numpy and Pyfits by typing
 
   **ldd _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.so** (on Linux)
 
-  **otool -L _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
+  **otool -L _YOUR_BOOST_LIB_LOCATION_/libboost\_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced
 to use a different version by specifying the following options to the ./bootstrap.sh installation
@@ -155,7 +155,7 @@ process. To see a list of options you can pass to SCons, type
 (See also section 5 below.)
 For example, to specify where your TMV library is located, you can type
 
-  **scons TMV_DIR=_mylibdir_**
+  **scons TMV\_DIR=_mylibdir_**
 
 where _mylibdir_ would be the same as the PREFIX you specified when installing TMV. i.e. The TMV
 library and include files are installed in _mylibdir_/lib and _mylibdir_/include.
@@ -178,7 +178,7 @@ you are initally setting things up. For example, you might recompile the boost l
 different compiler or python version. In this case, you can tell SCons not to cache the results
 of previous library tests with
 
-  **scons CACHE_LIB=false**
+  **scons CACHE\_LIB=false**
 
 Once everything is working, you can set it back to true. Sometimes (rarely) this won't be
 sufficient, and you might need to completely blow away everything scons knows about what it has
