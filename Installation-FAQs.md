@@ -12,7 +12,18 @@ scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio
 Ultimately we will want to fix these issues by changing where scons looks, but this is the quick fix for now.
 
 ### I can't build against Boost.Python, what might be wrong?
-TODO: Say something, base on info in INSTALL
+
+Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
+
+  **ldd _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.so** (on Linux)
+
+  **otool -L _YOUR_BOOST_LIB_LOCATION_/libboost_python_POSSIBLE_SUFFFIX_.dylib** (on OSX)
+
+If the Python library listed is the one you will be using, all is well. If not, Boost can be forced to use a different version by specifying the following options to the ./bootstrap.sh installation script (defaults in [] brackets):
+
+  **--with-python=_PYTHON_** specify the Python executable [python]
+
+  **--with-python-root=_DIR_** specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
 ### In Mac OSX, can I use fink to handle all my GalSim library dependencies?
 TODO: Say something.
