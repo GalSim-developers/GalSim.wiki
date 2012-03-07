@@ -6,13 +6,13 @@ sbdraw "sersic 2 2 S 0.2 0.2" test1.fits 0.2
 
 Here, the 2=sersic index, the next 2=half-light radius, the "S 0.2 0.2" tells sbdraw that you want to shear by (0.2, 0.2), the output file is test1.fits, and the final 0.2 indicates the pixel scale.  Note that we have only made a sersic profile and sampled it at the 0.2 pixel scale, we did not actually convolve with a pixel response.  Thus, if we measure its adaptive moments using
 
-meas_moments test1.fits 10
+meas_moments test1.fits 
 
 the result is
 
-0     15.031979     10.016481      2.503942      0.200232      0.199928 088       5.765417     87.000000     87.000000
+0     15.031979     10.016481      2.503942      0.200232      0.199928 078       5.765417     87.000000     87.000000
 
-The 0 indicates a successful measurement of adaptive moments.  The next 3 numbers are Mxx, Myy, Mxy.  The following 2 numbers are (e1, e2) = (0.200232, 0.199928).  The 088 is the number of iterations needed, the 5.765417 gives a measure of the flux included in the best-fit elliptical Gaussian, and the (87, 87) is the centroid.  The key thing to note here is that since adaptive moments do not take into account pixel response, and the image was generated without a pixel response, the resulting ellipticity is within a few x 10^{-4} of the one we expect from sbdraw.
+The 0 indicates a successful measurement of adaptive moments.  The next 3 numbers are Mxx, Myy, Mxy.  The following 2 numbers are (e1, e2) = (0.200232, 0.199928).  The 078 is the number of iterations needed, the 5.765417 gives a measure of the flux included in the best-fit elliptical Gaussian, and the (87, 87) is the centroid.  The key thing to note here is that since adaptive moments do not take into account pixel response, and the image was generated without a pixel response, the resulting ellipticity is within a few x 10^{-4} of the one we expect from sbdraw.
 
 If I want to include the pixel response function in the image, then I can say
 
@@ -20,7 +20,7 @@ sbdraw "(sersic 2 2 S 0.2 0.2) * box 0.2" test2.fits 0.2
 
 The "* box 0.2" tells sbdraw to convolve the sersic profile with a box with scale length 0.2, the same as our pixel scale.  If I measure the moments of the result, using
 
-meas_moments test2.fits 10
+meas_moments test2.fits 
 
 then the result has an ellipticity of (0.198, 0.198), slightly rounder than the true ellipticity because the pixel response effectively has a rounding effect.   Now let's say I want a Gaussian PSF with sigma=0.4, and want to carry out PSF correction.  I first make the PSF-convolved galaxy image:
 
@@ -50,7 +50,7 @@ For KSB, the "g" indicates that the shape measurement method is telling us a she
 
 The PSF correction is quite important despite the fact that the galaxy is fairly well-resolved.  We can see this if we measure the adaptive moments of test3.fits:
 
-meas_moments test3.fits 10
+meas_moments test3.fits 
 
 tells me that the shape of the PSF-convolved galaxy is (0.1568, 0.1568).
 
