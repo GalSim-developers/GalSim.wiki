@@ -1,8 +1,10 @@
-This page includes a short guide for people who want some usage examples for the codes in examples/ that come with SBProfile (sbdraw) and the HSM shapes code (meas_moments and meas_shape).  It assumes you've built the code and have executables sbdraw, meas_moments, and meas_shape.
+**N.B. Page has been updated to refer to the new version of the code with the Image class that allows python to talk to SBProfile functions.  If you still have some old version of the code, then replace all instances below of "python SBDraw.py" with "sbdraw".**
+
+This page includes a short guide for people who want some usage examples for the codes in examples/ that come with SBProfile (SBDraw.py) and the HSM shapes code (meas_moments and meas_shape).  It assumes you've built the code and have executables SBDraw.py, meas_moments, and meas_shape.
 
 Let's say I want to play with an example case corresponding to a Sersic profile with n=2, with half-light radius of 2 units and a pixel scale of 0.2 units, which has been sheared by (0.2, 0.2).  To generate this test case, use the command
 
-sbdraw "sersic 2 2 S 0.2 0.2" test1.fits 0.2
+python SBDraw.py "sersic 2 2 S 0.2 0.2" test1.fits 0.2
 
 Here, the 2=sersic index, the next 2=half-light radius, the "S 0.2 0.2" tells sbdraw that you want to shear by (0.2, 0.2), the output file is test1.fits, and the final 0.2 indicates the pixel scale.  Note that we have only made a sersic profile and sampled it at the 0.2 pixel scale, we did not actually convolve with a pixel response.  Thus, if we measure its adaptive moments using
 
@@ -16,7 +18,7 @@ The 0 indicates a successful measurement of adaptive moments.  The next 3 number
 
 If I want to include the pixel response function in the image, then I can say
 
-sbdraw "(sersic 2 2 S 0.2 0.2) * box 0.2" test2.fits 0.2
+python SBDraw.py "(sersic 2 2 S 0.2 0.2) * box 0.2" test2.fits 0.2
 
 The "* box 0.2" tells sbdraw to convolve the sersic profile with a box with scale length 0.2, the same as our pixel scale.  If I measure the moments of the result, using
 
@@ -24,11 +26,11 @@ meas_moments test2.fits
 
 then the result has an ellipticity of (0.198, 0.198), slightly rounder than the true ellipticity because the pixel response effectively has a rounding effect.   Now let's say I want a Gaussian PSF with sigma=0.4, and want to carry out PSF correction.  I first make the PSF-convolved galaxy image:
 
-sbdraw "(sersic 2 2 S 0.2 0.2) * (gauss 0.4) * box 0.2" test3.fits 0.2
+python SBDraw.py "(sersic 2 2 S 0.2 0.2) * (gauss 0.4) * box 0.2" test3.fits 0.2
 
 and the PSF image:
 
-sbdraw "(gauss 0.4) * box 0.2" testpsf3.fits 0.2
+python SBDraw.py "(gauss 0.4) * box 0.2" testpsf3.fits 0.2
 
 which I then run through the regaussianization code:
 
