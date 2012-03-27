@@ -270,15 +270,15 @@ a) Use of Fink -- the fink (http://www.finkproject.org) package management softw
 Mac users.  Once it is installed, all of the library dependencies of GalSim can be added
 with the following commands:
 
-fink install scons
+**fink install scons**
 
-fink install fftw3
+**fink install fftw3**
 
-fink install tmv0
+**fink install tmv0**
 
-fink install boost1.46.1.cmake
+**fink install boost1.46.1.cmake**
 
-fink install cfitsio
+**fink install cfitsio**
 
 (Python 2.6 should already be in /usr/bin/python.)
 
