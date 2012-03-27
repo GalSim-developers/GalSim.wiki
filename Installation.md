@@ -266,18 +266,36 @@ commands such as
 
   **fink install scons**
 
-TMV may soon be added to the list of fink packages, which would make GalSim installation even
-easier. However, there is a slight caveat regarding the use of fink-installed Boost C++ and the
-Enthought Python Distribution, see below...
+a) Use of Fink -- the fink (http://www.finkproject.org) package management software is popular with
+Mac users.  Once it is installed, all of the library dependencies of GalSim can be added
+with the following commands:
 
-Macports is another popular Mac package management project with similar functionality.
+fink install scons
+
+fink install fftw3
+
+fink install tmv0
+
+fink install boost1.46.1.cmake
+
+fink install cfitsio
+
+(Python 2.6 should already be in /usr/bin/python.)
+
+However, there is a slight caveat regarding the use of fink-installed Boost C++ and the Enthought Python Distribution, see below...
+
+Macports is another popular Mac package management project with similar functionality (although TMV isn't on that one).  Note that when using MacPorts to install boost, you may need to explicitly indicate Boost.Python, e.g., using
+
+**sudo port install boost +python27**
+
+Note: You may still need to install numpy and pyfits manually (simple enough using easy_install http://packages.python.org/distribute/easy_install.html#using-easy-install), since the fink installations use /sw/bin/python2.6 (or similar) rather than the normal command line python, which is normally /usr/bin/python.  Of course, if you have setup your default python to be the fink/Macports installed version, using these package managers to install numpy and pyfits will be fine.
 
 
 b) The Enthought Python Distribution (EPD) is a single-install package that provides Python, Numpy,
 and SCons, along with many other useful Python modules in a well-maintined single framework. It
 is free for academic use (http://enthought.com/products/edudownload.php).
 
-However, it is not automatically detected as the installed version of Python when fink installs the
+However, it is not necessarily automatically detected as the installed version of Python when fink installs the
 Boost C++ library. For GalSim to work, it needs to be.
 
 The solution is then to install Boost C++ manually, which luckily is relatively straightforward.
