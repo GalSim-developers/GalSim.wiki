@@ -8,7 +8,7 @@ Welcome to the GalSim Wiki!
 
 ## GalSim User Guides
 
-### [Example usage](https://github.com/GalSim-developers/GalSim/wiki/Examples:-getting-started-with-SBprofile-and-hsm)
+### ["Examples" usage (note this is only the example executables, we don't yet have a full GalSim toolkit guide!)](https://github.com/GalSim-developers/GalSim/wiki/Examples:-getting-started-with-SBprofile-and-hsm)
 
 ## Pages for GalSim developers
 
