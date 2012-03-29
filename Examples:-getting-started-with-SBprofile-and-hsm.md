@@ -12,9 +12,9 @@ meas_moments test1.fits
 
 the result is
 
-0     15.031979     10.016481      2.503942      0.200232      0.199928 078       5.765417     87.000000     87.000000
+0     15.031979     10.016481      2.503942      0.200232      0.199928 078       5.765417    104.000000    104.000000
 
-The 0 indicates a successful measurement of adaptive moments.  The next 3 numbers are Mxx, Myy, Mxy.  The following 2 numbers are (e1, e2) = (0.200232, 0.199928).  The 078 is the number of iterations needed, the 5.765417 gives a measure of the flux included in the best-fit elliptical Gaussian, and the (87, 87) is the centroid.  The key thing to note here is that since adaptive moments do not take into account pixel response, and the image was generated without a pixel response, the resulting ellipticity is within a few x 10^{-4} of the one we expect from sbdraw.
+The 0 indicates a successful measurement of adaptive moments.  The next 3 numbers are Mxx, Myy, Mxy.  The following 2 numbers are (e1, e2) = (0.200232, 0.199928).  The 078 is the number of iterations needed, the 5.765417 gives a measure of the flux included in the best-fit elliptical Gaussian, and (104, 104) is the centroid.  The key thing to note here is that since adaptive moments do not take into account pixel response, and the image was generated without a pixel response, the resulting ellipticity is within a few x 10^{-4} of the one we expect from sbdraw.
 
 If I want to include the pixel response function in the image, then I can say
 
@@ -24,7 +24,9 @@ The "* box 0.2" tells sbdraw to convolve the sersic profile with a box with scal
 
 meas_moments test2.fits 
 
-then the result has an ellipticity of (0.198, 0.198), slightly rounder than the true ellipticity because the pixel response effectively has a rounding effect.   Now let's say I want a Gaussian PSF with sigma=0.4, and want to carry out PSF correction.  I first make the PSF-convolved galaxy image:
+then the result 
+0     20.041256     13.413351      3.314006      0.198116      0.198120 057       6.359712    128.000000    128.000000
+indicates an ellipticity of (0.198116, 0.198120), slightly rounder than the true ellipticity because of the pixel response.   Now let's say I want a Gaussian PSF with sigma=0.4, and want to carry out PSF correction.  I first make the PSF-convolved galaxy image:
 
 python SBDraw.py "(sersic 2 2 S 0.2 0.2) * (gauss 0.4) * box 0.2" test3.fits 0.2
 
@@ -38,15 +40,15 @@ meas_shape test3.fits testpsf3.fits 100 100 0.01 REGAUSS 0.0
 
 with the following result:
 
-0   0.200071745   0.200076634 e   1.000000000   0.861709176   0.116502864   5.366167313  18.948368543
+0   0.200077041   0.200071638 e   1.000000000   0.861715334   0.116515591   5.366286050  18.946582670
 
-The 0 indicates a successful measurement, the PSF-corrected galaxy shape is (0.200071745, 0.200076634) which is quite close to the real value of (0.2, 0.2).  (The "e" says that this shape measurement method returns an ellipticity, not a shear.)  The resolution factor of 0.8617 means that this galaxy is quite well-resolved, which is visually apparent from the image.  We could also run KSB using
+The 0 indicates a successful measurement, and the PSF-corrected galaxy shape is (0.200077041, 0.200071638) which is quite close to the real value of (0.2, 0.2).  (The "e" says that this shape measurement method returns an ellipticity, not a shear.)  The resolution factor of 0.8617 means that this galaxy is quite well-resolved, which is visually apparent from the image.  We could also run KSB using
 
-meas_shape test3.fits testpsf3.fits 100 100 0.01 KSB 0.0
+meas_shape test3.fits testpsf3.fits 128 128 0.01 KSB 0.0
 
 and the result is:
 
-0   0.103491021   0.103493198 g   1.000000000   0.856951815   0.143633751   5.343105760  15.388128250
+0   0.103494036   0.103491005 g   1.000000000   0.856958479   0.143650893   5.343230224  15.386530723
 
 For KSB, the "g" indicates that the shape measurement method is telling us a shear, which is 0.10349 per component.
 
