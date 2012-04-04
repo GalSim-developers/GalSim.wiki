@@ -36,7 +36,7 @@ python SBDraw.py "(gauss 0.4) * box 0.2" testpsf3.fits 0.2
 
 which I then run through the regaussianization code:
 
-meas_shape test3.fits testpsf3.fits 100 100 0.01 REGAUSS 0.0
+meas_shape test3.fits testpsf3.fits 128 128 0.01 REGAUSS 0.0
 
 with the following result:
 
