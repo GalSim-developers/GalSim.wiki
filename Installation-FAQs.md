@@ -37,3 +37,19 @@ This is actually a feature, not a bug, so let me explain.
 SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code. That includes EXTRA_FLAGS as well. So if you want to remove the EXTRA_FLAGS option that was previously set, you should run with EXTRA_FLAGS="".
 
 All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
+
+## I'm getting some error about a "bad value" and "recompile with -fPIC".  What's the problem? (from Issue #132)
+
+Python loads all of its libraries at run time, which means that all the libraries need to be shared libraries, rather than the static libraries that you might be used to.  Usually, this isn't a problem as most distributions include shared libraries by default.  However, occasionally one might come only as a static library.  
+
+It's still possible that this is ok if it was compiled with "position independent code" (PIC).  It just means that we need to explicitly include the objects in the static library in with our GalSim library so that it can be loaded at runtime by python.  So the builder tries to do that.  
+
+However, if the static library wasn't compiled with the "-fPIC" flag, then this will fail with a message something like the following:
+```
+/usr/bin/ld: /usr/local/lib/libfftw3.a(mapflags.o): relocation R_X86_64_32 against `.rodata' can not be used when making a shared object; recompile with -fPIC
+/usr/local/lib/libfftw3.a: could not read symbols: Bad value
+collect2: ld returned 1 exit status
+scons: *** [lib/libgalsim.so.0] Error 1
+```
+
+If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.
