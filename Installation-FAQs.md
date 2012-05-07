@@ -46,7 +46,8 @@ It's still possible that this is ok if it was compiled with "position independen
 
 However, if the static library wasn't compiled with the "-fPIC" flag, then this will fail with a message something like the following:
 ```
-/usr/bin/ld: /usr/local/lib/libfftw3.a(mapflags.o): relocation R_X86_64_32 against `.rodata' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/ld: /usr/local/lib/libfftw3.a(mapflags.o): relocation R_X86_64_32 against `.rodata' can not be 
+used when making a shared object; recompile with -fPIC
 /usr/local/lib/libfftw3.a: could not read symbols: Bad value
 collect2: ld returned 1 exit status
 scons: *** [lib/libgalsim.so.0] Error 1
