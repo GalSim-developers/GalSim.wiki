@@ -132,13 +132,6 @@ script (defaults in [] brackets):
 _TODO: Add Windows checks??_
 
 
-### vi) CFITSIO
-
-Install CFITSIO.
-
-_TODO: Remove this once we handle all FITS i/o in python. But for now, we do need it._
-
-
 ## 2. Installing the galsim Python package
 
 From the GalSim base directory (in which this INSTALL file is found) type
