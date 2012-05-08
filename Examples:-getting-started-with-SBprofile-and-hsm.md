@@ -1,5 +1,7 @@
 **N.B. Page has been updated to refer to the new version of the code with the Image class that allows python to talk to SBProfile functions.  If you still have some old version of the code, then replace all instances below of "python SBDraw.py" with "sbdraw".**
 
+**Note as of May 8, the C++ MeasShape and MeasMoments codes have been disabled.  There are replacements in Python with slightly different syntax - page to be updated to reflect this soon!**
+
 This page includes a short guide for people who want some usage examples for the codes in examples/ that come with SBProfile (SBDraw.py) and the HSM shapes code (meas_moments and meas_shape).  It assumes you've built the code and have executables SBDraw.py, meas_moments, and meas_shape.
 
 Let's say I want to play with an example case corresponding to a Sersic profile with n=2, with half-light radius of 2 units and a pixel scale of 0.2 units, which has been sheared by (0.2, 0.2).  To generate this test case, use the command
