@@ -247,17 +247,7 @@ In may cases, however, it is also necessary to install "-devel" or "-dev" packag
 or libboost-dev on Debian-derivatives).
 
 
-### ii) Mac OSX (_TODO: Expand this, maybe move it to a Wiki FAQ_)
-
-a) Use of Fink -- the fink (http://www.finkproject.org) package management software is popular with
-Mac users. Once it is installed, many of the library dependencies of GalSim can be added simply by
-commands such as
-
-  **fink install cfitsio**
-
-  **fink install fftw**
-
-  **fink install scons**
+### ii) Mac OS X (_TODO: Expand this, maybe move it to a Wiki FAQ_)
 
 a) Use of Fink -- the fink (http://www.finkproject.org) package management software is popular with
 Mac users.  Once it is installed, all of the library dependencies of GalSim can be added
@@ -296,7 +286,6 @@ This can be done by following the instructions of Section 1.v), above.
 
 (_TODO: This maybe is not even truly a Mac-only issue, as EPD is also available for Linux and_
 _Windows..._)
-
 
 ## 5. More SCons options
 
