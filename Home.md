@@ -13,3 +13,5 @@ Welcome to the GalSim Wiki!
 ## Pages for GalSim developers
 
 ### [Developer Information](https://github.com/GalSim-developers/GalSim/wiki/Developer-Information)
+
+### [Doxygen documentation of current code](http://galsim-developers.github.com/GalSim/)
