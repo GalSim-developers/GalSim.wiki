@@ -15,3 +15,5 @@ Welcome to the GalSim Wiki!
 ### [Developer Information](https://github.com/GalSim-developers/GalSim/wiki/Developer-Information)
 
 ### [Doxygen documentation of current code](http://galsim-developers.github.com/GalSim/)
+
+### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.
