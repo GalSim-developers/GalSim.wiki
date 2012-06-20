@@ -18,4 +18,4 @@ Welcome to the GalSim Wiki!
 
 ### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.
 
-### [Jenkins](https://great08.projects.phys.ucl.ac.uk/jenkins/job/Great3) automatic builds and tests of current code.
+### [Jenkins](https://great08.projects.phys.ucl.ac.uk/jenkins/job/Great3) -- automatic builds and tests of current code.
