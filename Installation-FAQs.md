@@ -54,3 +54,18 @@ scons: *** [lib/libgalsim.so.0] Error 1
 ```
 
 If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.
+
+## I have TMV installed, but scons fails, and in the config.log file I see lines about library files not matching the architecture being linked.
+
+Issue #203 is an example of this.  Some of the lines in the config.log file were:
+```
+ld: warning: in /sw/lib/libtmv_symband.dylib, file was built for i386 which is not the architecture being linked (x86_64)
+ld: warning: in /sw/lib/libfftw3.dylib, file was built for i386 which is not the architecture being linked (x86_64)
+ld: warning: in /sw/lib/libtmv.dylib, file was built for i386 which is not the architecture being linked (x86_64)
+```
+
+The problem here is that some systems intermix 32 bit and 64 bit libraries.  In this case, it was a Mac running Snow Leopard, but there may be other systems with similar issues.  The TMV libraries installed by fink were installed as 32 bit libraries.  But for GalSim, g++ was building 64 bit binaries.  Since they didn't match, g++ ignores the discrepant libraries and then gets linking errors.
+
+In this case, the recommendation was to switch fink to 64-bit.  This is usually what you want, even though the default installation for Snow Leopard is 32-bit.  You can do this either as two separate fink setups (typically installed in /sw and /sw64), or just overwriting the current 32-bit version with a new 64-bit installation.  See [here](http://macimproved.wordpress.com/2010/02/01/64-bit-apple/) for more information.
+
+If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
