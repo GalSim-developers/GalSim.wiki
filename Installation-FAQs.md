@@ -30,7 +30,9 @@ If the Python library listed is the one you will be using, all is well. If not, 
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
 If you have
+
 1. Installed Boost.Python into a non-standard location, e.g. somewhere in your home directory.  This may be done to avoid requiring root/admin access to write into the normal locations such as `/usr/local`. And...
+
 2. Are getting build error messages something like (linux):
 ```
 .sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open shared object file: No such file or directory
