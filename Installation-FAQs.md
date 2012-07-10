@@ -7,9 +7,9 @@ Type `scons -c` at prompt.
 
 The specific issue that Joerg was having with RHEL cfitsio is now fixed, but this might come up again in other situations.
 
-The general solution if SCons isn't finding a header file or an include file is to tell SCons about extra locations to look with the SCons parameters EXTRA_INCLUDE_PATH or EXTRA_LIB_PATH.  e.g.
+The general solution if SCons isn't finding a header file or an include file is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
 
-**scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio**
+`scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio`
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
@@ -18,15 +18,15 @@ Ultimately we will want to fix these issues by changing where scons looks by def
 ### Was Boost.Python built against the "wrong" version of Python?
 Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
 
-  **ldd** _BOOST_LIBDIR_**/libboost_python**_POSSIBLE_SUFFIX_**.so** (on Linux)
+  `ldd _BOOST_LIBDIR_/libboost_python_POSSIBLE_SUFFIX_.so` (on Linux)
 
-  **otool -L**_BOOST_LIBDIR_**/libboost_python**_POSSIBLE_SUFFIX_**.dylib** (on OSX)
+  `otool -L_BOOST_LIBDIR_/libboost_python_POSSIBLE_SUFFIX_.dylib` (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced to use a different version by specifying the following options to the ./bootstrap.sh installation script (defaults in [] brackets):
 
-  **--with-python=**_PYTHON_ specify the Python executable [python]
+  `--with-python=<PYTHON>` specify the Python executable [python]
 
-  **--with-python-root=**_DIR_ specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
+  `--with-python-root=<DIR>` specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
 If you are getting build error messages something like (linux):
