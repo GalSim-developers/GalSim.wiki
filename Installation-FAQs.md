@@ -1,7 +1,7 @@
 TODO: Build up better questions, and better answers, over time...
 
 ## How do I "make clean" using scons?
-Type **scons -c** at prompt.
+Type `scons -c` at prompt.
 
 ## Scons is not finding some of my include files for the various libraries.  What can I do about that?  (From Issue #16)
 
