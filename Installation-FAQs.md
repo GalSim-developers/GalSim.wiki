@@ -33,13 +33,13 @@ If you have
 
 1. Installed Boost.Python into a non-standard location, e.g. somewhere in your home directory.  This may be done to avoid requiring root/admin access to write into the normal locations such as `/usr/local`. And...
 
-2. Are getting build error messages something like (linux):
+2. Are getting build error messages something like (Linux):
 ```
 .sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open shared object file: No such file or directory
 Checking if we can build against Boost.Python... no
 Cannot run program built with Boost.Python.
 ```
-or (OSX):
+or (Mac OSX):
 ```
 dyld: Library not loaded: libboost_python.dylib
 Referenced from:
@@ -50,8 +50,7 @@ sh: line 1: 41400 Trace/BPT trap: 5 .sconf_temp/conftest_10 >
 Checking if we can build against Boost.Python... no
 Cannot run program built with Boost.Python.
 ```
-...then you may simply be suffering from an `RPATH`/`LD_LIBRARY_PATH`/`DYLD_LIBRARY_PATH`.
-
+...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
 ## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
 Yes!  See Section 4.ii in the Installation Guide: https://github.com/GalSim-developers/GalSim/wiki/Installation
