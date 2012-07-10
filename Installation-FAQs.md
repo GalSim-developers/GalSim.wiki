@@ -29,7 +29,9 @@ If the Python library listed is the one you will be using, all is well. If not, 
   `--with-python-root=<DIR>` specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
-If you are getting build error messages something like (linux):
+If you have
+1. Installed Boost.Python into a non-standard location, e.g. somewhere in your home directory.  This may be done to avoid requiring root/admin access to write into the normal locations such as `/usr/local`. And...
+2. Are getting build error messages something like (linux):
 ```
 .sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open shared object file: No such file or directory
 Checking if we can build against Boost.Python... no
@@ -46,6 +48,8 @@ sh: line 1: 41400 Trace/BPT trap: 5 .sconf_temp/conftest_10 >
 Checking if we can build against Boost.Python... no
 Cannot run program built with Boost.Python.
 ```
+...then you may simply be suffering from an `RPATH`/`LD_LIBRARY_PATH`/`DYLD_LIBRARY_PATH`.
+
 
 ## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
 Yes!  See Section 4.ii in the Installation Guide: https://github.com/GalSim-developers/GalSim/wiki/Installation
