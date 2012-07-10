@@ -15,6 +15,7 @@ Ultimately we will want to fix these issues by changing where scons looks by def
 
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
+### Was Boost.Python built against the "wrong" version of Python?
 Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
 
   **ldd** _BOOST_LIBDIR_**/libboost_python**_POSSIBLE_SUFFIX_**.so** (on Linux)
@@ -26,6 +27,25 @@ If the Python library listed is the one you will be using, all is well. If not, 
   **--with-python=**_PYTHON_ specify the Python executable [python]
 
   **--with-python-root=**_DIR_ specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
+
+### Have I installed Boost.Python in a non-standard (non-system) location?
+If you are getting build error messages something like (linux):
+```
+.sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open shared object file: No such file or directory
+Checking if we can build against Boost.Python... no
+Cannot run program built with Boost.Python.
+```
+or (OSX):
+```
+dyld: Library not loaded: libboost_python.dylib
+Referenced from:
+/Users/Rick/Desktop/GalSim-developers-GalSim-651eca4/.sconf_temp/conftest_10
+Reason: image not found
+sh: line 1: 41400 Trace/BPT trap: 5 .sconf_temp/conftest_10 >
+".sconf_temp/conftest_10.out"
+Checking if we can build against Boost.Python... no
+Cannot run program built with Boost.Python.
+```
 
 ## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
 TODO: Say something.
