@@ -48,7 +48,7 @@ Cannot run program built with Boost.Python.
 ```
 
 ## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
-TODO: Say something.
+Yes!  See Section 4.ii in the Installation Guide: https://github.com/GalSim-developers/GalSim/wiki/Installation
 
 ## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?  (From Issue #22)
 
