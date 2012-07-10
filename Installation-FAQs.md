@@ -18,9 +18,9 @@ Ultimately we will want to fix these issues by changing where scons looks by def
 ### Was Boost.Python built against the "wrong" version of Python?
 Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
 
-  `ldd _BOOST_LIBDIR_/libboost_python_POSSIBLE_SUFFIX_.so` (on Linux)
+  `ldd <BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.so` (on Linux)
 
-  `otool -L_BOOST_LIBDIR_/libboost_python_POSSIBLE_SUFFIX_.dylib` (on OSX)
+  `otool -L<BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.dylib` (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced to use a different version by specifying the following options to the ./bootstrap.sh installation script (defaults in [] brackets):
 
