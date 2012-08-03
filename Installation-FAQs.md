@@ -104,7 +104,7 @@ If you are seeing this kind of error and you're not using fink, you just need to
 
 ## Scons ends with "Cannot run program built with NumPy."  Why not?  I can "import numpy" just fine from python.
 
-This could be because python was not configured to make the shared libraries required for using python with C (or C++) files.  Look at the end of the file config.log.  It probably ends with something like:
+This could be because python was not configured to make the shared libraries required for using python with C (or C++) programs.  Look at the end of the file config.log.  It probably ends with something like:
 
 .sconf_temp/conftest_7 > .sconf_temp/conftest_7.out
 scons: Configure: no
