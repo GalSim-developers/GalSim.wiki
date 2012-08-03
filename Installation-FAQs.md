@@ -53,7 +53,14 @@ Cannot run program built with Boost.Python.
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
 ## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
-Yes!  See Section 4.ii in the Installation Guide: https://github.com/GalSim-developers/GalSim/wiki/Installation
+Almost.  You need to install pyfits and numpy from source, but those are pretty simple (Just "python setup.py install" for each of them.)
+
+For the rest, here are the appropriate fink commands to use:
+
+fink install scons
+fink install fftw3
+fink install tmv0
+fink install boost1.46.1.cmake
 
 ## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?  (From Issue #22)
 
@@ -94,3 +101,18 @@ The problem here is that some systems intermix 32 bit and 64 bit libraries.  In 
 In this case, the recommendation was to switch fink to 64-bit.  This is usually what you want, even though the default installation for Snow Leopard is 32-bit.  You can do this either as two separate fink setups (typically installed in /sw and /sw64), or just overwriting the current 32-bit version with a new 64-bit installation.  See [here](http://macimproved.wordpress.com/2010/02/01/64-bit-apple/) for more information.
 
 If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
+
+## Scons ends with "Cannot run program built with NumPy."  Why not?  I can "import numpy" just fine from python.
+
+This could be because python was not configured to make the shared libraries required for using python with C (or C++) files.  Look at the end of the file config.log.  It probably ends with something like:
+
+.sconf_temp/conftest_7 > .sconf_temp/conftest_7.out
+scons: Configure: no
+
+Then try running this program (.sconf_temp/conftest_7 above) and see why it fails.  If the output is:
+
+ImportError: numpy.core.multiarray failed to import
+
+then this is likely the problem.  You need to recompile python starting at the configure step, and make sure to use the "--enable-shared" flag for the configure command.  This should make the required libraries.
+
+This seems to only be a problem for versions of python built from source.  Most of the distro versions seem to include the shared libraries.
