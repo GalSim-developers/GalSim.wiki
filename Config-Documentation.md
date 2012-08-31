@@ -19,17 +19,40 @@ At the top level, there are 5 basic fields:
 
 None of these are technically required, although it is an error to have _neither_ psf nor gal.  (You need to draw something!)  But the most common usage would be to use at least psf, gal, image and output.  (It's not uncommon for there to be no input files, so you'll often omit the input field.)
 
-We'll go through each one in turn.  As we do, some values will be called float_value, int_value, angle_value, or str_value.  These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog).  We defer the descriptions of those to the next section "Setting values" that talks about how you can specify each kind of value.
+We'll go through each one in turn.  As we do, some values will be called float_value, int_value, etc.  These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog).  We defer the descriptions of those to the next section "Setting values" that explains how you can specify each kind of value.
 
 In addition each final level field will have either (required) or (default = something) to indicate whether the item is required or if there is some sensible default value.
 
-### The psf field
+### psf
 
-### The gal field
+### gal
 
-### The image field
+### image
 
-### The input field
+The image field defines some information about how to draw the image _of each object_.  The information about how to assemble these independent postage stamps into a larger image (if desired) is specified by output.image_type
+
+The value image fields are:
+* size = int_value (default = 0)  If you want square images for each objects (common), you just need to set this one value and the images will be size x size.  The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
+* xsize = int_value (default = size)  If you want non-square images, you can specify xsize and ysize separately instead.  It is an error for only one of them to be non-zero.
+* ysize = int_value (default = size)
+* pixel_scale = float_value (default = 1.0)  The pixel scale in arcsec.  Most size parameters for the profiles are taken to be specified in arcsec.  If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.
+* random_seed = int_value (default = 0)  The initial random seed value to use for the first object.  Each successive object gets the next integer value in sequence.  We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image.  The default = 0 means to use the time as the initial seed.
+* draw_method = str_value (default = 'fft')  Either 'fft' or 'phot'.  'fft' means to use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image.  (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  phot means to use photon shooting instead, which may be faster for low S/N objects.
+* noise = dict  Specify the kind of noise you want added to the image.
+    * type = str_value (required)  Valid options are 'Gaussian', 'Poisson', 'CCDNoise'.
+    * Gaussian options
+        * sigma = float_value (either sigma or variance is required)  The rms of the noise in ADU.
+        * variance = float_value (either sigma or variance is required)  The variance of the noise in ADU^2.
+    * Poisson options
+        * sky_level = float_value (required)  The sky level in ADU/arcsec^2 to use for the noise.  Note: this doesn't add this level as a background level to the image.  It just adds noise consistent with there having been this level of sky before sky subtraction.  (TODO: Add an option to have a background sky level in the final image.)
+    * CCDNoise options
+        * sky_level = float_value (required)  The sky level in ADU/arcsec^2 to use for the noise.
+        * gain = float_value (default = 1.0)  The CCD gain in e-/ADU.
+        * read_noise = float_value (default = 0.0)  The CCD read noise in ADU.
+* wcs = dict  Specify a WCS shear to apply to the image.  (TODO: Not sure if this is implemented correctly.  Need to verify accuracy.)  (TODO: Should add in more WCS types than just a simple shear.)
+    * shear = shear_value (required)  The shear to apply.
+
+### input
 
 There are currently two valid input fields:
 * catalog defines an input catalog that has values for each object.
@@ -48,16 +71,18 @@ They expect the following sub-fields:
 ** dir = str_value (default = '.')  Directory catalog is in.
 ** preload = bool_value (default = False)  Whether to preload all the head information into memory at the start rather than read the fits file each time when requested.  
 
-### The output field
+### output
 
 ## Setting values
 
 ### float_value
-
-### angle_value
 
 ### int_value
 
 ### bool_value
 
 ### str_value
+
+### shear_value
+
+### angle_value
