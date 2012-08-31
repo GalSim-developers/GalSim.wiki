@@ -104,14 +104,14 @@ Valid gal fields are:
         * **items** = list (required)  A list of profiles to be convolved together.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)
 * **flux** = float_value (default = 1.0)  Set the flux of the galaxy in ADU.  Note that the component items in a Sum can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge).  Then the outer level profile can set the real flux for the whole thing.
-* **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
+* **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.  (TODO: Do we want a way to specify this a mu = log(scale) rather than scale?)
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.  (TODO: Does this currently preserve flux?  Do we want it to?)
 * **rotate** or **rotation** = angle_value (default = 0)  Rotate the profile by a given angle.
 * **magnify** or **magnification** = float_value (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
 * **shift** = shift_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 
-Note: The modification items (dilate through shift) are done in the above order.  Some of these operations do not commute with each other, so the order is important.  The first few (dilate, ellip, rotate) are typically used to define the intrinsic shape of the galaxy.  The next two (magnify and shear) are typically used to define how the profile is modified by lensing.  The last one is used to provide variations in the sub-pixel position of the galaxy on the image.
+Note: The modification items (flux through shift) are done in the above order.  Some of these operations do not commute with each other, so the order is important.  The first few (flux, dilate, ellip, rotate) are typically used to define the intrinsic profile of the galaxy.  The next two (magnify and shear) are typically used to define how the profile is modified by lensing.  The last one is used to provide variations in the sub-pixel position of the galaxy on the image.
 
 ### pix
 
@@ -122,7 +122,8 @@ Valid pix fields are:
     * 'Pixel' which uses the following fields:
         * **xw** = float_value (required)
         * **yw** = float_value (default = xw)
-* All the other modifiers like **flux**, **ellip**, etc. that gal has are also valid here.
+
+All the other modifiers like flux, ellip, etc. that gal has are also valid here.
 
 ### image
 
@@ -134,7 +135,10 @@ Valid image fields are:
 * **ysize** = int_value (default = size)
 * **pixel_scale** = float_value (default = 1.0)  The pixel scale in arcsec.  Most size parameters for the profiles are taken to be specified in arcsec.  If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.
 * **random_seed** = int_value (default = 0)  The initial random seed value to use for the first object.  Each successive object gets the next integer value in sequence.  We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image.  The default = 0 means to use the time as the initial seed.
-* **draw_method** = str_value (default = 'fft')  Either 'fft' or 'phot'.  'fft' means to use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image.  (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  phot means to use photon shooting instead, which may be faster for low S/N objects.
+* **draw_method** = str_value (default = 'fft')  Valid options are:
+    * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image.  (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
+    * 'phot'  Use photon shooting instead, which may be faster for low S/N objects.  
+        * (TODO) **max_extra_noise_fraction** I currently hard-code the noise = sky_variance/100 parameter for drawShoot. That is, if you've shot enough photons that the shooting noise drops to this value, go ahead and stop, even if it's not at nphotons = flux yet. This means that after adding the sky noise, the galaxy part of the image will have up to 1% extra noise than it should have. This seems a reasonable choice, but it might be worth making this a parameter that the user can specify.  And it would be nice to have a shorter name than max_extra_noise_fraction if someone has an idea.
 * **noise** = dict  Specify the kind of noise you want added to the image.
     * **type** = str_value (required)  Valid options are:
         * 'Gaussian' which uses the following fields:
@@ -148,6 +152,7 @@ Valid image fields are:
             * **read_noise** = float_value (default = 0.0)  The CCD read noise in ADU.
 * **wcs** = dict  Specify a WCS shear to apply to the image.  (TODO: Not sure if this is implemented correctly.  Need to verify accuracy.)  (TODO: Should add in more WCS types than just a simple shear.)
     * **shear** = shear_value (required)  The shear to apply.
+* **nproc** = int_value  (default = 1)  Specify the number of processors to use when drawing images.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
 ### input
 
@@ -157,8 +162,10 @@ Valid input fields are:
 * **catalog** defines an input catalog that has values for each object.
     * **file_name** = str_value (required)  Filename of the input catalog.
     * **dir** = str_value (default = '.')  Directory catalog is in.
-    * **file_type** = str_value (default = determine from extension or, if that fails, 'ASCII')  Either 'ASCII' or (TODO) 'FITS'.
-    * **comments** = str_value (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
+    * **file_type** = str_value (default = 'ASCII') (TODO default = determine from extension or, if that fails, 'ASCII')  Valid options are:
+        * 'ASCII' which uses the following field:
+            * **comments** = str_value (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
+        * 'FITS' (TODO)
 * **real_catalog** defines a catalog of real galaxy images. (TODO: cf. Issue #168.  Might want this functionality to change after that issue gets more settled.  e.g. multiple files?  preload default = True?)
     * **file_name** = str_value (required)  Filename of the input catalog.
     * **dir** = str_value (default = '.')  Directory catalog is in.
@@ -169,6 +176,37 @@ Valid input fields are:
 The output field indicates where to write the output files and what kind of output format they should be.
 
 Valid output fields are:
+* **file_name** = str_value (default = <config file root name>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
+    * (TODO) Should allow this to be a list of str_value to make multiple files rather than just one.
+* **dir** = str_value (default = '.')  Which directory to put the output file.
+* **type** = str_value (default = 'fits')  Valid options are:
+    * 'fits' A simple fits file.
+    * 'multi_fits' A multi-extension fits file, which uses the following field:
+        * **nimages** = int_value (default if using an input catalog, use the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+    * 'data_cube' A fits data cube, which uses the following field:
+        * **nimages** = int_value (default if using an input catalog, use the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+* **image_type** = str_value (default = 'single')  Valid options are:
+    * 'single' An image of a single object
+    * 'tiled' A tiled array of postage stamps, which uses the following fields:
+        * **nx_tiles** = int_value (required)
+        * **ny_tiles** = int_value (required)
+        * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.  (TODO: The noise in the overlap is wrong currently.  It gets the noise from each component, rather than just once.)
+        * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
+        * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
+    * (TODO) 'random' Place the postage stamp images randomly on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
+        * **xsize** = int_value (required)
+        * **ysize** = int_value (required)
+        * **nobjects** = int_value (required)
+* **psf** = dict (default = None)  You can optionally output noiseless images of the PSF used for each galaxy.  This uses the following fields:
+    * **file_name** = str_value (either file_name or hdu is required)  Write the psf image to a different file (in the same directory as the main image).
+    * **hdu** = int_value (either file_name or hdu is required)  Write the psf image to another hdu in the main file.  (TODO)
+* (TODO) **weight** = dict (default = None)  You can optionally output the weight image.  This uses the following fields:
+    * **file_name** = str_value (either file_name or hdu is required)  Write the weight image to a different file (in the same directory as the main image).
+    * **hdu** = int_value (either file_name or hdu is required)  Write the weight image to another hdu in the main file.
+* (TODO This will be relevant when we add the ability to add defects to the images) **badpix** = dict (default = None)  You can optionally output the bad-pixel mask image.  This uses the following fields:
+    * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
+    * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file. 
+* (TODO) **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
 
 ## Setting values
 
@@ -185,3 +223,15 @@ Valid output fields are:
 ### shear_value
 
 ### shift_value
+
+## TODO list (other than things listed as TODO above)
+
+* I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_D in BD3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
+
+* There are a bunch of places where I read a value in from the config file just as a value, rather than letting it get parsed by the mechanism that looks for a dict with a type. I should just make it a policy to have every value read in that way, even if I can't imagine a use for it. Somebody probably will eventually, so better just to have the parsing mechanism in place.
+
+* I already mentioned that I need to add the ability to make a bunch of files rather than just one. Part of making this work is to add a way to generate file_names in the usual way of incrementing a numeric portion (mytests0001.fits, mytests0002.fits, etc.).
+
+* Some of the config reading is not really multiprocess-safe. e.g. Things that are generated with a sequence will potentially be done out of order by multiprocessing, so the sequence values will be wrong. One way I thought to fix this is to do all the config parsing in the main thread and then pass the profile to be drawn to each sub-process, which would actually draw the image (the slow part of the code, so what we want to multi-process). However, this requires issue #218.
+
+* Related to the above, I suspect multiprocessing is currently very inefficient using RealGalaxy, since the whole real_galaxy_catalog needs to be passed into each process each time. If we switch the config parsing to the main process, this would become manageable (just the two SBInterpolatedImages for that particular real galaxy would be passed in, which would be ok.)
