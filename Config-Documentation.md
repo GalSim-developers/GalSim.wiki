@@ -1,5 +1,4 @@
-
-# Overview
+## Overview
 
 The basic configuration method is to use a dictionary which can be parsed in python.  Within that structure, each field can either be a value, another dictionary which is then further parsed, or occasionally a list of items (which can be either values or dictionaries).  The hierarchy can go as deep as necessary. 
 
@@ -9,7 +8,7 @@ If you would like a kind of tutorial that goes through typical uses of the confi
 
 Not everything that is described in this documentation is currently enabled in the code.  Any item that is marked "TODO" is not currently working the way we want.  If you'd really like one of these features to be added, please let us know.  This will help us prioritize work.  We'll (probably) get to everything eventually, but we'd rather work on things that users actually want.  :)
 
-# The top level fields
+## The top level fields
 
 At the top level, there are 5 basic fields:
 * psf defines what kind of PSF profile to use.
@@ -22,30 +21,43 @@ None of these are technically required, although it is an error to have _neither
 
 We'll go through each one in turn.  As we do, some values will be called float_value, int_value, angle_value, or str_value.  These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog).  We defer the descriptions of those to the next section "Setting values" that talks about how you can specify each kind of value.
 
-## The psf field
+In addition each final level field will have either (required) or (default = something) to indicate whether the item is required or if there is some sensible default value.
 
-## The gal field
+### The psf field
 
-## The image field
+### The gal field
 
-## The input field
+### The image field
+
+### The input field
 
 There are currently two valid input fields:
-* input_cat defines an input catalog that has values for each object.
-* real_cat defines a catalog of real galaxy images.
+* catalog defines an input catalog that has values for each object.
+* real_catalog defines a catalog of real galaxy images.
 
-### input_cat
+They expect the following sub-fields:
 
-### real_cat
+* catalog
+** file_name = str_value (required)  Filename of the input catalog.
+** dir = str_value (default = '.')  Directory catalog is in.
+** file_type = str_value (default = determine from extension or, if that fails, 'ASCII')  Either 'ASCII' or (TODO) 'FITS'.
+** comments = str_value (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
 
-## The output field
+* real_catalog  (TODO: cf. Issue #168.  Might want this functionality to change after that issue gets more settled.  e.g. multiple files?  preload default = True?)
+** file_name = str_value (required)  Filename of the input catalog.
+** dir = str_value (default = '.')  Directory catalog is in.
+** preload = bool_value (default = False)  Whether to preload all the head information into memory at the start rather than read the fits file each time when requested.  
 
-# Setting values
+### The output field
 
-## Ways to set a float_value
+## Setting values
 
-## Ways to set an angle_value
+### float_value
 
-## Ways to set an int_value
+### angle_value
 
-## Ways to set a str_value
+### int_value
+
+### bool_value
+
+### str_value
