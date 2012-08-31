@@ -12,8 +12,8 @@ Welcome to the GalSim Wiki!
 
 ### Some relevant file from the repository:
 
-#### [README](https://github.com/GalSim-developers/GalSim/blob/master/README)
-#### [INSTALL](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL)
+* [README](https://github.com/GalSim-developers/GalSim/blob/master/README)
+* [INSTALL](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL)
 
 ## Pages for GalSim developers
 
