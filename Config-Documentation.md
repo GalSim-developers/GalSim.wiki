@@ -41,7 +41,7 @@ Valid psf fields are:
         * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **trunc** = float_value (default=0)  The profile can be truncated to 0 at some radius if desired.  The default = 0 means no truncation.
     * 'Airy' which uses the following fields:
-        * **lam_over_D** = float_value (required)
+        * **lam_over_D** = float_value (required) (TODO: this is the only parameter name with a capital letter.  Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
         * **obscuration** = float_value (default = 0)
     * 'Kolmogorov' which uses the following fields:
         * **lam_over_r0** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
