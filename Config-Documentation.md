@@ -18,7 +18,7 @@ At the top level, there are 6 basic fields:
 * input defines any necessary input files.
 * output defines the output files.
 
-None of these are technically required, although it is an error to have _neither_ psf nor gal.  (You need to draw something!)  But the most common usage would be to use at least psf, gal, image and output.  It's not uncommon for there to be no input files, so you'll often omit the input field.  And the default pix profile is normally what you want (a square pixel using the same pixel_scale that the drawn image will use), so you'll almost never want to bother with this one.
+None of these are technically required, although it is an error to have _neither_ psf nor gal.  (You need to draw something!)  But the most common usage would be to use at least psf, gal, image and output.  It's not uncommon for there to be no input files, so you'll often omit the input field.  And the default pix profile is normally what you want (a square pixel using the same pixel_scale that the drawn image will use), so you'll almost never want to bother with that one.
 
 We'll go through each one in turn.  As we do, some values will be called float_value, int_value, etc.  These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog).  We defer the descriptions of those to the next section "Setting values" that explains how you can specify each kind of value.
 
