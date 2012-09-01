@@ -336,8 +336,6 @@ Options are:
 ### shift_value
 
 Options are:
-* A normal float value (e.g. 1.8)
-* Anything that python can convert into a float (e.g. '1.8')
 * A dict with:
     * **type** = str_value (required).  Valid options are:
         * 'DXDY' Specify dx and dy separately.  This uses the following fields:
