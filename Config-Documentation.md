@@ -34,23 +34,28 @@ Valid psf fields are:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
+
     * 'Moffat' which uses the following fields:
         * **beta** = float_value (required)
         * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **trunc** = float_value (default=0)  The profile can be truncated to 0 at some radius if desired.  The default = 0 means no truncation.
+
     * 'Airy' which uses the following fields:
         * **lam_over_D** = float_value (required) (TODO: this is the only parameter name with a capital letter.  Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
         * **obscuration** = float_value (default = 0)
+
     * 'Kolmogorov' which uses the following fields:
         * **lam_over_r0** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
+
     * 'AtmosphericPSF' is currently an older implementation of Kolmogorov, but we've kept the name because it will eventually be our class for modeling multiple-layer atmospheres (TODO).  For now, the valid options are:
         * **lam_over_r0** = float_value (either lam_over_r0 or fwhm is required)  Lambda / r0 where r0 is the Fried parameter.
         * **fwhm** = float_value (either lam_over_r0 or fwhm is required)
         * **oversampling** = float_value (default = 1.5)
+
     * 'OpticalPSF' which uses the following fields:
         * **lam_over_D** = float_value (required)
         * **defocus** = float_value (default = 0)
@@ -63,13 +68,17 @@ Valid psf fields are:
         * **obscuration** = float_value (default = 0)
         * **oversampling** = float_value (default = 1.5)
         * **pad_factor** = float_value (default = 1.5)
+
     * 'Sum' or 'Add' which uses the following field:
         * **items** = list (required)  A list of profiles to be added together.
+
     * 'Convolution' or 'Convolve' which uses the following field:
         * **items** = list (required)  A list of profiles to be convolved together.
+
     * 'List' which uses the following fields:
         * **items** = list (required)  A list of profiles to be convolved together.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)
+
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
 
