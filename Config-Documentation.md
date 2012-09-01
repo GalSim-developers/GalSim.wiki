@@ -103,7 +103,6 @@ Valid gal fields are:
     * 'List' which uses the following fields:
         * **items** = list (required)  A list of profiles to be convolved together.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)
-* **resolution** = float_value (default = None)  Special: if the base profile allows a half_light_radius parameter, and the psf is able to calculate a half_light_radius, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half_light_radii) in lieu of specifying the half_light_radius of the galaxy explicitly.  This is especially useful if the PSF size is generated randomly. 
 * **flux** = float_value (default = 1.0)  Set the flux of the galaxy in ADU.  Note that the component items in a Sum can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge).  Then the outer level profile can set the real flux for the whole thing.
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.  (TODO: Do we want a way to specify this a mu = log(scale) rather than scale?)
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.  (TODO: Does this currently preserve flux?  Do we want it to?)
@@ -111,6 +110,7 @@ Valid gal fields are:
 * **magnify** or **magnification** = float_value (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
 * **shift** = shift_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
+* **resolution** = float_value (default = None)  Special: if the base profile allows a half_light_radius parameter, and the psf is able to calculate a half_light_radius, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half_light_radii) in lieu of specifying the half_light_radius of the galaxy explicitly.  This is especially useful if the PSF size is generated randomly. 
 * **signal_to_noise** = float_value (default = None)  You may specify a signal-to-noise value rather than a flux. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y).
 
 Note: The modification items (flux through shift) are done in the above order.  Some of these operations do not commute with each other, so the order is important.  The first few (flux, dilate, ellip, rotate) are typically used to define the intrinsic profile of the galaxy.  The next two (magnify and shear) are typically used to define how the profile is modified by lensing.  The last one is used to provide variations in the sub-pixel position of the galaxy on the image.
