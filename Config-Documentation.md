@@ -26,7 +26,7 @@ In addition each final level field will have either (required) or (default = som
 
 ### psf
 
-The psf field defines the profile of the psf.  Technically, any profile can be used for either one.  Internally, we don't restrict which profiles are valid for psf and which are valid for gal.  However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a psf, and the others will be described in the gal section.
+The psf field defines the profile of the psf.  Technically, any profile can be used for either psf or gal (or even pix).  Internally, we don't restrict which profiles are valid for psf and which are valid for gal.  However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a psf, and the others will be described in the gal section.
 
 Valid psf fields are:
 * **type** = str_value (required)  Valid options are:
