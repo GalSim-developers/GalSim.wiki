@@ -30,33 +30,28 @@ The psf field defines the profile of the psf.  Technically, any profile can be u
 
 Valid psf fields are:
 * **type** = str_value (required)  Valid options are:
-    * 'Gaussian' which uses the following fields:
+    * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)).  This uses the following fields:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)  
-
-    * 'Moffat' which uses the following fields:
+    * 'Moffat'  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta).  This uses the following fields:
         * **beta** = float_value (required)
         * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **trunc** = float_value (default=0)  The profile can be truncated to 0 at some radius if desired.  The default = 0 means no truncation.
-
-    * 'Airy' which uses the following fields:
-        * **lam_over_D** = float_value (required) (TODO: this is the only parameter name with a capital letter.  Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
-        * **obscuration** = float_value (default = 0)
-
-    * 'Kolmogorov' which uses the following fields:
+    * 'Airy'  A simple Airy disk.  (Typically one would convolve this by some model of the atmospheric component of the PSF.)  This uses the following fields:
+        * **lam_over_D** = float_value (required)  Lambda / telescope_diameter.  (TODO: this is the only parameter name with a capital letter.  Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
+        * **obscuration** = float_value (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
+    * 'Kolmogorov'  A Kolmogorov turbulent spectrum: I(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
         * **lam_over_r0** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
-
-    * 'AtmosphericPSF' is currently an older implementation of Kolmogorov, but we've kept the name because it will eventually be our class for modeling multiple-layer atmospheres (TODO).  For now, the valid options are:
+    * 'AtmosphericPSF'  Currently an older implementation of Kolmogorov, but we've kept the name because it will eventually be our class for modeling multiple-layer atmospheres (TODO).  For now, this uses the following fields:
         * **lam_over_r0** = float_value (either lam_over_r0 or fwhm is required)  Lambda / r0 where r0 is the Fried parameter.
         * **fwhm** = float_value (either lam_over_r0 or fwhm is required)
         * **oversampling** = float_value (default = 1.5)
-
-    * 'OpticalPSF' which uses the following fields:
+    * 'OpticalPSF'  A PSF from aberrated telescope optics.  This uses the following fields:
         * **lam_over_D** = float_value (required)
         * **defocus** = float_value (default = 0)
         * **astig1** = float_value (default = 0)
@@ -68,16 +63,13 @@ Valid psf fields are:
         * **obscuration** = float_value (default = 0)
         * **oversampling** = float_value (default = 1.5)
         * **pad_factor** = float_value (default = 1.5)
-
-    * 'Sum' or 'Add' which uses the following field:
-        * **items** = list (required)  A list of profiles to be added together.
-
-    * 'Convolution' or 'Convolve' which uses the following field:
-        * **items** = list (required)  A list of profiles to be convolved together.
-
-    * 'List' which uses the following fields:
-        * **items** = list (required)  A list of profiles to be convolved together.
-        * **index** = int_value (default = Sequence from 0 to len(items)-1)
+    * 'Sum' or 'Add'  Add several profiles together.  This uses the following field:
+        * **items** = list (required)  A list of profiles to be added.
+    * 'Convolution' or 'Convolve'  Convolve several profiles together.  This uses the following field:
+        * **items** = list (required)  A list of profiles to be convolved.
+    * 'List'  Select profile from a list.  This uses the following fields:
+        * **items** = list (required)  A list of profiles.
+        * **index** = int_value (default = Sequence from 0 to len(items)-1)  Which item in the list to select each time.
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
 
@@ -89,28 +81,28 @@ The gal field defines the profile of the psf.  As described above for the psf, a
 
 Valid gal fields are:
 * **type** = str_value (required)  Valid options are:
-    * 'Gaussian' which uses the following fields:
+    * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)).  This uses the following fields:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
-    * 'Exponential' which uses the following fields:
+    * 'Exponential'  A radial exponential profile: I(r) ~ exp(-r/scale_radius).  This uses the following fields:
         * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
-    * 'Sersic' which uses the following fields:
-        * **n** = float_value (required)  The Sersic index
+    * 'Sersic'  A Sersic profile: I(r) ~ exp(-b r^(-1/n)).  This uses the following fields:
+        * **n** = float_value (required)
         * **half_light_radius** = float_value (required)
-    * 'DeVaucouleurs' which uses the following field:
+    * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic).  This uses the following field:
         * **half_light_radius** = float_value (required)
-    * 'RealGalaxy' This requires that input.real_catalog be specified.  It uses the following field:
+    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image.  This requires that input.real_catalog be specified.  It uses the following field:
         * **index** = int_value (required)  Which item in the catalog to use.  (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and max is not specified, then max is automatically set to the number of items in the catalog - 1.
-    * 'Sum' or 'Add' which uses the following field:
-        * **items** = list (required)  A list of profiles to be added together.
-    * 'Convolution' or 'Convolve' which uses the following field:
-        * **items** = list (required)  A list of profiles to be convolved together.
-    * 'List' which uses the following fields:
-        * **items** = list (required)  A list of profiles to be convolved together.
-        * **index** = int_value (default = Sequence from 0 to len(items)-1)
+    * 'Sum' or 'Add'  Add several profiles together.  This uses the following field:
+        * **items** = list (required)  A list of profiles to be added.
+    * 'Convolution' or 'Convolve'  Convolve several profiles together.  This uses the following field:
+        * **items** = list (required)  A list of profiles to be convolved.
+    * 'List'  Select profile from a list.  This uses the following fields:
+        * **items** = list (required)  A list of profiles.
+        * **index** = int_value (default = Sequence from 0 to len(items)-1)  Which item in the list to select each time.
 * **flux** = float_value (default = 1.0)  Set the flux of the galaxy in ADU.  Note that the component items in a Sum can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge).  Then the outer level profile can set the real flux for the whole thing.
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.  (TODO: Do we want a way to specify this a mu = log(scale) rather than scale?)
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.  (TODO: Does this currently preserve flux?  Do we want it to?)
