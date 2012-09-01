@@ -43,7 +43,7 @@ Valid psf fields are:
     * 'Airy'  A simple Airy disk.  (Typically one would convolve this by some model of the atmospheric component of the PSF.)  This uses the following fields:
         * **lam_over_D** = float_value (required)  Lambda / telescope_diameter.  (TODO: this is the only parameter name with a capital letter.  Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
         * **obscuration** = float_value (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
-    * 'Kolmogorov'  A Kolmogorov turbulent spectrum: I(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
+    * 'Kolmogorov'  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
         * **lam_over_r0** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
