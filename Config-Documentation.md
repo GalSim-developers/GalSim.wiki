@@ -33,8 +33,7 @@ Valid psf fields are:
     * 'Gaussian' which uses the following fields:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
-        * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
-
+        * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)  
     * 'Moffat' which uses the following fields:
         * **beta** = float_value (required)
         * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
