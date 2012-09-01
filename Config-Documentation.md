@@ -6,7 +6,7 @@ Our example config files are all yaml files, which get read using the executable
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory.  See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information.
 
-Not everything that is described in this documentation is currently enabled in the code.  Any item that is marked "TODO" is not currently working the way we want.  If you'd really like one of these features to be added, please let us know.  This will help us prioritize work.  We'll (probably) get to everything eventually, but we'd rather work on things that users actually want.  :)
+Not everything that is described in this documentation is currently enabled in the code.  Any item that is marked "TODO" is not currently working the way we want.  If you'd really like one of these features to be added, please let us know.  This will help us prioritize work.  We'll (probably) get to everything eventually, but we'd rather work on things that users actually want.  :)  Similarly, if there is something that you want to do that doesn't seem to be possible with the current configuration options, please let us know that too.
 
 ## The top level fields
 
