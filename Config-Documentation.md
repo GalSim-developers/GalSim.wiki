@@ -212,17 +212,142 @@ Valid output fields are:
 
 ### float_value
 
+Options are:
+* A normal float value (e.g. 1.8)
+* Anything that python can convert into a float (e.g. '1.8')
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
+            * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
+            * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
+        * 'Random'  Generate random values uniformly distributed within a range.  This uses the following fields:
+            * **min** = float_value (required)
+            * **max** = float_value (required)
+        * 'RandomGaussian'  Generate random values from a Gaussian deviate.  This uses the following fields:
+            * **sigma** = float_value (required)
+            * **mean** = float_vale (default = 0)
+            * **min** = float_value (default = None)
+            * **max** = float_value (default = None)
+        * 'Sequence'  Generate a sequence of values.  This uses the following fields:
+            * **min** = float_value (default = 0)
+            * **max** = float_value (default = None)  Note: if max is provided, once a value exceeds max, the sequence will repeat starting with min again.
+            * **step** = float_value (default = 1)
+            * **repeat** = int_value (default = 1) How many times to repeat the same value before moving on.
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of float_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
+
 ### int_value
+
+Options are:
+* A normal int value (e.g. 8)
+* Anything that python can convert into an int (e.g. 8.0, '8')  (TODO: I think 8.7 will silently convert to 8.  Probably want this to give some kind of warning if not an error.)
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
+            * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
+            * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
+        * 'Random'  Generate a random value uniformly distributed within a range.  This uses the following fields:
+            * **min** = int_value (required)
+            * **max** = int_value (required)  Note: the range includes both min and max.
+        * 'Sequence'  Generate a sequence of values.  This uses the following fields:
+            * **min** = int_value (default = 0)
+            * **max** = int_value (default = None)  Note: if max is provided, the sequence includes max.  After this value, the sequence will repeat starting with min again.
+            * **step** = int_value (default = 1)  (TODO: I think negative steps aren't implemented correctly in conjunction with max.)
+            * **repeat** = int_value (default = 1) How many times to repeat the same value before moving on.
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of int_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
 ### bool_value
 
+Options are:
+* A normal bool value (i.e. True or False)
+* Anything that python can convert into a float (e.g. 1, '1', 'True')  (TODO: Add things like 'yes', no', etc.?)
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
+            * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
+            * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of bool_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
+
 ### str_value
+
+Options are:
+* A normal str value (e.g. 'out.fits')
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
+            * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
+            * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of str_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
 ### angle_value
 
+Options are:
+* A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds.  These may be abbreviated as rad, deg, hr, arcmin, arcsec.  (e.g. '45 deg')
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'Random'  Generate a random value uniformly distributed within a range.  This uses the following fields:
+            * **min** = angle_value (required)
+            * **max** = angle_value (required)
+        * 'RandomAngle'  Generate a random angle from 0 to 2pi radians.
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of angle_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
+
 ### shear_value
 
+Options are:
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'E1E2' Specify as a distortion in cartesian coordinates.  This uses the following fields:
+            * **e1** = float_value (required)
+            * **e2** = float_value (required)
+        * 'EBeta' Specify as a distortion in polar coordinates.  This uses the following fields:
+            * **e** = float_value (required)
+            * **beta** = angle_value (required)
+        * 'G1G2' Specify as a reduced shear in cartesian coordinates.  This uses the following fields:
+            * **e1** = float_value (required)
+            * **e2** = float_value (required)
+        * 'GBeta' Specify as a reduced shear in polar coordinates.  This uses the following fields:
+            * **g** = float_value (required)
+            * **beta** = angle_value (required)
+        * 'Eta1Eta2' Specify as a conformal shear in cartesian coordinates.  This uses the following fields:
+            * **eta1** = float_value (required)
+            * **eta2** = float_value (required)
+        * 'EtaBeta' Specify as a conformal shear in polar coordinates.  This uses the following fields:
+            * **eta** = float_value (required)
+            * **beta** = angle_value (required)
+        * 'QBeta' Specify as an axis ratio and position angle.  This uses the following fields:
+            * **q** = float_value (required)
+            * **beta** = angle_value (required)
+        * 'Ring' Generate shears in a ring for a ring test.  (Use num=2 to get pairs of 90 degree rotated galaxies.)  This uses the following fields:
+            * **num** = int_value (required)
+            * **first** = shear_value (required)
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of shear_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
+
 ### shift_value
+
+Options are:
+* A normal float value (e.g. 1.8)
+* Anything that python can convert into a float (e.g. '1.8')
+* A dict with:
+    * **type** = str_value (required).  Valid options are:
+        * 'DXDY' Specify dx and dy separately.  This uses the following fields:
+            * **dx** = float_value (required)
+            * **dy** = float_value (required)
+        * 'RandomCircle'  Generate a random value uniformly distributed within a range.  This uses the following fields:
+            * **radius** = float_value (required)  The size of the circle within which to draw a random value.
+        * 'List'  Select items from a list.  This uses the following fields:
+            * **items** = list (required)  A list of shift_value items.
+            * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
 ## TODO list (other than things listed as TODO above)
 
