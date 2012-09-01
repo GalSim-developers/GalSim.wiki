@@ -34,9 +34,6 @@ Valid psf fields are:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)  
-  
-
-          
 
     * 'Moffat' which uses the following fields:
         * **beta** = float_value (required)
