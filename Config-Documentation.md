@@ -78,7 +78,6 @@ Valid psf fields are:
     * 'List' which uses the following fields:
         * **items** = list (required)  A list of profiles to be convolved together.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)
-
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
 
