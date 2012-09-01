@@ -22,7 +22,7 @@ None of these are technically required, although it is an error to have _neither
 
 We'll go through each one in turn.  As we do, some values will be called float_value, int_value, etc.  These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog).  We defer the descriptions of those to the next section "Setting values" that explains how you can specify each kind of value.
 
-In addition each value will have either (required) or (default = something) to indicate whether the item is required or if there is some sensible default value.
+In addition each value will have either (required) or (default = something) to indicate whether the item is required or if there is some sensible default value.  Occasionally, the default will be None which usually means that the action in question won't be done at all, rather than done using some default value.  Also, sometimes no item is individually required, but one of several is.
 
 ### psf
 
