@@ -125,7 +125,7 @@ Valid pix fields are:
         * **xw** = float_value (required)
         * **yw** = float_value (default = xw)
 
-All the other modifiers like flux, ellip, etc. that gal has are also valid here.
+All of the modifiers like flux, ellip, etc. that gal has are also valid here.
 
 ### image
 
