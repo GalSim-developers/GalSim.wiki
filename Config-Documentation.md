@@ -336,6 +336,8 @@ Options are:
         * 'List'  Select items from a list.  This uses the following fields:
             * **items** = list (required)  A list of shear_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
+        * 'PowerSpectrum'  (TODO) Select randomly given a power spectrum.  See Issue #216
+        * 'HaloModel'  (TODO) Select randomly given a halo model.  See Issue #216
 
 ### shift_value
 
