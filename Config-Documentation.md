@@ -115,6 +115,8 @@ Valid gal fields are:
 
 Note: The modification items (flux through shift) are done in the above order.  Some of these operations do not commute with each other, so the order is important.  The first few (flux, dilate, ellip, rotate) are typically used to define the intrinsic profile of the galaxy.  The next two (magnify and shear) are typically used to define how the profile is modified by lensing.  The last one is used to provide variations in the sub-pixel position of the galaxy on the image.
 
+Also, resolution and signal_to_noise are only valid at the top level -- not for objects that are part of a Sum, Convolution, or List.
+
 ### pix
 
 The pix field defines the profile of the pixel.  However, you will almost never need to specify this one.  The default is to use the same pixel shape as the image uses, namely a square pixel whose size is image.pixel_scale.  However, if you want to model something a bit unusual like a slightly non-square pixel, or a non-uniform response across the pixel or something, then you might want to use this.  Of course, any profile type that is valid for psf or gal is technically allowed here as well.  But there is really only one that probably makes sense to use.
