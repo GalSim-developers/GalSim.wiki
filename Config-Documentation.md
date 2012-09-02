@@ -204,13 +204,13 @@ Valid output fields are:
 * **psf** = dict (default = None)  You can optionally output noiseless images of the PSF used for each galaxy.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the psf image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the psf image to another hdu in the main file.  (TODO)
-* (TODO) **weight** = dict (default = None)  You can optionally output the weight image.  This uses the following fields:
+* **weight** = dict (default = None)  (TODO)  You can optionally output the weight image.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the weight image to another hdu in the main file.
-* (TODO This will be relevant when we add the ability to add defects to the images) **badpix** = dict (default = None)  You can optionally output the bad-pixel mask image.  This uses the following fields:
+* **badpix** = dict (default = None)  (TODO This will be relevant when we add the ability to add defects to the images)  You can optionally output the bad-pixel mask image.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file. 
-* (TODO) **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
+* **nproc** = int_value  (default = 1)  (TODO)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
 
 ## Setting values
 
@@ -354,8 +354,6 @@ Options are:
 ## TODO list (other than things listed as TODO above)
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_D in BD3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
-
-* There are a bunch of places where I read a value in from the config file just as a value, rather than letting it get parsed by the mechanism that looks for a dict with a type. I should just make it a policy to have every value read in that way, even if I can't imagine a use for it. Somebody probably will eventually, so better just to have the parsing mechanism in place.
 
 * I already mentioned that I need to add the ability to make a bunch of files rather than just one. Part of making this work is to add a way to generate file_names in the usual way of incrementing a numeric portion (mytests0001.fits, mytests0002.fits, etc.).
 
