@@ -131,18 +131,37 @@ All of the modifiers like flux, ellip, etc. that gal has are also valid here.
 
 ### image
 
-The image field defines some information about how to draw the image _of each object_.  The information about how to assemble these independent postage stamps into a larger image (if desired) is specified by output.image_type
+The image field defines some extra information about how to draw the images.  
 
 Valid image fields are:
-* **size** = int_value (default = 0)  If you want square images for each objects (common), you just need to set this one value and the images will be size x size.  The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
-* **xsize** = int_value (default = size)  If you want non-square images, you can specify xsize and ysize separately instead.  It is an error for only one of them to be non-zero.
-* **ysize** = int_value (default = size)
+* **type** = str_value (default = 'Single')  Valid options are:
+    * 'Single' The image contains a single object at the center (unless it has been shifted of course -- see shift attribute above).  This uses the following fields:
+        * **size** = int_value (default = 0)  If you want square images for each object (common), you just need to set this one value and the images will be size x size.  The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
+        * **xsize** = int_value (default = size)  If you want non-square images, you can specify xsize and ysize separately instead.  It is an error for only one of them to be non-zero.
+        * **ysize** = int_value (default = size)
+    * 'Tiled' The image consists of a tiled array of postage stamps.  This uses the following fields:
+        * **nx_tiles** = int_value (required)
+        * **ny_tiles** = int_value (required)
+        * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
+        * **stamp_xsize** = int_value (default = size)
+        * **stamp_ysize** = int_value (default = size)
+        * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.  (TODO: The noise in the overlap is wrong currently.  It gets the noise from each component, rather than just once.)
+        * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
+        * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
+    * 'Scatter' (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
+        * **size** = int_value (either size or both xsize and ysize are required)
+        * **xsize** = int_value (either size or both xsize and ysize are required)
+        * **ysize** = int_value (either size or both xsize and ysize are required)
+        * **nobjects** = int_value (required)
+        * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
+        * **stamp_xsize** = int_value (default = size)
+        * **stamp_ysize** = int_value (default = size)
 * **pixel_scale** = float_value (default = 1.0)  The pixel scale in arcsec.  Most size parameters for the profiles are taken to be specified in arcsec.  If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.
 * **random_seed** = int_value (default = 0)  The initial random seed value to use for the first object.  Each successive object gets the next integer value in sequence.  We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image.  The default = 0 means to use the time as the initial seed.
 * **draw_method** = str_value (default = 'fft')  Valid options are:
     * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image.  (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
     * 'phot'  Use photon shooting instead, which may be faster for low S/N objects.  
-        * (TODO) **max_extra_noise_fraction** I currently hard-code the noise = sky_variance/100 parameter for drawShoot. That is, if you've shot enough photons that the shooting noise drops to this value, go ahead and stop, even if it's not at nphotons = flux yet. This means that after adding the sky noise, the galaxy part of the image will have up to 1% extra noise than it should have. This seems a reasonable choice, but it might be worth making this a parameter that the user can specify.  And it would be nice to have a shorter name than max_extra_noise_fraction if someone has an idea.
+        * **max_extra_noise** = float_value (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise.  This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
 * **noise** = dict  Specify the kind of noise you want added to the image.
     * **type** = str_value (required)  Valid options are:
         * 'Gaussian' which uses the following fields:
@@ -181,36 +200,24 @@ Valid input fields are:
 The output field indicates where to write the output files and what kind of output format they should be.
 
 Valid output fields are:
+* **type** = str_value (default = 'Fits')  Valid options are:
+    * 'Fits' A simple fits file.
+    * 'MultiFits' A multi-extension fits file.  This uses the following field:
+        * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+    * 'DataCube' A fits data cube.  This uses the following field:
+        * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
 * **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
-    * (TODO) Should allow this to be a list of str_value to make multiple files rather than just one.
 * **dir** = str_value (default = '.')  Which directory to put the output file.
-* **type** = str_value (default = 'fits')  Valid options are:
-    * 'fits' A simple fits file.
-    * 'multi_fits' A multi-extension fits file, which uses the following field:
-        * **nimages** = int_value (default if using an input catalog, use the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
-    * 'data_cube' A fits data cube, which uses the following field:
-        * **nimages** = int_value (default if using an input catalog, use the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
-* **image_type** = str_value (default = 'single')  Valid options are:
-    * 'single' An image of a single object
-    * 'tiled' A tiled array of postage stamps, which uses the following fields:
-        * **nx_tiles** = int_value (required)
-        * **ny_tiles** = int_value (required)
-        * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.  (TODO: The noise in the overlap is wrong currently.  It gets the noise from each component, rather than just once.)
-        * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
-        * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
-    * (TODO) 'random' Place the postage stamp images randomly on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
-        * **xsize** = int_value (required)
-        * **ysize** = int_value (required)
-        * **nobjects** = int_value (required)
+* **nfiles** = int_value (default = 1)  How many files to build.  Note: if nfiles > 1, then file_name and/or dir should not be a simple string.  Rather it should be some generated string that provides a different save location for each file.  See the section below on setting str_value.
 * **psf** = dict (default = None)  You can optionally output noiseless images of the PSF used for each galaxy.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the psf image to a different file (in the same directory as the main image).
-    * **hdu** = int_value (either file_name or hdu is required)  Write the psf image to another hdu in the main file.  (TODO)
+    * **hdu** = int_value (either file_name or hdu is required) (TODO)  Write the psf image to another hdu in the main file.  (This option is only possible if type == 'Fits')
 * **weight** = dict (default = None)  (TODO)  You can optionally output the weight image.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the weight image to a different file (in the same directory as the main image).
-    * **hdu** = int_value (either file_name or hdu is required)  Write the weight image to another hdu in the main file.
-* **badpix** = dict (default = None)  (TODO This will be relevant when we add the ability to add defects to the images)  You can optionally output the bad-pixel mask image.  This uses the following fields:
+    * **hdu** = int_value (either file_name or hdu is required)  Write the weight image to another hdu in the main file.  (This option is only possible if type == 'Fits')
+* **badpix** = dict (default = None)  (TODO -- This will be relevant when we add the ability to add defects to the images)  You can optionally output the bad-pixel mask image.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
-    * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file. 
+    * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file.  (This option is only possible if type == 'Fits')
 * **nproc** = int_value  (default = 1)  (TODO)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
 
 ## Setting values
