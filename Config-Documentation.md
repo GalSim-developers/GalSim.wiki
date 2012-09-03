@@ -148,7 +148,7 @@ Valid image fields are:
         * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.  (TODO: The noise in the overlap is wrong currently.  It gets the noise from each component, rather than just once.)
         * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
         * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
-    * 'Scatter' (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
+    * 'Scattered' (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
         * **size** = int_value (either size or both xsize and ysize are required)
         * **xsize** = int_value (either size or both xsize and ysize are required)
         * **ysize** = int_value (either size or both xsize and ysize are required)
