@@ -70,6 +70,7 @@ Valid psf fields are:
     * 'List'  Select profile from a list.  This uses the following fields:
         * **items** = list (required)  A list of profiles.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)  Which item in the list to select each time.
+* **flux** = float_value (default = 1.0)  Set the flux.  This is usually not needed (or desired), since PSF's should always have unit flux.  However, if you add two profiles together, you should either set flux=1.0 explicitly for the compound profile, or make sure the component profiles have (relative) fluxes set that sum to 1.0.
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
 
