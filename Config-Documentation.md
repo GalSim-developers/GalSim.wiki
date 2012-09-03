@@ -181,7 +181,7 @@ Valid input fields are:
 The output field indicates where to write the output files and what kind of output format they should be.
 
 Valid output fields are:
-* **file_name** = str_value (default = <config file root name>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
+* **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
     * (TODO) Should allow this to be a list of str_value to make multiple files rather than just one.
 * **dir** = str_value (default = '.')  Which directory to put the output file.
 * **type** = str_value (default = 'fits')  Valid options are:
