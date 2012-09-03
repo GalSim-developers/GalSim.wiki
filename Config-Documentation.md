@@ -206,6 +206,8 @@ Valid output fields are:
         * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
     * 'DataCube' A fits data cube.  This uses the following field:
         * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+    * 'List' Return the images internally as a python list.  Obviously, this isn't useful when running something on the command line, but it can be useful when the config parsing is part of a larger python program.  This uses the following field:
+        * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
 * **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
 * **dir** = str_value (default = '.')  Which directory to put the output file.
 * **nfiles** = int_value (default = 1)  How many files to build.  Note: if nfiles > 1, then file_name and/or dir should not be a simple string.  Rather it should be some generated string that provides a different save location for each file.  See the section below on setting str_value.
