@@ -146,10 +146,10 @@ Valid image fields are:
         * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
         * **stamp_xsize** = int_value (default = size)
         * **stamp_ysize** = int_value (default = size)
-        * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.  (TODO: The noise in the overlap is wrong currently.  It gets the noise from each component, rather than just once.)
+        * **border** = int_value (default = 0) number of pixels between tiles.  Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
         * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
-    * 'Scattered' (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
+    * 'Scattered'  (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
         * **size** = int_value (either size or both xsize and ysize are required)
         * **xsize** = int_value (either size or both xsize and ysize are required)
         * **ysize** = int_value (either size or both xsize and ysize are required)
@@ -157,7 +157,10 @@ Valid image fields are:
         * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
         * **stamp_xsize** = int_value (default = size)
         * **stamp_ysize** = int_value (default = size)
+        * **xcen** = float_value (default = Random from 0..xsize)  x positions of the center of each stamp on the main image
+        * **ycen** = float_value (default = Random from 0..ysize)  y positions of the center of each stamp on the main image
 * **pixel_scale** = float_value (default = 1.0)  The pixel scale in arcsec.  Most size parameters for the profiles are taken to be specified in arcsec.  If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.
+* **sky_level** = float_value (default = 0.0)  (TODO) The background level of the image.
 * **random_seed** = int_value (default = 0)  The initial random seed value to use for the first object.  Each successive object gets the next integer value in sequence.  We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image.  The default = 0 means to use the time as the initial seed.
 * **draw_method** = str_value (default = 'fft')  Valid options are:
     * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image.  (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
@@ -169,12 +172,12 @@ Valid image fields are:
             * **sigma** = float_value (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = float_value (either sigma or variance is required)  The variance of the noise in ADU^2.
         * 'Poisson' which uses the following fields:
-            * **sky_level** = float_value (required)  The sky level in ADU/arcsec^2 to use for the noise.  Note: this doesn't add this level as a background level to the image.  It just adds noise consistent with there having been this level of sky before sky subtraction.  (TODO: Add an option to have a background sky level in the final image.)
+            * **sky_level** = float_value (default = image.sky_level if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  Note: this doesn't add this level as a background level to the image.  It just adds noise consistent with there having been this level of sky before sky subtraction.  
         * 'CCDNoise' which uses the following fields:
-            * **sky_level** = float_value (required)  The sky level in ADU/arcsec^2 to use for the noise.
+            * **sky_level** = float_value (default = image.sky_level if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.
             * **gain** = float_value (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = float_value (default = 0.0)  The CCD read noise in ADU.
-* **wcs** = dict  Specify a WCS shear to apply to the image.  (TODO: Not sure if this is implemented correctly.  Need to verify accuracy.)  (TODO: Should add in more WCS types than just a simple shear.)
+* **wcs** = dict  Specify a WCS shear to apply to the image.  (TODO: Should add in more WCS types than just a simple shear.)
     * **shear** = shear_value (required)  The shear to apply.
 * **nproc** = int_value  (default = 1)  Specify the number of processors to use when drawing images.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
@@ -207,7 +210,7 @@ Valid output fields are:
         * **nimages** = int_value (default if using an input catalog and the image type is Single is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
     * 'DataCube' A fits data cube.  This uses the following field:
         * **nimages** = int_value (default if using an input catalog and the image type is Single is the number of entries in the input catalog; otherwise required) The number of images in the data cube (i.e. the third dimension of the cube).
-* **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
+* **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.
 * **dir** = str_value (default = '.')  Which directory to put the output file.
 * **nfiles** = int_value (default = 1)  How many files to build.  Note: if nfiles > 1, then file_name and/or dir should not be a simple string.  Rather it should be some generated string that provides a different save location for each file.  See the section below on setting str_value.
 * **psf** = dict (default = None)  You can optionally output noiseless images of the PSF used for each galaxy.  This uses the following fields:
@@ -219,7 +222,7 @@ Valid output fields are:
 * **badpix** = dict (default = None)  (TODO -- This will be relevant when we add the ability to add defects to the images)  You can optionally output the bad-pixel mask image.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file.  (This option is only possible if type == 'Fits')
-* **nproc** = int_value  (default = 1)  (TODO)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
+* **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files.  If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.  If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
 
 ## Setting values
 
@@ -366,7 +369,7 @@ Options are:
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_D in BD3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
 
-* I already mentioned that I need to add the ability to make a bunch of files rather than just one. Part of making this work is to add a way to generate file_names in the usual way of incrementing a numeric portion (mytests0001.fits, mytests0002.fits, etc.).
+* For the multiple files option to be useful, we need to add a way to generate file_names in the usual way of incrementing a numeric portion (mytests0001.fits, mytests0002.fits, etc.).
 
 * Some of the config reading is not really multiprocess-safe. e.g. Things that are generated with a sequence will potentially be done out of order by multiprocessing, so the sequence values will be wrong. One way I thought to fix this is to do all the config parsing in the main thread and then pass the profile to be drawn to each sub-process, which would actually draw the image (the slow part of the code, so what we want to multi-process). However, this requires issue #218.
 
