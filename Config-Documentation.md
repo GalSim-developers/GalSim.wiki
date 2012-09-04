@@ -2,7 +2,7 @@
 
 The basic configuration method is to use a dictionary which can be parsed in python.  Within that structure, each field can either be a value, another dictionary which is then further parsed, or occasionally a list of items (which can be either values or dictionaries).  The hierarchy can go as deep as necessary. 
 
-Our example config files are all yaml files, which get read using the executable galsim_yaml.  (TODO: Get this installed into PREFIX/bin so it's in the user's path.)  This is a nice format for config files, but it's not required.  Anything that can represent a dictionary will do.  (TODO: For example, we also provide an executable galsim_json, which reads in and processes json-style config files.)
+Our example config files are all yaml files, which get read using the executable galsim_yaml.  This is a nice format for config files, but it's not required.  Anything that can represent a dictionary will do.  For example, we also provide an executable galsim_json, which reads in and processes json-style config files.
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory.  See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information.  This file is meant to be more of a reference once you already have the basic idea of how the config files generally work.
 
