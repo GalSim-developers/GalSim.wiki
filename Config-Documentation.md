@@ -29,7 +29,7 @@ In addition each value will have either (required) or (default = something) to i
 The psf field defines the profile of the psf.  Technically, any profile can be used for either psf or gal (or even pix).  Internally, we don't restrict which profiles are valid for psf and which are valid for gal.  However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a psf, and the others will be described in the gal section.
 
 Valid psf fields are:
-* **type** = str_value (required)  Valid options are:
+* **type** = str (required)  Valid options are:
     * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)).  This uses the following fields:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
@@ -81,7 +81,7 @@ Note: There are more ways to modify a profile than the two I listed above (dilat
 The gal field defines the profile of the psf.  As described above for the psf, any profile can be used for either psf or gal.  Here we describe the types that are more likely to be used as a galaxy profile.
 
 Valid gal fields are:
-* **type** = str_value (required)  Valid options are:
+* **type** = str (required)  Valid options are:
     * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)).  This uses the following fields:
         * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
@@ -123,7 +123,7 @@ Also, resolution and signal_to_noise are only valid for the top level gal -- not
 The pix field defines the profile of the pixel.  However, you will almost never need to specify this one.  The default is to use the same pixel shape as the image uses, namely a square pixel whose size is image.pixel_scale.  However, if you want to model something a bit unusual like a slightly non-square pixel, or a non-uniform response across the pixel or something, then you might want to use this.  Of course, any profile type that is valid for psf or gal is technically allowed here as well.  But there is really only one that probably makes sense to use.
 
 Valid pix fields are:
-* **type** = str_value (required)  Valid options are:
+* **type** = str (required)  Valid options are:
     * 'Pixel' which uses the following fields:
         * **xw** = float_value (required)
         * **yw** = float_value (default = xw)
@@ -135,7 +135,7 @@ All of the modifiers like flux, ellip, etc. that gal has are also valid here.
 The image field defines some extra information about how to draw the images.  
 
 Valid image fields are:
-* **type** = str_value (default = 'Single')  Valid options are:
+* **type** = str (default = 'Single')  Valid options are:
     * 'Single' The image contains a single object at the center (unless it has been shifted of course -- see shift attribute above).  This uses the following fields:
         * **size** = int_value (default = 0)  If you want square images for each object (common), you just need to set this one value and the images will be size x size.  The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
         * **xsize** = int_value (default = size)  If you want non-square images, you can specify xsize and ysize separately instead.  It is an error for only one of them to be non-zero.
@@ -167,7 +167,7 @@ Valid image fields are:
     * 'phot'  Use photon shooting instead, which may be faster for low S/N objects.  
         * **max_extra_noise** = float_value (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise.  This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
 * **noise** = dict  Specify the kind of noise you want added to the image.
-    * **type** = str_value (required)  Valid options are:
+    * **type** = str (required)  Valid options are:
         * 'Gaussian' which uses the following fields:
             * **sigma** = float_value (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = float_value (either sigma or variance is required)  The variance of the noise in ADU^2.
@@ -204,7 +204,7 @@ Valid input fields are:
 The output field indicates where to write the output files and what kind of output format they should be.
 
 Valid output fields are:
-* **type** = str_value (default = 'Fits')  Valid options are:
+* **type** = str (default = 'Fits')  Valid options are:
     * 'Fits' A simple fits file.
     * 'MultiFits' A multi-extension fits file.  This uses the following field:
         * **nimages** = int_value (default if using an input catalog and the image type is Single is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
@@ -232,7 +232,7 @@ Options are:
 * A normal float value (e.g. 1.8)
 * Anything that python can convert into a float (e.g. '1.8')
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
@@ -259,7 +259,7 @@ Options are:
 * A normal int value (e.g. 8)
 * Anything that python can convert into an int (e.g. 8.0, '8')  (TODO: I think 8.7 will silently convert to 8.  Probably want this to give some kind of warning if not an error.)
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
@@ -281,7 +281,7 @@ Options are:
 * A normal bool value (i.e. True or False)
 * Anything that python can convert into a float (e.g. 1, '1', 'True')  (TODO: Add things like 'yes', no', etc.?)
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
@@ -294,7 +294,7 @@ Options are:
 Options are:
 * A normal str value (e.g. 'out.fits')
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
@@ -307,7 +307,7 @@ Options are:
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds.  These may be abbreviated as rad, deg, hr, arcmin, arcsec.  (e.g. '45 deg')
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'Random'  Generate a random value uniformly distributed within a range.  This uses the following fields:
             * **min** = angle_value (required)
             * **max** = angle_value (required)
@@ -320,7 +320,7 @@ Options are:
 
 Options are:
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'E1E2' Specify as a distortion in cartesian coordinates.  This uses the following fields:
             * **e1** = float_value (required)
             * **e2** = float_value (required)
@@ -355,7 +355,7 @@ Options are:
 
 Options are:
 * A dict with:
-    * **type** = str_value (required).  Valid options are:
+    * **type** = str (required).  Valid options are:
         * 'DXDY' Specify dx and dy separately.  This uses the following fields:
             * **dx** = float_value (required)
             * **dy** = float_value (required)
