@@ -279,12 +279,14 @@ Options are:
 
 Options are:
 * A normal bool value (i.e. True or False)
-* Anything that python can convert into a bool (e.g. 1, '1', 'true')
+* Anything that python can convert into a bool (e.g. 1, 0.0)
+* Some reasonable (case-insensitive) strings: 'true'/'false', 'yes'/'no', '1'/'0'
 * A dict with:
     * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
+        * 'Random'  Generate a random bool value.  (The min/max values do not need to be specified, since the only thing that makes sense here is min=0 and max=1, so we just do that.)
         * 'List'  Select items from a list.  This uses the following fields:
             * **items** = list (required)  A list of bool_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
@@ -309,9 +311,8 @@ Options are:
 * A dict with:
     * **type** = str (required).  Valid options are:
         * 'Random'  Generate a random value uniformly distributed within a range.  This uses the following fields:
-            * **min** = angle_value (required)
-            * **max** = angle_value (required)
-        * 'RandomAngle'  Generate a random angle from 0 to 2pi radians.
+            * **min** = angle_value (default = 0 degrees)
+            * **max** = angle_value (default = 360 degrees)
         * 'List'  Select items from a list.  This uses the following fields:
             * **items** = list (required)  A list of angle_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
