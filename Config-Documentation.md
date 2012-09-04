@@ -96,7 +96,7 @@ Valid gal fields are:
     * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic).  This uses the following field:
         * **half_light_radius** = float_value (required)
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image.  This requires that input.real_catalog be specified.  It uses the following field:
-        * **index** = int_value (required)  Which item in the catalog to use.  (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to the number of items in the catalog - 1.  (Even more special: If index is a Sequence with step < 0 and first isn't specified, then first is set to this and last is set to 0.)
+        * **index** = int_value (default = Sequence from 0 to real_catalog.nobjects-1)  Which item in the catalog to use.  (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1.  (Even more special: If index is a Sequence with step < 0 and first isn't specified, then first is set to this and last is set to 0.)
     * 'Sum' or 'Add'  Add several profiles together.  This uses the following field:
         * **items** = list (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together.  This uses the following field:
