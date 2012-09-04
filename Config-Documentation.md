@@ -153,7 +153,7 @@ Valid image fields are:
         * **size** = int_value (either size or both xsize and ysize are required)
         * **xsize** = int_value (either size or both xsize and ysize are required)
         * **ysize** = int_value (either size or both xsize and ysize are required)
-        * **nobjects** = int_value (required)
+        * **nobjects** = int_value (default if using an input catalog and the output type is Fits is the number of entries in the input catalog; otherwise required)
         * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
         * **stamp_xsize** = int_value (default = size)
         * **stamp_ysize** = int_value (default = size)
@@ -204,9 +204,9 @@ Valid output fields are:
 * **type** = str_value (default = 'Fits')  Valid options are:
     * 'Fits' A simple fits file.
     * 'MultiFits' A multi-extension fits file.  This uses the following field:
-        * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+        * **nimages** = int_value (default if using an input catalog and the image type is Single is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
     * 'DataCube' A fits data cube.  This uses the following field:
-        * **nimages** = int_value (default if using an input catalog is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+        * **nimages** = int_value (default if using an input catalog and the image type is Single is the number of entries in the input catalog; otherwise required) The number of images in the data cube (i.e. the third dimension of the cube).
 * **file_name** = str_value (default = \<config file root name\>.fits)  You would typically want to specify this explicitly, but if you don't, then a my_test.yaml configuration file would output to my_test.fits.  (TODO This isn't working correctly yet.)
 * **dir** = str_value (default = '.')  Which directory to put the output file.
 * **nfiles** = int_value (default = 1)  How many files to build.  Note: if nfiles > 1, then file_name and/or dir should not be a simple string.  Rather it should be some generated string that provides a different save location for each file.  See the section below on setting str_value.
