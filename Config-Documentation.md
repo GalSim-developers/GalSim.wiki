@@ -96,7 +96,7 @@ Valid gal fields are:
     * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic).  This uses the following field:
         * **half_light_radius** = float_value (required)
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image.  This requires that input.real_catalog be specified.  It uses the following field:
-        * **index** = int_value (required)  Which item in the catalog to use.  (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and max is not specified, then max is automatically set to the number of items in the catalog - 1.
+        * **index** = int_value (required)  Which item in the catalog to use.  (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to the number of items in the catalog - 1.  (Even more special: If index is a Sequence with step < 0 and first isn't specified, then first is set to this and last is set to 0.)
     * 'Sum' or 'Add'  Add several profiles together.  This uses the following field:
         * **items** = list (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together.  This uses the following field:
@@ -245,9 +245,9 @@ Options are:
             * **min** = float_value (default = None)
             * **max** = float_value (default = None)
         * 'Sequence'  Generate a sequence of values.  This uses the following fields:
-            * **min** = float_value (default = 0)
-            * **max** = float_value (default = None)  Note: if max is provided, once a value exceeds max, the sequence will repeat starting with min again.
-            * **step** = float_value (default = 1)
+            * **first** = float_value (default = 0)
+            * **last** = float_value (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
+            * **step** = float_value (default = 1) The step size between items.
             * **repeat** = int_value (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list.  This uses the following fields:
             * **items** = list (required)  A list of float_value items.
@@ -267,9 +267,9 @@ Options are:
             * **min** = int_value (required)
             * **max** = int_value (required)  Note: the range includes both min and max.
         * 'Sequence'  Generate a sequence of values.  This uses the following fields:
-            * **min** = int_value (default = 0)
-            * **max** = int_value (default = None)  Note: if max is provided, the sequence includes max.  After this value, the sequence will repeat starting with min again.
-            * **step** = int_value (default = 1)  (TODO: I think negative steps aren't implemented correctly in conjunction with max.)
+            * **first** = int_value (default = 0)
+            * **last** = int_value (default = None)  Note: if last is provided, the sequence includes last (assuming the step value lets it be included).  After this value, the sequence will repeat starting with first again.
+            * **step** = int_value (default = 1) The step size between items.
             * **repeat** = int_value (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list.  This uses the following fields:
             * **items** = list (required)  A list of int_value items.
