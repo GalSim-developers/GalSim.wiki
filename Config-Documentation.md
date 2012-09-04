@@ -257,7 +257,7 @@ Options are:
 
 Options are:
 * A normal int value (e.g. 8)
-* Anything that python can convert into an int (e.g. 8.0, '8')  (TODO: I think 8.7 will silently convert to 8.  Probably want this to give some kind of warning if not an error.)
+* Anything that python can convert into an int (e.g. 8.0, '8')  Note: float values will silently drop any fractional part, so 8.7 will become 8.
 * A dict with:
     * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
@@ -279,7 +279,7 @@ Options are:
 
 Options are:
 * A normal bool value (i.e. True or False)
-* Anything that python can convert into a float (e.g. 1, '1', 'True')  (TODO: Add things like 'yes', no', etc.?)
+* Anything that python can convert into a bool (e.g. 1, '1', 'true')
 * A dict with:
     * **type** = str (required).  Valid options are:
         * 'InputCatalog'  Read the value from an input catalog.  This uses the following fields:
