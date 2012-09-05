@@ -194,9 +194,9 @@ Valid input fields are:
             * **comments** = str_value (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
         * 'FITS' (TODO)
 * **real_catalog** defines a catalog of real galaxy images. (TODO: cf. Issue #168. Might want this functionality to change after that issue gets more settled. e.g. multiple files?  preload default = True?)
+    * **image_dir** = str_value (required)  Directory containing the real galaxy images.
     * **file_name** = str_value (required)  Filename of the input catalog.
-    * **dir** = str_value (default = '.')  Directory catalog is in.
-    * **image_dir** = str_value (required)  Directory containing the images.
+    * **dir** = str_value (default = image_dir)  Directory catalog is in.
     * **preload** = bool_value (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested. 
 
 ### output
