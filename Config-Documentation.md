@@ -369,13 +369,21 @@ Options are:
 ## TODO list (including things listed as TODO above)
 
 * Implement gal.signal_to_noise for draw_method=phot. 
+
 * Implement image type = Scatter.
+
 * Implement adding a background sky level to the final image.
+
 * Add more WCS types than just a shear value.
+
 * Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
+
 * Make the real_catalog work with any changes that come out of issue #168.
+
 * Add the option of writing the psf image to another HDU in the same fits file.
+
 * Implement weight and badpix images.
+
 * Add a way to select a shear according to either a power spectrum or a halo model. See issue #216.
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_D in BD3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
