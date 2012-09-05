@@ -286,7 +286,7 @@ Options are:
         * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
             * **col** = int_value for ASCII catalog or str_value for FITS catalog (required)
             * **index** = int_value (default = Sequence from 0 to input_cat.nobjects-1)
-        * 'Random'  Generate a random bool value. (The min/max values do not need to be specified, since the only thing that makes sense here is min=0 and max=1, so we just do that.)
+        * 'Random'  Generate a random bool value. 
         * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = bool_value (default = 0)  For bool, the only two values in the sequence are 0 and 1, so step and last are not needed.
             * **repeat** = int_value (default = 1) How many times to repeat the same value before moving on.
@@ -317,9 +317,7 @@ Options are:
             * **theta** = float_value (required)
         * 'Degrees' or 'Deg'  Use a float_value as an angle in degrees. This uses the following field:
             * **theta** = float_value (required)
-        * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
-            * **min** = angle_value (default = 0 degrees)
-            * **max** = angle_value (default = 360 degrees)
+        * 'Random'  Generate a random angle uniformly distributed from 0 to 2pi radians.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = list (required)  A list of angle_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
