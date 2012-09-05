@@ -87,9 +87,8 @@ Valid gal fields are:
         * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
     * 'Exponential'  A radial exponential profile: I(r) ~ exp(-r/scale_radius). This uses the following fields:
-        * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
-        * **fwhm** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
-        * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
+        * **scale_radius** = float_value (exactly one of scale_radius or half_light_radius is required)
+        * **half_light_radius** = float_value (exactly one of scale_radius or half_light_radius is required)
     * 'Sersic'  A Sersic profile: I(r) ~ exp(-b r^(-1/n)). This uses the following fields:
         * **n** = float_value (required)
         * **half_light_radius** = float_value (required)
