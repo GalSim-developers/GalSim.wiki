@@ -41,16 +41,12 @@ Valid psf fields are:
         * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **trunc** = float_value (default=0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
     * 'Airy'  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.) This uses the following fields:
-        * **lam_over_D** = float_value (required)  Lambda / telescope_diameter. (TODO: this is the only parameter name with a capital letter. Change it to lam_over_d?  size?  rayleigh_size?  resolution?...)
+        * **lam_over_D** = float_value (required)  Lambda / telescope_diameter.
         * **obscuration** = float_value (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
     * 'Kolmogorov'  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
         * **lam_over_r0** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **fwhm** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
         * **half_light_radius** = float_value (exactly one of lam_over_r0, fwhm or half_light_radius is required)
-    * 'AtmosphericPSF'  Currently an older implementation of Kolmogorov, but we've kept the name because it will eventually be our class for modeling multiple-layer atmospheres (TODO). For now, this uses the following fields:
-        * **lam_over_r0** = float_value (either lam_over_r0 or fwhm is required)  Lambda / r0 where r0 is the Fried parameter.
-        * **fwhm** = float_value (either lam_over_r0 or fwhm is required)
-        * **oversampling** = float_value (default = 1.5)
     * 'OpticalPSF'  A PSF from aberrated telescope optics. This uses the following fields:
         * **lam_over_D** = float_value (required)
         * **defocus** = float_value (default = 0)
@@ -95,7 +91,7 @@ Valid gal fields are:
     * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic). This uses the following field:
         * **half_light_radius** = float_value (required)
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that input.real_catalog be specified. It uses the following field:
-        * **index** = int_value (default = Sequence from 0 to real_catalog.nobjects-1)  Which item in the catalog to use. (TODO: add ID as another option?)  Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first isn't specified, then first is set to this and last is set to 0.)
+        * **index** = int_value (default = Sequence from 0 to real_catalog.nobjects-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first isn't specified, then first is set to this and last is set to 0.)
     * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
         * **items** = list (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together. This uses the following field:
@@ -104,8 +100,8 @@ Valid gal fields are:
         * **items** = list (required)  A list of profiles.
         * **index** = int_value (default = Sequence from 0 to len(items)-1)  Which item in the list to select each time.
 * **flux** = float_value (default = 1.0)  Set the flux of the galaxy in ADU. Note that the component items in a Sum can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge). Then the outer level profile can set the real flux for the whole thing.
-* **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux. (TODO: Do we want a way to specify this a mu = log(scale) rather than scale?)
-* **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape. (TODO: Does this currently preserve flux?  Do we want it to?)
+* **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
+* **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.
 * **rotate** or **rotation** = angle_value (default = 0)  Rotate the profile by a given angle.
 * **magnify** or **magnification** = float_value (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
@@ -370,7 +366,17 @@ Options are:
             * **items** = list (required)  A list of shift_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
-## TODO list (other than things listed as TODO above)
+## TODO list (including things listed as TODO above)
+
+* Implement gal.signal_to_noise for draw_method=phot. 
+* Implement image type = Scatter.
+* Implement adding a background sky level to the final image.
+* Add more WCS types than just a shear value.
+* Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
+* Make the real_catalog work with any changes that come out of issue #168.
+* Add the option of writing the psf image to another HDU in the same fits file.
+* Implement weight and badpix images.
+* Add a way to select a shear according to either a power spectrum or a halo model. See issue #216.
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_D in BD3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
 
