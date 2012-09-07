@@ -107,7 +107,7 @@ Valid gal fields are:
 * **magnify** or **magnification** = float_value (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
 * **magnify_mu** or **magnification_mu** = float_value (default = 0.0)  Magnify the profile, preserving the surface brightness, and taking the provided value to be a mu = ln(scale).
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
-* **shift** = shift_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
+* **shift** = pos_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * **resolution** = float_value (default = None)  Special: if the base profile allows a half_light_radius parameter, and the psf is able to calculate a half_light_radius, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half_light_radii) in lieu of specifying the half_light_radius of the galaxy explicitly. This is especially useful if the PSF size is generated randomly. 
 * **signal_to_noise** = float_value (default = None)  You may specify a signal-to-noise value rather than a flux. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (TODO: This currently requires draw_method = fft. Should figure out how to enable this for phot.)
 
@@ -354,18 +354,18 @@ Options are:
         * 'PowerSpectrum'  (TODO) Select randomly given a power spectrum. See Issue #216
         * 'HaloModel'  (TODO) Select randomly given a halo model. See Issue #216
 
-### shift_value
+### pos_value
 
 Options are:
 * A dict with:
     * **type** = str (required). Valid options are:
-        * 'DXDY' Specify dx and dy separately. This uses the following fields:
-            * **dx** = float_value (required)
-            * **dy** = float_value (required)
-        * 'RandomCircle'  Generate a random value uniformly distributed within a range. This uses the following fields:
+        * 'XY' Specify x and y separately. This uses the following fields:
+            * **x** = float_value (required)
+            * **y** = float_value (required)
+        * 'RandomCircle'  Generate a random value uniformly distributed within a circle of a given radius. This uses the following fields:
             * **radius** = float_value (required)  The size of the circle within which to draw a random value.
         * 'List'  Select items from a list. This uses the following fields:
-            * **items** = list (required)  A list of shift_value items.
+            * **items** = list (required)  A list of pos_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
 ## TODO list (including things listed as TODO above)
