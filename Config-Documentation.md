@@ -162,18 +162,18 @@ Valid image fields are:
     * 'phot'  Use photon shooting instead, which may be faster for low S/N objects. 
         * **max_extra_noise** = float_value (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
 * **noise** = dict  Specify the kind of noise you want added to the image.
-    * **type** = str (required)  Valid options are:
-        * 'Gaussian' which uses the following fields:
+    * **type** = str (default = 'CCDNoise')  Valid options are:
+        * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
             * **sigma** = float_value (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = float_value (either sigma or variance is required)  The variance of the noise in ADU^2.
-        * 'Poisson' which uses the following fields:
-            * **sky_level** = float_value (default = image.sky_level if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise. Note: this doesn't add this level as a background level to the image. It just adds noise consistent with there having been this level of sky before sky subtraction. 
-        * 'CCDNoise' which uses the following fields:
+        * 'CCDNoise' is usually what you want, so it is the default.  It includes Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
             * **sky_level** = float_value (default = image.sky_level if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.
             * **gain** = float_value (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = float_value (default = 0.0)  The CCD read noise in ADU.
 * **wcs** = dict  Specify a WCS shear to apply to the image. (TODO: Should add in more WCS types than just a simple shear.)
-    * **shear** = shear_value (required)  The shear to apply.
+    * **type** = str (default = 'Shear')
+        * 'Shear' is the currently the only valid type.  And since it is the default, you don't need to specify a type for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
+            * **shear** = shear_value (required)  The shear to apply.
 * **nproc** = int_value  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
 ### input
