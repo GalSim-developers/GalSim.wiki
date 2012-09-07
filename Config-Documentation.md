@@ -396,3 +396,5 @@ Options are:
 * Some of the config reading is not really multiprocess-safe. e.g. Things that are generated with a sequence will potentially be done out of order by multiprocessing, so the sequence values will be wrong. One way I thought to fix this is to do all the config parsing in the main thread and then pass the profile to be drawn to each sub-process, which would actually draw the image (the slow part of the code, so what we want to multi-process). However, this requires issue #218.
 
 * Related to the above, I suspect multiprocessing is currently very inefficient using RealGalaxy, since the whole real_galaxy_catalog needs to be passed into each process each time. If we switch the config parsing to the main process, this would become manageable (just the two SBInterpolatedImages for that particular real galaxy would be passed in, which would be ok.)
+
+* It would be useful to be able to output the values generated for various parameters to an output catalog.
