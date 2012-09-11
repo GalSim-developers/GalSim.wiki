@@ -2,7 +2,7 @@ Welcome to the GalSim Wiki!
 
 ## GalSim Install Information
 
-### [Installation Guide](https://github.com/GalSim-developers/GalSim/wiki/Installation)
+### [Installation Instructions](https://github.com/GalSim-developers/GalSim/wiki/Installation%20Instructions)
 ### [Installation FAQs](https://github.com/GalSim-developers/GalSim/wiki/Installation%20FAQs)
 
 ## GalSim Documentation and User Guides
