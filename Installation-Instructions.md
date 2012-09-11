@@ -123,8 +123,7 @@ If this is not the Python you want, please edit your startup scripts (e.g.
 .profile or .bashrc), and be sure to specify where your desired Python version
 resides when installing the Boost C++ libraries (see Section 1.v).
 
-A final check: Shared libraries
--------------------------------
+###A final check: Shared libraries
 Before building and installing the software below, please do make sure that
 Python is built with shared libraries. On some systems, the default is *not*
 to build Python with shared libraries, which will result in mysterious issues
