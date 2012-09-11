@@ -1,14 +1,19 @@
 System requirements: GalSim currently only supports Linux and Mac OSX.
 
 Table of Contents:
+
 1. Software required before building galsim
+
 2. Installing the galsim Python package
+
 3. Running tests and installing example executables
+
 4. Platform-specific notes
+
 5. More SCons options
 
 
-# 1. Software required before building galsim
+#1. Software required before building galsim
 
 i) Python (2.6 or 2.7 series), with some additional modules installed
 ---------------------------------------------------------------------
