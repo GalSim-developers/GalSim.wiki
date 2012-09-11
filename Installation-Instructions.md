@@ -277,18 +277,18 @@ where `<tmv-dir>` would be the same as the `PREFIX` you specified when installin
 TMV, i.e. The TMV library and include files are installed in `<tmv-dir>/lib` and
 `<tmv-dir>/include`. Some important options that you may need to set are:
 
-  `TMV_DIR`: Explicitly give the tmv prefix
+* `TMV_DIR`: Explicitly give the tmv prefix
 
-  `FFTW_DIR`: Explicitly give the fftw3 prefix
+* `FFTW_DIR`: Explicitly give the fftw3 prefix
 
-  `BOOST_DIR`: Explicitly give the boost prefix
+* `BOOST_DIR`: Explicitly give the boost prefix
 
-  `EXTRA_LIBS`: Additional libraries to send to the linker
+* `EXTRA_LIBS`: Additional libraries to send to the linker
 
-  `EXTRA_INCLUDE_PATH`: Extra paths for header files (separated by : if more
+* `EXTRA_INCLUDE_PATH`: Extra paths for header files (separated by : if more
                        than 1)
 
-  `EXTRA_FLAGS`: Extra flags to send to the compiler other than what is
+* `EXTRA_FLAGS`: Extra flags to send to the compiler other than what is
                automatically used. (e.g. -m64 to force 64 bit compilation)
     
 Again, you can see the full list of options using `scons -h`.
