@@ -64,12 +64,12 @@ These should installed onto your Python system so that they can be imported by:
 
 within Python. You can test this by loading up the Python interpreter for the
 version of Python you'll be using with the GalSim toolkit. This is usually
-achieved by typing "python" or "/path/to/executable/bin/python" if your
-desired Python is not the system default, and typing the import commands above,
+achieved by typing `python` or `/path/to/executable/bin/python` if your
+desired Python is not the system default, and typing the `import` commands above,
 If you get no warning message, things are OK.
 
 If you do not have these modules, follow the links above or alternatively try
-"easy_install" (or equivalently "/path/to/executable/bin/easy_install" if your
+`easy_install` (or equivalently `/path/to/executable/bin/easy_install` if your
 desired Python is not the default).
 
 As an example, if using the default system Python, connected to the internet
@@ -80,11 +80,11 @@ and with root/admin privileges simply type
     easy_install pyyaml
 
 at prompt. If not using an admin account, prefix the commands above with
-"sudo " and enter your admin password when prompted. The required modules
+`sudo ` and enter your admin password when prompted. The required modules
 should then be installed.
 
 See http://packages.python.org/distribute/easy_install.html#using-easy-install
-for more details about the extremely useful easy_install feature.
+for more details about the extremely useful `easy_install` feature.
 
 ###Third party-maintained Python packages
 There are a number of third party-maintained packages which bundle Python with
