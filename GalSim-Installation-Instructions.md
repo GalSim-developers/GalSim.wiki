@@ -28,7 +28,7 @@ Github if you need this support.
 Many systems have a version of Python pre-installed. To check whether you
 already have a compatible version, type
 
-python --version
+    python --version
 
 at the terminal prompt. If you get a "Command not found" error, or the
 reported version is not 2.6.X or 2.7.X, you will need to install 2.6 or 2.7
@@ -58,9 +58,9 @@ The galsim package also requires
 
 These should installed onto your Python system so that they can be imported by:
 
->>> import numpy
->>> import pyfits
->>> import yaml [ if using PyYAML ]
+    >>> import numpy
+    >>> import pyfits
+    >>> import yaml [ if using PyYAML ]
 
 within Python. You can test this by loading up the Python interpreter for the
 version of Python you'll be using with the GalSim toolkit. This is usually
@@ -75,9 +75,9 @@ desired Python is not the default).
 As an example, if using the default system Python, connected to the internet
 and with root/admin privileges simply type
 
-easy_install numpy
-easy_install pyfits
-easy_install pyyaml
+    easy_install numpy
+    easy_install pyfits
+    easy_install pyyaml
 
 at prompt. If not using an admin account, prefix the commands above with
 "sudo " and enter your admin password when prompted. The required modules
@@ -116,10 +116,10 @@ of the Boost libraries (see Section 1.v, below).
 To check which Python is your default you can identify the location of the
 executable by, for example, typing
 
-which python
+    which python
 
 at prompt. This will tell you the location of the executable, something like
-/path/to/executable/bin/python
+    /path/to/executable/bin/python
 
 If this is not the Python you want, please edit your startup scripts (e.g.
 .profile or .bashrc), and be sure to specify where your desired Python version
@@ -137,11 +137,11 @@ did not tend to encounter this problem.
 
 To check, you can look for the libraries in
 
-/path/to/executable/lib/libpython*.dylib [if you're on a Mac]
+    /path/to/executable/lib/libpython*.dylib [if you're on a Mac]
 
 or
 
-/path/to/executable/lib/libpython*.so [on Linux]
+    /path/to/executable/lib/libpython*.so [on Linux]
 
 If the libraries are not there, you may need to rebuild Python with shared
 libraries using --enable-shared. Note that if you discover this after
@@ -162,7 +162,7 @@ needs to be installed in advance. Versions 2.0 and 2.1 of SCons get reasonable
 testing with GalSim, but it should also work with 1.x versions. You can check
 if it is installed, and if so which version, by typing
 
-scons --version
+    scons --version
 
 SCons itself is written in Python, and running "scons" invokes a Python
 interpreter. GalSim will be configured to build against the same Python that
@@ -189,7 +189,7 @@ GalSim uses the TMV library for its linear algebra routines. You should
 download it from the site above and follow the instructions in its INSTALL
 file for how to install it. Usually installing TMV just requires the command
 
-scons install PREFIX=<installdir>
+    scons install PREFIX=<installdir>
 
 but there are additional options you might consider, so you should read the TMV
 INSTALL file for full details. Also note, you may not need to specify the
@@ -206,24 +206,25 @@ library links to the same version of Python which which you will be using
 galsim and on which you have installed NumPy and PyFITS (see Section ii, above).
 Boost can be downloaded from the above website, and must be installed per the
 (rather limited) instructions there, which essentially amount to using a command
-./bootstrap.sh
+
+    ./bootstrap.sh
 
 (Additional bootstrap.sh options may be necessary to ensure Boost is built
 against the correct version of Python; see below).
 
 followed by
 
-./b2 link=shared
-./b2 --prefix=<INSTALL_DIR> link=shared install
+    ./b2 link=shared
+    ./b2 --prefix=<INSTALL_DIR> link=shared install
 (if you are installing to a system directory, the second needs to be run as
- root, of course ./b2...)
+ root, of course `./b2`...)
 
-The link=shared is necessary to ensure that they are built as shared libraries;
+The `link=shared` is necessary to ensure that they are built as shared libraries;
 this is automatic on some platforms, but not all.
 
 Note: if you don't want to install everything related to boost (which takes a
-while), you can restrict to boost Python and math by using --with-python
---with-math on the ./b2 commands. Currently we are only using Boost Python,
+while), you can restrict to boost Python and math by using `--with-python`
+`--with-math` on the `./b2` commands. Currently we are only using Boost Python,
 but there may be parts of the math library we want to use so installing these
 two will likely be sufficient for the forseeable future.
 
@@ -231,21 +232,21 @@ Once you have installed Boost, you can check that it links to the version of
 Python that will be used for GalSim and on which you have installed Numpy and
 Pyfits by typing
 
-ldd <YOUR_BOOST_LIB_DIR>/libboost_python<POSSIBLE_SUFFIX>.so (on Linux)
-otool -L <YOUR_BOOST_LIB_DIR>/libboost_python<POSSIBLE_SUFFIX>.dylib (on OSX)
+    ldd <YOUR_BOOST_LIB_DIR>/libboost_python<POSSIBLE_SUFFIX>.so (on Linux)
+    otool -L <YOUR_BOOST_LIB_DIR>/libboost_python<POSSIBLE_SUFFIX>.dylib (on OSX)
 
 (If the ldd command on Linux does not show the Python version, the command
-"ls -l <YOUR_BOOST_LIB_LOCATION>/libboost_python*" may show the version of
-libboost_python.so linked to, for example, libboost_python_py26.so.1.40.0. In
+`ls -l <YOUR_BOOST_LIB_LOCATION>/libboost_python*` may show the version of
+libboost_python.so linked to, for example, `libboost_python_py26.so.1.40.0`. In
 such a case you can tell both the Python and Boost versions being used, 2.6
-and 1.40.0, respectively, in this example.)
+and `1.40.0`, respectively, in this example.)
 
 If the Python library listed is the one you will be using, all is well. If not,
 Boost can be forced to use a different version by specifying the following
-options to the ./bootstrap.sh installation script (defaults in [] brackets):
+options to the ./bootstrap.sh installation script (defaults in `[]` brackets):
 
-  --with-python=PYTHON specify the Python executable [python]
-  --with-python-root=DIR specify the root of the Python installation
+  `--with-python=PYTHON` specify the Python executable [python]
+  `--with-python-root=DIR` specify the root of the Python installation
                             [automatically detected, but some users have found
                             they have to force it to use a specific one because
                             it detected the wrong one]
