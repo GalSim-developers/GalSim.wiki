@@ -479,8 +479,7 @@ You can list these options from the command line with
 
     scons -h
 
-### Basic flags about the C++ compilation (listed with their default values in
-parentheses):
+### Basic flags about the C++ compilation (listed with their default values in parentheses):
 
 * `CXX` (g++) specifies which C++ compiler to use.
 
