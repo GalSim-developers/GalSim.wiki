@@ -210,7 +210,7 @@ Boost can be downloaded from the above website, and must be installed per the
 
     ./bootstrap.sh
 
-(Additional bootstrap.sh options may be necessary to ensure Boost is built
+(Additional `bootstrap.sh` options may be necessary to ensure Boost is built
 against the correct version of Python; see below).
 
 followed by
@@ -246,8 +246,9 @@ If the Python library listed is the one you will be using, all is well. If not,
 Boost can be forced to use a different version by specifying the following
 options to the ./bootstrap.sh installation script (defaults in `[]` brackets):
 
-  `--with-python=PYTHON` specify the Python executable [python]
-  `--with-python-root=DIR` specify the root of the Python installation
+* `--with-python=PYTHON` specify the Python executable [python]
+
+* `--with-python-root=DIR` specify the root of the Python installation
                             [automatically detected, but some users have found
                             they have to force it to use a specific one because
                             it detected the wrong one]
@@ -360,20 +361,20 @@ a solution for the problem.
 
 You can run our test suite by typing
 
-scons tests
+    scons tests
 
 This should compile the test suite and run it. The tests of our C++ library
-will always be run, but we use nosetests for our Python test suite, so that will
-only be run if nosetests is present on your system. We don't require this as a
+will always be run, but we use `nosetests` for our Python test suite, so that will
+only be run if `nosetests` is present on your system. We don't require this as a
 dependency, since you can still do everything with the GalSim library without
 this. But it is required for a complete run of the test suite.
 
-To install nosetests, you can also use easy_install as described in Section 1
+To install `nosetests`, you can also use easy_install as described in Section 1
 above (see also http://nose.readthedocs.org/en/latest/). Many third party-
 maintained Python distributions, such as the Enthought Python Distribution,
-include nosetests.
+include `nosetests`.
 
-Note: if your system doesn't have nosetests installed, and you don't want to
+Note: if your system doesn't have `nosetests` installed, and you don't want to
 install it, you can run all the python tests with the script run_all_tests in
 the tests directory. If this finishes without an error, then all the tests
 have passed.
@@ -382,19 +383,19 @@ There are also some example executables that come with GalSim, and will be
 useful for testing and development particularly outside the Python layer. These
 can be built by typing
 
-scons examples
+    scons examples
 
-The executables will then be visible in GalSim/bin/.
+The executables will then be visible in `GalSim/bin/`.
 
 The examples directory also has a series of demo scripts:
-demo1.py, demo2.py, ...
+    demo1.py, demo2.py, ...
 
 These can be considered a tutorial on getting up to speed with GalSim. Reading
 through these in order will introduce you to how to use most of the features of
 GalSim in python.
 
 There are also a corresponding set of config files:
-demo1.yaml, demo2.yaml, ...
+    demo1.yaml, demo2.yaml, ...
 
 These files can be run using the executable galsim_yaml, and will produce the
 same output images as the python scripts. They are also well commented, and
@@ -403,13 +404,13 @@ GalSim.
 
 
 #4. Platform-specific notes
-==========================
+***
 
 i) Linux
 --------
 The vast majority of Linux distributions provide installable packages for most
 of our dependencies. In may cases, however, it is also necessary to install
-"-devel" or "-dev" packages (e.g. python-dev or libboost-dev on Debian-
+"-devel" or "-dev" packages (e.g. `python-dev` or `libboost-dev` on Debian-
 derivatives). However, as above we stress that you should make sure that the
 version of Python that Boost is built against must be the same as that you
 intend to use for running GalSim.
@@ -419,16 +420,16 @@ the instructions of Section 1.v), above.
 
 ii) Mac OSX
 -----------
-a) Use of Fink -- the fink (http://www.finkproject.org) package management
+a) Use of Fink -- the `fink` (http://www.finkproject.org) package management
 software is popular with Mac users. Once it is installed, all of the library
 dependencies of GalSim can be added with the following commands:
 
-fink install scons
-fink install fftw3
-fink install tmv0
-fink install boost1.46.1.cmake
-(Python 2.6 should already be in /usr/bin/python but fink can also be asked to
-install a version into its /sw/bin directory.)
+    fink install scons
+    fink install fftw3
+    fink install tmv0
+    fink install boost1.46.1.cmake
+(Python 2.6 should already be in `/usr/bin/python` but fink can also be asked to
+install a version into its `/sw/bin` directory.)
 
 However, there is a slight caveat regarding the use of fink-installed Boost C++
 and the Enthought Python Distribution or other third party-maintained Python
@@ -440,7 +441,7 @@ instructions of Section 1.v), above.
 
 You may still need to install NumPy and PyFITS manually, e.g. using
 easy_install, with your chosen Python. This is because the fink of these
-Python modules install and use a fink Python build in /sw/bin/python2.7 (or
+Python modules install and use a fink Python build in `/sw/bin/python2.7` (or
 similar), which may not be your desired version. Of course, if you have setup
 your default Python to be the fink/Macports installed version, using these
 package managers to install NumPy and PyFITS will be fine.
@@ -453,7 +454,7 @@ in Section 1.iv).
 Note that when using MacPorts to install boost, you may need to explicitly
 indicate Boost.Python, for example
 
-sudo port install boost +python27
+    sudo port install boost +python27
 
 You may still need to install NumPy and PyFITS manually, e.g. using
 easy_install, with your chosen Python. This is because when fink installs these
@@ -463,7 +464,7 @@ default Python to be the fink or Macports installed version, using these package
 managers to install NumPy and PyFITS will be fine.
 
 #5. More SCons options
-=====================
+***
 
 Here is a fairly complete list of the options you can pass to SCons to control
 the build process. The options are listed with their default value. You change
@@ -471,106 +472,121 @@ them simply by specifying a different value on the command line.
 
 For example:
 
-  scons CXX=icpc TMV_DIR=~
+    scons CXX=icpc TMV_DIR=~
 
 (Unlike autotools, SCons correctly expands ~ to your home directory.)
 You can list these options from the command line with
 
-  scons -h
+    scons -h
 
 Basic flags about the C++ compilation (listed with their default values in
 parentheses):
 
-  CXX (g++) specifies which C++ compiler to use.
-  FLAGS ('') specifies the basic flags to pass to the compiler.
+* `CXX` (g++) specifies which C++ compiler to use.
+
+* `FLAGS` ('') specifies the basic flags to pass to the compiler.
            The default behavior is to automatically choose good flags to use
 according to which kind of compiler you are using. This option
 overrides that and lets you specify exactly what flags to use.
-  EXTRA_FLAGS ('') specifies some extra flags that you want to use in addition
+
+* `EXTRA_FLAGS` ('') specifies some extra flags that you want to use in addition
            to the defaults that SCons determines on its own. Unlike the above
 option, this doesn't override the defaults, it just adds to them.
-  DEBUG (True) specifies whether to keep the debugging assert statements in
+
+* `DEBUG` (True) specifies whether to keep the debugging assert statements in
            the compiled library code. They aren't much of a performance hit,
 so it is generally worth keeping them in, but if you need to squeeze
 out every last bit of performance, you can set this to False.
-  WARN (False) specifies whether to add warning compiler flags such as -Wall.
+
+* `WARN` (False) specifies whether to add warning compiler flags such as -Wall.
            Developers should set this to True and fix everything that comes up
 as a warning (on both g++ and icpc). However, end users can leave
 it as False in case their compiler is a stickler for something that
-didn't get caught in development.
-#TODO: Move this prescription that developers should set it to True
+didn't get caught in development.  TODO: Move this prescription that developers should set it to True
 somewhere else. Maybe in the credo.txt file?
-  WITH_OPENMP (False) specifies whether to use OpenMP to parallelize some parts
+
+* `WITH_OPENMP` (False) specifies whether to use OpenMP to parallelize some parts
            of the code. (We don't actually use OpenMP currently, so this
 doesn't do anything.)
 
 Flags about where to install the library and modules:
 
-  PREFIX (/usr/local) specifies where to install the library when running scons
+* `PREFIX` (/usr/local) specifies where to install the library when running scons
            install.
-  PYPREFIX ([your python dir]/site-packages) specifies where to install the
+
+* `PYPREFIX` ([your python dir]/site-packages) specifies where to install the
            Python modules when running scons install.
+
 
 Flags that specify where to look for external libraries:
 
-  TMV_DIR ('') specifies the location of TMV if it is not in a standard
-           location. This should be the same value as you used for PREFIX when
-installing TMV.
-  TMV_LINK ('') specifies the location of the tmv-link file. Normally, this is
-           in TMV_DIR/share, but if not, you can specify the correct location
-here.
-  FFTW_DIR ('') specifies the root location of FFTW. The header files should
-           be in FFTW_DIR/include and the library files in FFTW_DIR/lib.
-  BOOST_DIR ('') specifies the root location of BOOST The header files should
-           be in BOOST_DIR/include/boost and the library files in BOOST_DIR/lib.
-  EXTRA_INCLUDE_PATH ('') specifies extra directories in which to search for
+* `TMV_DIR` ('') specifies the location of TMV if it is not in a standard
+           location. This should be the same value as you used for PREFIX when installing TMV.
+
+* `TMV_LINK` ('') specifies the location of the tmv-link file. Normally, this is
+           in `TMV_DIR/share`, but if not, you can specify the correct location here.
+
+* `FFTW_DIR` ('') specifies the root location of FFTW. The header files should
+           be in `FFTW_DIR/include` and the library files in `FFTW_DIR/lib`.
+
+* `BOOST_DIR` ('') specifies the root location of BOOST The header files should
+           be in `BOOST_DIR/include/boost` and the library files in `BOOST_DIR/lib`.
+
+* `EXTRA_INCLUDE_PATH` ('') specifies extra directories in which to search for
            header files in addition to the standard locations such as
-/usr/include and /usr/local/include and the ones derived from the
+`/usr/include` and `/usr/local/include` and the ones derived from the
 above options. Sometimes the above options don't quite work, so
 you may need to specify other locations, which is what this option
-is for. These directories are specified as -I flags to the
+is for. These directories are specified as `-I` flags to the
 compiler. If you are giving multiple directories, they should be
 separated by colons.
-  EXTRA_LIB_PATH ('') specifies extra directories in which to search for
+
+* `EXTRA_LIB_PATH` ('') specifies extra directories in which to search for
            libraries in addition to the standard locations such as
-/usr/lib and /usr/local/lib. These directories are specified as -L
+`/usr/lib` and `/usr/local/lib`. These directories are specified as `-L`
 flags to the linker. If you are giving multiple directories, they
 should be separated by colons.
-  EXTRA_PATH ('') specifies directories in which to search for executables
+
+* `EXTRA_PATH` ('') specifies directories in which to search for executables
            (notably the compiler, although you can also just give the full
 path in the CXX parameter) in addition to the standard locations
-such as /usr/bin and /usr/local/bin. If you are giving multiple
+such as `/usr/bin` and `/usr/local/bin`. If you are giving multiple
 directories, they should be separated by colons.
-  IMPORT_PATHS (False) specifies whether to import extra path directories
-           from the environment variables: PATH, C_INCLUDE_PATH,
-LD_LIBRARY_PATH and LIBRARY_PATH. If you have a complicated setup
+
+* `IMPORT_PATHS` (False) specifies whether to import extra path directories
+           from the environment variables: `PATH`, `C_INCLUDE_PATH`,
+`LD_LIBRARY_PATH` and `LIBRARY_PATH`. If you have a complicated setup
 in which you use these environment variables to control everything,
 this can be an easy way to let SCons know about these locations.
-  IMPORT_ENV (True) specifies whether to import the entire environment from
+
+* `IMPORT_ENV` (True) specifies whether to import the entire environment from
            the calling shell. The default is for SCons to use the same
 environment as the shell from which it is called. However,
 sometimes it can be useful to start with a clean environment and
 manually add paths for various things, in which case you would
 want to set this to False.
-  EXTRA_LIBS ('') specifies libraries to use in addition to what SCons finds
+
+* `EXTRA_LIBS` ('') specifies libraries to use in addition to what SCons finds
            on its own. This might be useful if you have a non-standard name
 for one of the external libraries. e.g. If you want to use the
 Intel MKL library for the fftw3 library, SCons won't automatically
 try that, so you could add those libraries here. If there is more
 than one, they should be quoted with spaces between the different
-libraries. e.g. EXTRA_LIBS="mkl_intel mkl_intel_thread mkl_core"
+libraries. e.g. `EXTRA_LIBS="mkl_intel mkl_intel_thread mkl_core"`
 
 Miscellaneous flags:
 
-  CACHE_LIB (True) specifies whether to cache the results of the library checks
+* `CACHE_LIB` (True) specifies whether to cache the results of the library checks
            While you are working one getting the prerequisites installed
 properly, it can be useful to set this to False to force SCons to
 redo all of its library checks each time. Once you have a
 successful build, you should set it back to True so that later
 builds can skip those checks.
-  WITH_PROF (False) specifies whether to use the compiler flag -pg to include
-           profiling info for gprof.
-  MEM_TEST (False) specifies whether to test the code for memory leaks.
-  TMV_DEBUG (False) specifies whether to turn on extra (slower) debugging
-           statements within the TMV library.
 
+* `WITH_PROF` (False) specifies whether to use the compiler flag `-pg` to include
+           profiling info for `gprof`.
+
+* `MEM_TEST` (False) specifies whether to test the code for memory leaks.
+
+* `TMV_DEBUG` (False) specifies whether to turn on extra (slower) debugging
+           statements within the TMV library.
