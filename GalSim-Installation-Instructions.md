@@ -479,7 +479,7 @@ You can list these options from the command line with
 
     scons -h
 
-Basic flags about the C++ compilation (listed with their default values in
+### Basic flags about the C++ compilation (listed with their default values in
 parentheses):
 
 * `CXX` (g++) specifies which C++ compiler to use.
@@ -498,9 +498,9 @@ option, this doesn't override the defaults, it just adds to them.
 so it is generally worth keeping them in, but if you need to squeeze
 out every last bit of performance, you can set this to False.
 
-* `WARN` (False) specifies whether to add warning compiler flags such as -Wall.
+* `WARN` (False) specifies whether to add warning compiler flags such as `-Wall`.
            Developers should set this to True and fix everything that comes up
-as a warning (on both g++ and icpc). However, end users can leave
+as a warning (on both `g++` and `icpc`). However, end users can leave
 it as False in case their compiler is a stickler for something that
 didn't get caught in development.  TODO: Move this prescription that developers should set it to True
 somewhere else. Maybe in the credo.txt file?
@@ -509,7 +509,7 @@ somewhere else. Maybe in the credo.txt file?
            of the code. (We don't actually use OpenMP currently, so this
 doesn't do anything.)
 
-Flags about where to install the library and modules:
+### Flags about where to install the library and modules:
 
 * `PREFIX` (/usr/local) specifies where to install the library when running scons
            install.
@@ -518,7 +518,7 @@ Flags about where to install the library and modules:
            Python modules when running scons install.
 
 
-Flags that specify where to look for external libraries:
+### Flags that specify where to look for external libraries:
 
 * `TMV_DIR` ('') specifies the location of TMV if it is not in a standard
            location. This should be the same value as you used for PREFIX when installing TMV.
@@ -574,7 +574,7 @@ try that, so you could add those libraries here. If there is more
 than one, they should be quoted with spaces between the different
 libraries. e.g. `EXTRA_LIBS="mkl_intel mkl_intel_thread mkl_core"`
 
-Miscellaneous flags:
+### Miscellaneous flags:
 
 * `CACHE_LIB` (True) specifies whether to cache the results of the library checks
            While you are working one getting the prerequisites installed
