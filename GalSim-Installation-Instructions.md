@@ -14,6 +14,7 @@ Table of Contents:
 
 
 #1. Software required before building galsim
+***
 
 i) Python (2.6 or 2.7 series), with some additional modules installed
 ---------------------------------------------------------------------
@@ -253,13 +254,13 @@ options to the ./bootstrap.sh installation script (defaults in `[]` brackets):
 
 
 # 2. Installing the galsim Python package
-=======================================
+***
 
 Once you have installed all the dependencies described above, you are ready to
 build GalSim. From the GalSim base directory (in which this INSTALL file is
 found) type
 
-scons
+    scons
 
 If everything above was installed in fairly standard locations, this may work
 the first time. Otherwise, you may have to tell SCons where to find some of
@@ -267,42 +268,42 @@ those libraries. There are quite a few options that you can use to tell SCons
 where to look, as well as other things about the build process. To see a list
 of options you can pass to SCons, type
 
-scons -h
+    scons -h
 
 (See also Section 5 below.)
 
 As an example, to specify where your TMV library is located, you can type
 
-scons TMV_DIR=<tmv-dir>
+    scons TMV_DIR=<tmv-dir>
 
-where <tmv-dir> would be the same as the PREFIX you specified when installing
-TMV, i.e. The TMV library and include files are installed in <tmv-dir>/lib and
-<tmv-dir>/include. Some important options that you may need to set are:
+where `<tmv-dir>` would be the same as the `PREFIX` you specified when installing
+TMV, i.e. The TMV library and include files are installed in `<tmv-dir>/lib` and
+`<tmv-dir>/include`. Some important options that you may need to set are:
 
-  TMV_DIR: Explicitly give the tmv prefix
+  `TMV_DIR`: Explicitly give the tmv prefix
 
-  FFTW_DIR: Explicitly give the fftw3 prefix
+  `FFTW_DIR`: Explicitly give the fftw3 prefix
 
-  BOOST_DIR: Explicitly give the boost prefix
+  `BOOST_DIR`: Explicitly give the boost prefix
 
-  EXTRA_LIBS: Additional libraries to send to the linker
+  `EXTRA_LIBS`: Additional libraries to send to the linker
 
-  EXTRA_INCLUDE_PATH: Extra paths for header files (separated by : if more
-                      than 1)
+  `EXTRA_INCLUDE_PATH`: Extra paths for header files (separated by : if more
+                       than 1)
 
-  EXTRA_FLAGS: Extra flags to send to the compiler other than what is
+  `EXTRA_FLAGS`: Extra flags to send to the compiler other than what is
                automatically used. (e.g. -m64 to force 64 bit compilation)
     
-Again, you can see the full list of options using scons -h.
+Again, you can see the full list of options using `scons -h`.
 
-Another common option is CXX=<c++compiler>. So, to compile with icpc rather
-than the default g++, type
+Another common option is `CXX=<c++compiler>`. So, to compile with `icpc` rather
+than the default `g++`, type
 
-scons CXX=icpc
+    scons CXX=icpc
 
 One nice feature of SCons is that once you have specified a parameter, it will
-save that value for future builds in the file gs_scons.conf, so once you have
-the build process working, for later builds you only need to type scons. It
+save that value for future builds in the file `gs_scons.conf`, so once you have
+the build process working, for later builds you only need to type `scons`. It
 can also be useful to edit this file directly -- mostly if you want to unset a
 parameter and return to the default value, it can be easier to just delete the
 line from this file, rather than explicitly set it back to the default value.
@@ -314,34 +315,34 @@ sometimes (rarely) SCons can get confused and not realized that things on your
 system have changed, which might cause problems for you. You can delete
 everything scons knows about what it has tried to build previously with
 
-/bin/rm -rf .scon*
+    /bin/rm -rf .scon*
 
 This will force SCons to recheck and recompile everything from scratch.
 
 Once you have a successful build, you can install the GalSim library, Python
-modules, and header files into standard locations (like /usr/local and your
+modules, and header files into standard locations (like `/usr/local` and your
 Python site-packages directory) with
 
-scons install
+    scons install
 
 or
 
-sudo scons install
+    sudo scons install
 
 If you want to install into a different location, the prefix for the library
-and header files can be specified with PREFIX=<installdir>, and the location
-for the Python modules can be specified with PYPREFIX=<pythondir>. So the
+and header files can be specified with `PREFIX=<installdir>`, and the location
+for the Python modules can be specified with `PYPREFIX=<pythondir>`. So the
 command would be
 
-scons install PREFIX=<installdir> PYPREFIX=<pythondir>
+    scons install PREFIX=<installdir> PYPREFIX=<pythondir>
 
 The installed files are removed with the command
 
-scons uninstall
+    scons uninstall
 
 Finally, to clean all compiled objects from the GalSim directory, you can use
 
-scons -c
+    scons -c
 
 This is rather like a "make clean" command.
 
@@ -355,7 +356,7 @@ a solution for the problem.
 
 
 # 3. Running tests and installing example executables
-===================================================
+***
 
 You can run our test suite by typing
 
