@@ -40,8 +40,7 @@ It may be that there is or soon will be more than one version of Python
 installed on your operating system, in which case please see the "Making sure
 you are using the right Python" Section below.
 
-Getting Python and required modules
------------------------------------
+###Getting Python and required modules
 For a list of places to download Python, see http://www.python.org/getit/.
 
 The galsim package also requires
@@ -87,8 +86,7 @@ should then be installed.
 See http://packages.python.org/distribute/easy_install.html#using-easy-install
 for more details about the extremely useful easy_install feature.
 
-Third party-maintained Python packages
---------------------------------------
+###Third party-maintained Python packages
 There are a number of third party-maintained packages which bundle Python with
 many of the numerical and scientific libraries that are commonly used, and
 many of these are free for non-commericial or academic use.
@@ -100,8 +98,7 @@ http://enthought.com/products/edudownload.php for the academic download
 instructions). Other re-packaged Python downloads can be found at
 http://www.python.org/getit/.
 
-Making sure you are using the right Python
-------------------------------------------
+###Making sure you are using the right Python
 Some users will find they have a few versions of Python around their operating
 system (determined, for example, using "locate python" at prompt). A common
 way this will happen if there is already an older build (e.g. Python 2.4.X)
