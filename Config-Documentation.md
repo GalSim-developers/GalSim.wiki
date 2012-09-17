@@ -102,11 +102,9 @@ Valid gal fields are:
         * **index** = int_value (default = Sequence from 0 to len(items)-1)  Which item in the list to select each time.
 * **flux** = float_value (default = 1.0)  Set the flux of the galaxy in ADU. Note that the component items in a Sum can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge). Then the outer level profile can set the real flux for the whole thing.
 * **dilate** or **dilation** = float_value (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
-* **dilate_mu** or **dilation_mu** = float_value (default = 0.0)  Dilate the profile, preserving the flux, and taking the provided value to be a mu = ln(scale).
 * **ellip** = shear_value (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.
 * **rotate** or **rotation** = angle_value (default = 0)  Rotate the profile by a given angle.
 * **magnify** or **magnification** = float_value (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
-* **magnify_mu** or **magnification_mu** = float_value (default = 0.0)  Magnify the profile, preserving the surface brightness, and taking the provided value to be a mu = ln(scale).
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
 * **shift** = pos_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * **resolution** = float_value (default = None)  Special: if the base profile allows a half_light_radius parameter, and the psf is able to calculate a half_light_radius, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half_light_radii) in lieu of specifying the half_light_radius of the galaxy explicitly. This is especially useful if the PSF size is generated randomly. 
