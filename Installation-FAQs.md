@@ -115,7 +115,7 @@ then this is likely the problem.  You need to recompile python starting at the c
 
 This seems to only be a problem for versions of python built from source.  Most of the distro versions seem to include the shared libraries.
 
-## I'm getting lots of warnings like "ld: warning: could not create compact unwind for galsim::pyExportAngle(): stack subq instruction is too different from dwarf stack size".
+## I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
 
 This seems to be a Mac problem with the linker on some Macs.  The solution is to use:
 
