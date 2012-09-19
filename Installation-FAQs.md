@@ -1,5 +1,3 @@
-TODO: Build up better questions, and better answers, over time...
-
 ## How do I "make clean" using scons?
 Type `scons -c` at prompt.
 
@@ -9,7 +7,7 @@ The specific issue that Joerg was having with RHEL cfitsio is now fixed, but thi
 
 The general solution if SCons isn't finding a header file or an include file is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
 
-`scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio`
+    scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
@@ -57,10 +55,10 @@ Almost.  You need to install pyfits and numpy from source, but those are pretty 
 
 For the rest, here are the appropriate fink commands to use:
 
-fink install scons
-fink install fftw3
-fink install tmv0
-fink install boost1.46.1.cmake
+    fink install scons
+    fink install fftw3
+    fink install tmv0
+    fink install boost1.46.1.cmake
 
 ## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?  (From Issue #22)
 
@@ -106,13 +104,19 @@ If you are seeing this kind of error and you're not using fink, you just need to
 
 This could be because python was not configured to make the shared libraries required for using python with C (or C++) programs.  Look at the end of the file config.log.  It probably ends with something like:
 
-.sconf_temp/conftest_7 > .sconf_temp/conftest_7.out
-scons: Configure: no
+    .sconf_temp/conftest_7 > .sconf_temp/conftest_7.out
+    scons: Configure: no
 
 Then try running this program (.sconf_temp/conftest_7 above) and see why it fails.  If the output is:
 
-ImportError: numpy.core.multiarray failed to import
+    ImportError: numpy.core.multiarray failed to import
 
 then this is likely the problem.  You need to recompile python starting at the configure step, and make sure to use the "--enable-shared" flag for the configure command.  This should make the required libraries.
 
 This seems to only be a problem for versions of python built from source.  Most of the distro versions seem to include the shared libraries.
+
+## I'm getting lots of warnings like "ld: warning: could not create compact unwind for galsim::pyExportAngle(): stack subq instruction is too different from dwarf stack size".
+
+This seems to be a Mac problem with the linker on some Macs.  The solution is to use:
+
+    scons EXTRA_FLAGS='-Wl,-no_compact_unwind'
