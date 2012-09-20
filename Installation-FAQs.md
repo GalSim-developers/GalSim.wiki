@@ -11,6 +11,10 @@ The general solution if SCons isn't finding a header file or an include file is 
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
+## SCons cannot find module X (e.g., FFTW), or finds the wrong version, even though the directory has been correctly specified (e.g., scons FFTW_DIR=\<MY_FFTW_DIR\>)
+
+If you have, e.g., two versions of module X installed in two directories that SCons has been assigned to search, then if SCons finds the incompatible-with-the-rest version in the first directory, it will complain that it can't find it and exit, even if the correct version is in the second directory.  The best solution is the remove the irrelevant version, or at least re-install it in a directory that SCons does not see.
+
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
 ### Was Boost.Python built against the "wrong" version of Python?
@@ -120,3 +124,4 @@ This seems to only be a problem for versions of python built from source.  Most 
 This seems to be a Mac problem with the linker on some Macs.  The solution is to use:
 
     scons EXTRA_FLAGS='-Wl,-no_compact_unwind'
+
