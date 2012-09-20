@@ -139,24 +139,23 @@ Valid image fields are:
     * 'Tiled' The image consists of a tiled array of postage stamps. This uses the following fields:
         * **nx_tiles** = int_value (required)
         * **ny_tiles** = int_value (required)
-        * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
+        * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.  However, in this case, all the postage stamps must be the same size, so if stamp_size is 0 (or omitted), then the first object will have the size automatically chosen, and then all subsequent objects will use the same size.
         * **stamp_xsize** = int_value (default = size)
         * **stamp_ysize** = int_value (default = size)
         * **border** = int_value (default = 0) number of pixels between tiles. Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = int_value (default = border) number of pixels between tiles in the x direction
         * **yborder** = int_value (default = border) number of pixels between tiles in the y direction
-    * 'Scattered'  (TODO) The image consists of postage stamp images randomly placed on a larger image, possibly overlapping each other (in which case the fluxes is added together for the final pixel value).
+    * 'Scattered'  The image consists of a large contiguous area on which postage stamps of each object are placed at arbitrary positions, possibly overlapping each other (in which case the fluxes are added together for the final pixel value).
         * **size** = int_value (either size or both xsize and ysize are required)
         * **xsize** = int_value (either size or both xsize and ysize are required)
         * **ysize** = int_value (either size or both xsize and ysize are required)
         * **nobjects** = int_value (default if using an input catalog and the output type is Fits is the number of entries in the input catalog; otherwise required)
         * **stamp_size** = int_value (default = 0)  The stamp size attributes work like the Single type's size attributes.
-        * **stamp_xsize** = int_value (default = size)
-        * **stamp_ysize** = int_value (default = size)
-        * **xcen** = float_value (default = Random from 0..xsize)  x positions of the center of each stamp on the main image
-        * **ycen** = float_value (default = Random from 0..ysize)  y positions of the center of each stamp on the main image
-* **pixel_scale** = float_value (default = 1.0)  The pixel scale in arcsec. Most size parameters for the profiles are taken to be specified in arcsec. If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.
-* **sky_level** = float_value (default = 0.0)  (TODO) The background level of the image.
+        * **stamp_xsize** = int_value (default = stamp_size)
+        * **stamp_ysize** = int_value (default = stamp_size)
+        * **center** = pos_value (default = XY with x = Random from 1..xsize, y = Random from 1..ysize)  The position on the image at which to place the center of the postage stamp for each object.
+* **pixel_scale** = float_value (default = 1.0)  The pixel scale, typically taken to be arcsec/pixel. Most size parameters for the profiles are taken to be specified in arcsec. If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.  Or if you want all your units to be degrees or radians or something else, then just set this pixel scale in the same units. 
+* **sky_level** = float_value (default = 0.0)  The background level of the image in ADU/arcsec^2
 * **random_seed** = int_value (default = 0)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default = 0 means to use the time as the initial seed.
 * **draw_method** = str_value (default = 'fft')  Valid options are:
     * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
@@ -302,6 +301,11 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = list (required)  A list of str_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
+        * 'NumberedFile'  Build a string that includes a number portion: rootNNNNext.  e.g. file0001.fits, file0002.fits, etc.
+            * **root** = str_value (required)  The part of the string that comes before the number.
+            * **num** = int_value (default = Sequence starting with 1)  The number to use in the string.
+            * **digits** = int_value (default = as many as needed)  How many digits to use (minimum) to write the number.  The number will be left-padded with 0's as needed.
+            * **ext** = str_value (default = '')  An extension to place after the number.
 
 ### angle_value
 
@@ -371,10 +375,6 @@ Options are:
 
 * Implement gal.signal_to_noise for draw_method=phot. 
 
-* Implement image type = Scatter.
-
-* Implement adding a background sky level to the final image.
-
 * Add more WCS types than just a shear value.
 
 * Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
@@ -388,8 +388,6 @@ Options are:
 * Add a way to select a shear according to either a power spectrum or a halo model. See issue #216.
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_diam in demo3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
-
-* For the multiple files option to be useful, we need to add a way to generate file_names in the usual way of incrementing a numeric portion (mytests0001.fits, mytests0002.fits, etc.).
 
 * Some of the config reading is not really multiprocess-safe. e.g. Things that are generated with a sequence will potentially be done out of order by multiprocessing, so the sequence values will be wrong. One way I thought to fix this is to do all the config parsing in the main thread and then pass the profile to be drawn to each sub-process, which would actually draw the image (the slow part of the code, so what we want to multi-process). However, this requires issue #218.
 
