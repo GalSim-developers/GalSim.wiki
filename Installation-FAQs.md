@@ -11,6 +11,12 @@ The general solution if SCons isn't finding a header file or an include file is 
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
+## SCons ignores FFTW_DIR setting, even though the directory has been correctly specified.
+
+If you have two versions of FFTW installed in two directories, both of which SCons have been assigned to search, then if SCons finds the incompatible-with-the-rest version in the first directory, it will complain that it can't find it and exit, even if the correct version is in the second directory. Typically, the FFTW version will be incompatible if it was compiled with a different compiler than the one SCons is using.
+
+The solutions are (1) remove the irrelevant version, or (2) re-install the irrelevant version in a directory that SCons does not see.  Another option is to (3) use a compiler compatible with the FFTW that SCons finds.
+
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
 ### Was Boost.Python built against the "wrong" version of Python?
