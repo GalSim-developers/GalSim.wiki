@@ -56,15 +56,9 @@ Cannot run program built with Boost.Python.
 ```
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
-## In Mac OSX, can I use fink to handle all my GalSim library dependencies?
-Almost.  You need to install pyfits and numpy from source, but those are pretty simple (Just "python setup.py install" for each of them.)
+## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
 
-For the rest, here are the appropriate fink commands to use:
-
-    fink install scons
-    fink install fftw3
-    fink install tmv0
-    fink install boost1.46.1.cmake
+Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
 
 ## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?  (From Issue #22)
 
