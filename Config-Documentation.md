@@ -6,8 +6,6 @@ Our example config files are all yaml files, which get read using the executable
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory. See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information. This file is meant to be more of a reference once you already have the basic idea of how the config files generally work.
 
-Not everything that is described in this documentation is currently enabled in the code. Any item that is marked "TODO" is not currently working the way we want. If you'd really like one of these features to be added, please let us know. This will help us prioritize work. We'll (probably) get to everything eventually, but we'd rather work on things that users actually want. :)  Similarly, if there is something that you want to do that doesn't seem to be possible with the current configuration options, please let us know that too.
-
 ## The top level fields
 
 At the top level, there are 6 basic fields:
@@ -108,7 +106,7 @@ Valid gal fields are:
 * **shear** = shear_value (default = None)  Shear the profile by a given shear.
 * **shift** = pos_value (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * **resolution** = float_value (default = None)  Special: if the base profile allows a half_light_radius parameter, and the psf is able to calculate a half_light_radius, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half_light_radii) in lieu of specifying the half_light_radius of the galaxy explicitly. This is especially useful if the PSF size is generated randomly. 
-* **signal_to_noise** = float_value (default = None)  You may specify a signal-to-noise value rather than a flux. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (TODO: This currently requires draw_method = fft. Should figure out how to enable this for phot.)
+* **signal_to_noise** = float_value (default = None)  You may specify a signal-to-noise value rather than a flux. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires draw_method = fft.  It's a bit trickier to do this for photon shooting, and we haven't enabled that yet.)
 
 Note: The modification items (flux through shift) are done in the above order. Some of these operations do not commute with each other, so the order is important. The first few (flux, dilate, ellip, rotate) are typically used to define the intrinsic profile of the galaxy. The next two (magnify and shear) are typically used to define how the profile is modified by lensing. The last one is used to provide variations in the sub-pixel position of the galaxy on the image.
 
@@ -170,7 +168,7 @@ Valid image fields are:
             * **sky_level** = float_value (default = image.sky_level if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.
             * **gain** = float_value (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = float_value (default = 0.0)  The CCD read noise in ADU.
-* **wcs** = dict  Specify a WCS shear to apply to the image. (TODO: Should add in more WCS types than just a simple shear.)
+* **wcs** = dict  Specify a WCS shear to apply to the image.
     * **type** = str (default = 'Shear')
         * 'Shear' is the currently the only valid type.  And since it is the default, you don't need to specify a type for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
             * **shear** = shear_value (required)  The shear to apply.
@@ -184,11 +182,10 @@ Valid input fields are:
 * **catalog** defines an input catalog that has values for each object.
     * **file_name** = str_value (required)  Filename of the input catalog.
     * **dir** = str_value (default = '.')  Directory catalog is in.
-    * **file_type** = str_value (default = 'ASCII') (TODO default = determine from extension or, if that fails, 'ASCII')  Valid options are:
-        * 'ASCII' which uses the following field:
+    * **file_type** = str_value (default = 'ASCII') Valid options are:
+        * 'ASCII' is currently the only valid option; however, we are planning on implementing the ability to use FITS-binary tables, which will be file_type = 'FITS'.  This uses the following field:
             * **comments** = str_value (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
-        * 'FITS' (TODO)
-* **real_catalog** defines a catalog of real galaxy images. (TODO: cf. Issue #168. Might want this functionality to change after that issue gets more settled. e.g. multiple files?  preload default = True?)
+* **real_catalog** defines a catalog of real galaxy images.
     * **image_dir** = str_value (required)  Directory containing the real galaxy images.
     * **file_name** = str_value (required)  Filename of the input catalog.
     * **dir** = str_value (default = image_dir)  Directory catalog is in.
@@ -210,11 +207,11 @@ Valid output fields are:
 * **nfiles** = int_value (default = 1)  How many files to build. Note: if nfiles > 1, then file_name and/or dir should not be a simple string. Rather it should be some generated string that provides a different save location for each file. See the section below on setting str_value.
 * **psf** = dict (default = None)  You can optionally output noiseless images of the PSF used for each galaxy. This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the psf image to a different file (in the same directory as the main image).
-    * **hdu** = int_value (either file_name or hdu is required) (TODO)  Write the psf image to another hdu in the main file. (This option is only possible if type == 'Fits')
-* **weight** = dict (default = None)  (TODO)  You can optionally output the weight image. This uses the following fields:
+    * **hdu** = int_value (either file_name or hdu is required) Write the psf image to another hdu in the main file. (This option is only possible if type == 'Fits')
+* **weight** = dict (default = None)  You can optionally output the weight image (an inverse variance map of the noise properties). This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the weight image to another hdu in the main file. (This option is only possible if type == 'Fits')
-* **badpix** = dict (default = None)  (TODO -- This will be relevant when we add the ability to add defects to the images)  You can optionally output the bad-pixel mask image. This uses the following fields:
+* **badpix** = dict (default = None)  You can optionally output the bad-pixel mask image.  This will be relevant when we eventually add the ability to add defects to the images.  For now the bad-pixel mask will be all 0's.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if type == 'Fits')
 * **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
@@ -371,7 +368,8 @@ Options are:
             * **items** = list (required)  A list of pos_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
 
-## TODO list (including things listed as TODO above)
+## TODO list:
+There are a number of features that we are planning to add that aren't currently implemented.  If you'd really like one of these features to be added, please let us know. This will help us prioritize work. We'll (probably) get to everything eventually, but we'd rather work on things that users actually want. :)  Similarly, if there is something that you want to do that doesn't seem to be possible with the current configuration options, please let us know that too.
 
 * Implement gal.signal_to_noise for draw_method=phot. 
 
@@ -380,12 +378,6 @@ Options are:
 * Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
 
 * Make the real_catalog work with any changes that come out of issue #168.
-
-* Add the option of writing the psf image to another HDU in the same fits file.
-
-* Implement weight and badpix images.
-
-* Add a way to select a shear according to either a power spectrum or a halo model. See issue #216.
 
 * I thought about trying to add a way to include an arithmetic calculation in the yaml script. An example is lam_over_diam in demo3.yaml. In the original, we calculated this from lambda and tel_diam. It might be nice to have a way to do this in the config files, but yaml doesn't support any arithmetic (or any evaluated code for that matter) natively, so if we want to do this it would have to be through some special parsing. e.g. type = Eval, str = '...'. But to be worthwhile, you'd have to be able to access other values that had already been specified, and how to do that wasn't obvious.
 
