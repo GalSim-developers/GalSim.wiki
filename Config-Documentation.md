@@ -176,7 +176,7 @@ Valid image fields are:
 
 ### input
 
-The input field indicates where to find any files that you want to use in building the images.
+The input field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
 Valid input fields are:
 * **catalog** defines an input catalog that has values for each object.
@@ -190,6 +190,14 @@ Valid input fields are:
     * **file_name** = str_value (required)  Filename of the input catalog.
     * **dir** = str_value (default = image_dir)  Directory catalog is in.
     * **preload** = bool_value (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested. 
+
+* **nfw_halo** defines an NFW halo to use for any NFWHaloShear or NFWHaloMag values.
+    * **mass** = float_value (required)  The mass of the halo in units of (Msolar / h).
+    * **conc** = float_value (required)  The concentration parameter, defined as the virial radius / scale radius.
+    * **redshift** = float_value (required)  The redshift of the halo.
+    * **pos** = pos_value (default = 0,0)  The position of the halo relative to the center of the image.
+    * **omega_m** = float_value (default = 1-omega_lam)  
+    * **omega_lam** = float_value (default = 1-omega_m or 0.7 if neither is specified)
 
 ### output
 
@@ -236,6 +244,8 @@ Options are:
             * **mean** = float_vale (default = 0)
             * **min** = float_value (default = None)
             * **max** = float_value (default = None)
+        * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that the config.input field have an nfw_halo specified.
+            * **gal.redshift** = float_value (required  Special: The redshift item must be in the gal field, not magnification)  The redshift of the galaxy.
         * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = float_value (default = 0)
             * **last** = float_value (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
@@ -348,15 +358,17 @@ Options are:
         * 'Ring' Generate shears in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.) This uses the following fields:
             * **num** = int_value (required)
             * **first** = shear_value (required)
+        * 'PowerSpectrum'  (TODO) Select randomly given a power spectrum. See Issue #216
+        * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that the config.input field have an nfw_halo specified.
+            * **gal.redshift** = float_value (required  Special: The redshift item must be in the gal field, not shear)  The redshift of the galaxy.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = list (required)  A list of shear_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
-        * 'PowerSpectrum'  (TODO) Select randomly given a power spectrum. See Issue #216
-        * 'HaloModel'  (TODO) Select randomly given a halo model. See Issue #216
 
 ### pos_value
 
 Options are:
+* A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.2, 3.4')
 * A dict with:
     * **type** = str (required). Valid options are:
         * 'XY' Specify x and y separately. This uses the following fields:
@@ -364,6 +376,8 @@ Options are:
             * **y** = float_value (required)
         * 'RandomCircle'  Generate a random value uniformly distributed within a circle of a given radius. This uses the following fields:
             * **radius** = float_value (required)  The size of the circle within which to draw a random value.
+            * **inner_radius** = float_vale (default = 0)  If desired, an inner circle may be excluded, making this an annulus rather than a full circle.
+            * **center** = pos_value (default = 0,0)  The center of the circle.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = list (required)  A list of pos_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
