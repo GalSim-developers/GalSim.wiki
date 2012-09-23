@@ -369,7 +369,7 @@ Options are:
 ### pos_value
 
 Options are:
-* A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.2, 3.4')
+* A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
 * A dict with:
     * **type** = str (required). Valid options are:
         * 'XY' Specify x and y separately. This uses the following fields:
