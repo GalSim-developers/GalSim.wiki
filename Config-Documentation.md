@@ -223,7 +223,7 @@ Valid output fields are:
 * **badpix** = dict (default = None)  You can optionally output the bad-pixel mask image.  This will be relevant when we eventually add the ability to add defects to the images.  For now the bad-pixel mask will be all 0's.  This uses the following fields:
     * **file_name** = str_value (either file_name or hdu is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = int_value (either file_name or hdu is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if type == 'Fits')
-* **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at the level rather than when drawing the postage stamps (which is what image.nproc means).
+* **nproc** = int_value  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what image.nproc means).
 
 ## Setting values
 
