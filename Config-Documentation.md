@@ -246,7 +246,7 @@ Options are:
             * **min** = float_value (default = None)
             * **max** = float_value (default = None)
         * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that the config.input field have an nfw_halo specified.
-            * **gal.redshift** = float_value (required  Special: The redshift item must be in the gal field, not magnification)  The redshift of the galaxy.
+            * **gal.redshift** = float_value (required)  Special: The redshift item must be in the gal field, not magnification.
         * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = float_value (default = 0)
             * **last** = float_value (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
@@ -361,7 +361,7 @@ Options are:
             * **first** = shear_value (required)
         * 'PowerSpectrum'  (TODO) Select randomly given a power spectrum. See Issue #216
         * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that the config.input field have an nfw_halo specified.
-            * **gal.redshift** = float_value (required  Special: The redshift item must be in the gal field, not shear)  The redshift of the galaxy.
+            * **gal.redshift** = float_value (required)  Special: The redshift item must be in the gal field, not shear.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = list (required)  A list of shear_value items.
             * **index** = int_value (default = Sequence from 0 to len(items)-1)
