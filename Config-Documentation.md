@@ -28,24 +28,24 @@ The **psf** field defines the profile of the PSF. Technically, any profile can b
 
 Valid **psf** fields are:
 * **type** = *str* (required)  Valid options are:
-    * **Gaussian**  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
+    * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
         * **sigma** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
         * **fwhm** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)  
-    * **Moffat**  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta). This uses the following fields:
+    * 'Moffat'  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta). This uses the following fields:
         * **beta** = **float_value** (required)
         * **scale_radius** = **float_value** (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
         * **fwhm** = **float_value** (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
         * **trunc** = **float_value** (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
-    * **Airy**  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.) This uses the following fields:
+    * 'Airy'  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.) This uses the following fields:
         * **lam_over_D** = **float_value** (required)  Lambda / telescope_diameter.
         * **obscuration** = **float_value** (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
-    * **Kolmogorov**  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
+    * 'Kolmogorov'  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
         * **lam_over_r0** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
         * **fwhm** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
-    * **OpticalPSF**  A PSF from aberrated telescope optics. This uses the following fields:
+    * 'OpticalPSF'  A PSF from aberrated telescope optics. This uses the following fields:
         * **lam_over_D** = **float_value** (required)
         * **defocus** = **float_value** (default = 0)
         * **astig1** = **float_value** (default = 0)
@@ -57,13 +57,13 @@ Valid **psf** fields are:
         * **obscuration** = **float_value** (default = 0)
         * **oversampling** = **float_value** (default = 1.5)
         * **pad_factor** = **float_value** (default = 1.5)
-    * **Sum** or **Add**  Add several profiles together. This uses the following field:
+    * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be added.
-    * **Convolution** or **Convolve**  Convolve several profiles together. This uses the following field:
+    * 'Convolution' or 'Convolve'  Convolve several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be convolved.
-    * **List**  Select profile from a list. This uses the following fields:
+    * 'List'  Select profile from a list. This uses the following fields:
         * **items** = *list* (required)  A list of profiles.
-        * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)  Which item in the list to select each time.
+        * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)  Which item in the list to select each time.
 * **flux** = **float_value** (default = 1.0)  Set the flux. This is usually not needed (or desired), since PSFs should always have unit flux. However, if you add two profiles together, you should either set **flux**=1.0 explicitly for the compound profile, or make sure the component profiles have (relative) fluxes set that sum to 1.0.
 * **dilate** or **dilation** = **float_value** (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = **shear_value** (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
@@ -76,28 +76,28 @@ The **gal** field defines the profile of the galaxy. As described above for **ps
 
 Valid **gal** fields are:
 * **type** = *str* (required)  Valid options are:
-    * **Gaussian**  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
+    * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
         * **sigma** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
         * **fwhm** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
-    * **Exponential**  A radial exponential profile: I(r) ~ exp(-r/scale_radius). This uses the following fields:
+    * 'Exponential'  A radial exponential profile: I(r) ~ exp(-r/scale_radius). This uses the following fields:
         * **scale_radius** = **float_value** (exactly one of **scale_radius** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **scale_radius** or **half_light_radius** is required)
-    * **Sersic**  A Sersic profile: I(r) ~ exp(-b r^(-1/n)). This uses the following fields:
+    * 'Sersic'  A Sersic profile: I(r) ~ exp(-b r^(-1/n)). This uses the following fields:
         * **n** = **float_value** (required)
         * **half_light_radius** = **float_value** (required)
-    * **DeVaucouleurs**  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic). This uses the following field:
+    * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic). This uses the following field:
         * **half_light_radius** = **float_value** (required)
-    * **RealGalaxy**  A real galaxy image, typically taken from a deep HST image. This requires that **input.real_catalog** be specified. It uses the following fields:
-        * **index** = **int_value** (default = **Sequence** from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
+    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that **input.real_catalog** be specified. It uses the following fields:
+        * **index** = **int_value** (default = 'Sequence' from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
         * **id** = **str_value** (only one of id or index may be specified)  The id in the catalog of the object to use.
-    * **Sum** or **Add**  Add several profiles together. This uses the following field:
+    * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be added.
-    * **Convolution** or **Convolve**  Convolve several profiles together. This uses the following field:
+    * 'Convolution' or 'Convolve'  Convolve several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be convolved.
-    * **List**  Select profile from a list. This uses the following fields:
+    * 'List'  Select profile from a list. This uses the following fields:
         * **items** = *list* (required)  A list of profiles.
-        * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)  Which item in the list to select each time.
+        * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)  Which item in the list to select each time.
 * **flux** = **float_value** (default = 1.0)  Set the flux of the galaxy in ADU. Note that the component **items** in a **Sum** can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge). Then the outer level profile can set the real flux for the whole thing.
 * **dilate** or **dilation** = **float_value** (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = **shear_value** (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.
@@ -119,7 +119,7 @@ The **pix** field defines the profile of the pixel. However, you will almost nev
 
 Valid **pix** fields are:
 * **type** = *str* (required)  Valid options are:
-    * **Pixel** which uses the following fields:
+    * 'Pixel' which uses the following fields:
         * **xw** = **float_value** (required)
         * **yw** = **float_value** (default = **xw**)
 
@@ -130,29 +130,29 @@ All of the modifiers like **flux**, **ellip**, etc. that gal has are also valid 
 The **image** field defines some extra information about how to draw the images. 
 
 Valid **image** fields are:
-* **type** = *str* (default = **Single**)  Valid options are:
-    * **Single** The image contains a single object at the center (unless it has been shifted of course -- see shift attribute above). This uses the following fields:
-        * **size** = **int_value** (default = 0)  If you want square images for each object (common), you just need to set this one value and the images will be size x size. The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
-        * **xsize** = **int_value** (default = **size**)  If you want non-square images, you can specify xsize and ysize separately instead. It is an error for only one of them to be non-zero.
+* **type** = *str* (default = 'Single')  Valid options are:
+    * 'Single' The image contains a single object at the center (unless it has been shifted of course -- see shift attribute above). This uses the following fields:
+        * **size** = **int_value** (default = 0)  If you want square images for each object (common), you just need to set this one value and the images will be **size** x **size**. The default = 0 means that GalSim should automatically determine a good size for the image that will encompass most of the flux of the object.
+        * **xsize** = **int_value** (default = **size**)  If you want non-square images, you can specify **xsize** and **ysize** separately instead. It is an error for only one of them to be non-zero.
         * **ysize** = **int_value** (default = **size**)
-    * **Tiled** The image consists of a tiled array of postage stamps. This uses the following fields:
+    * 'Tiled' The image consists of a tiled array of postage stamps. This uses the following fields:
         * **nx_tiles** = **int_value** (required)
         * **ny_tiles** = **int_value** (required)
-        * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for **Single**.  However, in this case, all the postage stamps must be the same size, so if stamp_size is 0 (or omitted), then the first object will have the size automatically chosen, and then all subsequent objects will use the same size.
+        * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for 'Single'.  However, in this case, all the postage stamps must be the same size, so if **stamp_size** is 0 (or omitted), then the first object will have the size automatically chosen, and then all subsequent objects will use the same size.
         * **stamp_xsize** = **int_value** (default = **size**)
         * **stamp_ysize** = **int_value** (default = **size**)
         * **border** = **int_value** (default = 0) number of pixels between tiles. Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = **int_value** (default = **border**) number of pixels between tiles in the x direction
         * **yborder** = **int_value** (default = **border**) number of pixels between tiles in the y direction
-    * **Scattered**  The image consists of a large contiguous area on which postage stamps of each object are placed at arbitrary positions, possibly overlapping each other (in which case the fluxes are added together for the final pixel value).
-        * **size** = **int_value** (either size or both xsize and ysize are required)
-        * **xsize** = **int_value** (either size or both xsize and ysize are required)
-        * **ysize** = **int_value** (either size or both xsize and ysize are required)
-        * **nobjects** = **int_value** (default if using an input catalog and the output type is **Fits** is the number of entries in the input catalog; otherwise required)
-        * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for **Single**.
+    * 'Scattered'  The image consists of a large contiguous area on which postage stamps of each object are placed at arbitrary positions, possibly overlapping each other (in which case the fluxes are added together for the final pixel value).
+        * **size** = **int_value** (either **size** or both **xsize** and **ysize** are required)
+        * **xsize** = **int_value** (either **size** or both **xsize** and **ysize** are required)
+        * **ysize** = **int_value** (either **size** or both **xsize** and **ysize** are required)
+        * **nobjects** = **int_value** (default if using an input catalog and the output type is 'Fits' is the number of entries in the input catalog; otherwise required)
+        * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for 'Single'.
         * **stamp_xsize** = **int_value** (default = **stamp_size**)
         * **stamp_ysize** = **int_value** (default = **stamp_size**)
-        * **center** = **pos_value** (default = **XY** with **x** = **Random** from 1..**xsize**, **y** = **Random** from 1..**ysize**)  The position on the image at which to place the center of the postage stamp for each object.
+        * **center** = **pos_value** (default = **XY** with **x** = 'Random' from 1..**xsize**, **y** = 'Random' from 1..**ysize**)  The position on the image at which to place the center of the postage stamp for each object.
 * **pixel_scale** = **float_value** (default = 1.0)  The pixel scale, typically taken to be arcsec/pixel. Most size parameters for the profiles are taken to be specified in arcsec. If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.  Or if you want all your units to be degrees or radians or something else, then just set this pixel scale in the same units. 
 * **sky_level** = **float_value** (default = 0.0)  The background level of the image in ADU/arcsec^2
 * **random_seed** = **int_value** (default = 0)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default = 0 means to use the time as the initial seed.
@@ -162,16 +162,16 @@ Valid **image** fields are:
         * **max_extra_noise** = **float_value** (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
 * **noise** = *dict*  Specify the kind of noise you want added to the image.
     * **type** = *str* (default = **CCDNoise**)  Valid options are:
-        * **Gaussian** is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
+        * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
             * **sigma** = **float_value** (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = **float_value** (either sigma or variance is required)  The variance of the noise in ADU^2.
-        * **CCDNoise** is usually what you want, so it is the default.  It includes Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
+        * 'CCDNoise' is usually what you want, so it is the default.  It includes Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
             * **sky_level** = **float_value** (default = **image.sky_level** if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.
             * **gain** = **float_value** (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = **float_value** (default = 0.0)  The CCD read noise in ADU.
 * **wcs** = *dict*  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **Shear**)
-        * **Shear** is the currently the only valid type.  And since it is the default, you do not need to specify **type** for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
+        * 'Shear' is the currently the only valid type.  And since it is the default, you do not need to specify **type** for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
             * **shear** = **shear_value** (required)  The shear to apply.
 * **nproc** = **int_value**  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
@@ -209,24 +209,24 @@ Valid **input** fields are:
 The **output** field indicates where to write the output files and what kind of output format they should be.
 
 Valid **output** fields are:
-* **type** = *str* (default = **Fits**)  Valid options are:
-    * **Fits** A simple fits file.
-    * **MultiFits** A multi-extension fits file. This uses the following field:
-        * **nimages** = **int_value** (default if using an input catalog and the image type is **Single** is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
-    * **DataCube** A fits data cube. This uses the following field:
-        * **nimages** = **int_value** (default if using an input catalog and the image type is **Single** is the number of entries in the input catalog; otherwise required) The number of images in the data cube (i.e. the third dimension of the cube).
+* **type** = *str* (default = 'Fits')  Valid options are:
+    * 'Fits' A simple fits file.
+    * 'MultiFits' A multi-extension fits file. This uses the following field:
+        * **nimages** = **int_value** (default if using an input catalog and the image type is 'Single' is the number of entries in the input catalog; otherwise required) The number of hdu extensions on which to draw an image.
+    * 'DataCube' A fits data cube. This uses the following field:
+        * **nimages** = **int_value** (default if using an input catalog and the image type is 'Single' is the number of entries in the input catalog; otherwise required) The number of images in the data cube (i.e. the third dimension of the cube).
 * **file_name** = **str_value** (default = '\<config file root name\>.fits')  You would typically want to specify this explicitly, but if you do not, then a my_test.yaml configuration file would output to my_test.fits.
 * **dir** = **str_value** (default = '.')  In which directory should the output file be put.
 * **nfiles** = **int_value** (default = 1)  How many files to build. Note: if nfiles > 1, then **file_name** and/or **dir** should not be a simple string. Rather it should be some generated string that provides a different save location for each file. See the section below on setting **str_value**.
 * **psf** = *dict* (default = None)  You can optionally output noiseless images of the PSF used for each galaxy. This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the psf image to a different file (in the same directory as the main image).
-    * **hdu** = **int_value** (either **file_name** or **hdu** is required) Write the psf image to another hdu in the main file. (This option is only possible if **type** == **Fits**)
+    * **hdu** = **int_value** (either **file_name** or **hdu** is required) Write the psf image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
 * **weight** = *dict* (default = None)  You can optionally output the weight image (an inverse variance map of the noise properties). This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the weight image to a different file (in the same directory as the main image).
-    * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == **Fits**)
+    * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
 * **badpix** = *dict* (default = None)  You can optionally output the bad-pixel mask image.  This will be relevant when we eventually add the ability to add defects to the images.  For now the bad-pixel mask will be all 0s.  This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
-    * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == **Fits**)
+    * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
 * **nproc** = **int_value**  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what **image.nproc** means).
 
 ## Setting values
@@ -238,27 +238,28 @@ Options are:
 * Anything that python can convert into a float (e.g. '1.8')
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **InputCatalog**  Read the value from an input catalog. This uses the following fields:
+        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
             * **col** = **int_value** for ASCII catalog or **str_value** for FITS catalog (required)
-            * **index** = **int_value** (default = **Sequence** from 0 to **input_cat.nobjects**-1)
-        * **Random**  Generate random values uniformly distributed within a range. This uses the following fields:
+            * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
+        * 'Random'  Generate random values uniformly distributed within a range. This uses the following fields:
             * **min** = **float_value** (required)
             * **max** = **float_value** (required)
-        * **RandomGaussian**  Generate random values from a Gaussian deviate. This uses the following fields:
+        * 'RandomGaussian'  Generate random values from a Gaussian deviate. This uses the following fields:
             * **sigma** = **float_value** (required)
             * **mean** = **float_value**(default = 0)
             * **min** = **float_value** (default = None)
             * **max** = **float_value** (default = None)
-        * **NFWHaloMag**  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
+        * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The redshift item must be in the gal field, not magnification.
-        * **Sequence**  Generate a sequence of values. This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = **float_value** (default = 0)
             * **last** = **float_value** (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
             * **step** = **float_value** (default = 1) The step size between items.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **float_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
 
 ### **int_value**
 
@@ -267,20 +268,21 @@ Options are:
 * Anything that python can convert into an int (e.g. 8.0, '8')  Note: float values will silently drop any fractional part, so 8.7 will become 8.
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **InputCatalog**  Read the value from an input catalog. This uses the following fields:
+        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
             * **col** = **int_value** for ASCII catalog or **str_value** for FITS catalog (required)
-            * **index** = **int_value** (default = **Sequence** from 0 to **input_cat.nobjects**-1)
-        * **Random**  Generate a random value uniformly distributed within a range. This uses the following fields:
+            * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
+        * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
             * **min** = **int_value** (required)
             * **max** = **int_value** (required)  Note: the range includes both min and max.
-        * **Sequence**  Generate a sequence of values. This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = **int_value** (default = 0)
             * **last** = **int_value** (default = None)  Note: if last is provided, the sequence includes last (assuming the step value lets it be included). After this value, the sequence will repeat starting with first again.
             * **step** = **int_value** (default = 1) The step size between items.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **int_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
 
 ### **bool_value**
 
@@ -290,16 +292,17 @@ Options are:
 * Some reasonable (case-insensitive) strings: 'true'/'false', 'yes'/'no', '1'/'0'
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **InputCatalog**  Read the value from an input catalog. This uses the following fields:
+        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
             * **col** = **int_value** for ASCII catalog or **str_value** for FITS catalog (required)
-            * **index** = **int_value** (default = **Sequence** from 0 to **input_cat.nobjects**-1)
-        * **Random**  Generate a random bool value. 
-        * **Sequence**  Generate a sequence of values. This uses the following fields:
+            * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
+        * 'Random'  Generate a random bool value. 
+        * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = **bool_value** (default = 0)  For bool, the only two values in the sequence are 0 and 1, so step and last are not needed.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **bool_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
 
 ### **str_value**
 
@@ -307,15 +310,15 @@ Options are:
 * A normal str value (e.g. 'out.fits')
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **InputCatalog**  Read the value from an input catalog. This uses the following fields:
+        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
             * **col** = **int_value** for ASCII catalog or **str_value** for FITS catalog (required)
-            * **index** = **int_value** (default = **Sequence** from 0 to **input_cat.nobjects**-1)
-        * **List**  Select items from a list. This uses the following fields:
+            * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **str_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
-        * **NumberedFile**  Build a string that includes a number portion: rootNNNNext.  e.g. file0001.fits, file0002.fits, etc.
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+        * 'NumberedFile'  Build a string that includes a number portion: rootNNNNext.  e.g. file0001.fits, file0002.fits, etc.
             * **root** = **str_value** (required)  The part of the string that comes before the number.
-            * **num** = **int_value** (default = **Sequence** starting with 1)  The number to use in the string.
+            * **num** = **int_value** (default = 'Sequence' starting with 1)  The number to use in the string.
             * **digits** = **int_value** (default = as many as needed)  How many digits to use (minimum) to write the number.  The number will be left-padded with 0s as needed.
             * **ext** = **str_value** (default = '')  An extension to place after the number.
 
@@ -325,50 +328,52 @@ Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **Radians** or **Rad**  Use a **float_value** as an angle in radians. This uses the following field: 
+        * 'Radians' or 'Rad'  Use a **float_value** as an angle in radians. This uses the following field: 
             * **theta** = **float_value** (required)
-        * **Degrees** or **Deg**  Use a **float_value** as an angle in degrees. This uses the following field:
+        * 'Degrees' or 'Deg'  Use a **float_value** as an angle in degrees. This uses the following field:
             * **theta** = **float_value** (required)
-        * **Random**  Generate a random angle uniformly distributed from 0 to 2pi radians.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'Random'  Generate a random angle uniformly distributed from 0 to 2pi radians.
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **angle_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
 
 ### **shear_value**
 
 Options are:
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **E1E2** Specify as a distortion in cartesian coordinates. This uses the following fields:
+        * 'E1E2' Specify as a distortion in cartesian coordinates. This uses the following fields:
             * **e1** = **float_value** (required)
             * **e2** = **float_value** (required)
-        * **EBeta** Specify as a distortion in polar coordinates. This uses the following fields:
+        * 'EBeta' Specify as a distortion in polar coordinates. This uses the following fields:
             * **e** = **float_value** (required)
             * **beta** = **angle_value** (required)
-        * **G1G2** Specify as a reduced shear in cartesian coordinates. This uses the following fields:
+        * 'G1G2' Specify as a reduced shear in cartesian coordinates. This uses the following fields:
             * **e1** = **float_value** (required)
             * **e2** = **float_value** (required)
-        * **GBeta** Specify as a reduced shear in polar coordinates. This uses the following fields:
+        * 'GBeta' Specify as a reduced shear in polar coordinates. This uses the following fields:
             * **g** = **float_value** (required)
             * **beta** = **angle_value** (required)
-        * **Eta1Eta2** Specify as a conformal shear in cartesian coordinates. This uses the following fields:
+        * 'Eta1Eta2' Specify as a conformal shear in cartesian coordinates. This uses the following fields:
             * **eta1** = **float_value** (required)
             * **eta2** = **float_value** (required)
-        * **EtaBeta** Specify as a conformal shear in polar coordinates. This uses the following fields:
+        * 'EtaBeta' Specify as a conformal shear in polar coordinates. This uses the following fields:
             * **eta** = **float_value** (required)
             * **beta** = **angle_value** (required)
-        * **QBeta** Specify as an axis ratio and position angle. This uses the following fields:
+        * 'QBeta' Specify as an axis ratio and position angle. This uses the following fields:
             * **q** = **float_value** (required)
             * **beta** = **angle_value** (required)
-        * **Ring** Generate shears in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.) This uses the following fields:
+        * 'Ring' Generate shears in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.) This uses the following fields:
             * **num** = **int_value** (required)
             * **first** = **shear_value** (required)
-        * **PowerSpectrumShear**  Calculate a shear from a given power spectrum.  This requires that **input.power_spectrum** be specified.
-        * **NFWHaloShear**  Calculate a shear from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
+        * 'PowerSpectrumShear'  Calculate a shear from a given power spectrum.  This requires that **input.power_spectrum** be specified.
+        * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The redshift item must be in the **gal** field, not **shear**.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = **list** (required)  A list of **shear_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
 
 ### **pos_value**
 
@@ -376,16 +381,74 @@ Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
 * A dict with:
     * **type** = *str* (required). Valid options are:
-        * **XY** Specify x and y separately. This uses the following fields:
+        * 'XY' Specify x and y separately. This uses the following fields:
             * **x** = **float_value** (required)
             * **y** = **float_value** (required)
-        * **RandomCircle**  Generate a random value uniformly distributed within a circle of a given radius. This uses the following fields:
+        * 'RandomCircle'  Generate a random value uniformly distributed within a circle of a given radius. This uses the following fields:
             * **radius** = **float_value** (required)  The size of the circle within which to draw a random value.
             * **inner_radius** = **float_value** (default = 0)  If desired, an inner circle may be excluded, making this an annulus rather than a full circle.
             * **center** = **pos_value** (default = 0,0)  The center of the circle.
-        * **List**  Select items from a list. This uses the following fields:
+        * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **pos_value** items.
-            * **index** = **int_value** (default = **Sequence** from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+	* 'Eval'  Evaluate a string.  See below.
+
+## The 'Eval' type
+
+Every kind of value has 'Eval' as one of its allowed types.  This works a little bit differently
+than the other types, so we describe it here in its own section.  
+
+The only required attribute to go along with an 'Eval' is **str**, which is the string to be
+evaluated.  For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.041253.  
+(This example is taken from demo3.yaml.)  This might be either easier than doing a calculation
+yourself or perhaps clearer as to how the number was formed.  For example, this example
+calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the result into arcsec.
+If you later wanted to change to a 6.5m telescope, it would be clear what to change, 
+compared to seeing a value of 0.041253.
+
+The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml 
+has some examples that use the `pos` variable, which GalSim will make available for you for any 
+'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
+'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'.  
+
+Variables that GalSim will provide for you to use:
+* `pos` = the position of the object relative to the center of the image.
+    * if image **type** is 'Scattered' or 'Tiled'.
+* `rng` = the random number generator being used for this object.
+* `catalog` = the current input catalog
+    * if input has a **catalog** field.
+* `real_catalog` = the current real galaxy catalog
+    * if input has a **real_catalog** field.
+* `nfw_halo` = the current NFWHalo object.
+    * if input has an **nfw_halo** field.
+* `power_spectrum` = the current PowerSpectrum realization.
+    * if input has an **power_spectrum** field.
+
+It is also possible to define your own variables to use in your expression simply by 
+defining more attributes in addition to **str**.  The first letter of the attribute 
+declares what type it should be evaluated to.  Then the rest of the attribute name is 
+the name of your variable.  E.g. in demo10.yaml, we define the attribute `fr` to be
+`{ type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
+that evaluates as the radial distance from the center.  Then the ellipticity is defined
+in terms of `r` directly rather than via `pos`.
+
+Initial letters of user-defined variables for 'Eval':
+* 'f' = `float`
+* 'i' = `int`
+* 'b' = `bool`
+* 's' = `str`
+* 'a' = `galsim.Angle`
+* 'p' = `galsim.PositionD`
+* 'g' = `galsim.Shear`
+
+There are some obvious extensions to the 'Eval' functionality such as user-defined variables
+that could be used for multiple different fields.  Or the ability to access the value
+of other fields that have already been calculated.  E.g. if you want to calculate the 
+resolution differently from how we calculate it, it would be nice to have access to the 
+current psf size parameter when building the galaxy.  If you have a particular use case
+that you think would benefit from expanding the functionality of 'Eval', let us know.
+It is always easier to design new functionality when there is a concrete use case to 
+focus the effort.
 
 ## TODO list:
 There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.
