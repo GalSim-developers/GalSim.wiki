@@ -4,7 +4,7 @@ The basic configuration method is to use a dictionary which can be parsed in pyt
 
 Our example config files are all yaml files, which get read using the executable galsim_yaml. This is a nice format for config files, but it's not required. Anything that can represent a dictionary will do. For example, we also provide an executable galsim_json, which reads in and processes json-style config files.
 
-If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory. See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information. This file is meant to be more of a reference once you already have the basic idea of how the config files generally work.
+If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory. See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information. This documentation is meant to be more of a reference once you already have the basic idea of how the config files generally work.
 
 ## The top level fields
 
