@@ -1,3 +1,5 @@
+## Note: This documentation is for the version of GalSim on branch #243.  Some of the features described here are not yet merged into master.
+
 ## Overview
 
 The basic configuration method is to use a dictionary which can be parsed in python. Within that structure, each field can either be a value, another dictionary which is then further parsed, or occasionally a list of items (which can be either values or dictionaries). The hierarchy can go as deep as necessary. 
