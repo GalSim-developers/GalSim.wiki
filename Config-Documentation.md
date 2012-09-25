@@ -217,7 +217,7 @@ Valid **output** fields are:
         * **nimages** = **int_value** (default if using an input catalog and the image type is 'Single' is the number of entries in the input catalog; otherwise required) The number of images in the data cube (i.e. the third dimension of the cube).
 * **file_name** = **str_value** (default = '\<config file root name\>.fits')  You would typically want to specify this explicitly, but if you do not, then a my_test.yaml configuration file would output to my_test.fits.
 * **dir** = **str_value** (default = '.')  In which directory should the output file be put.
-* **nfiles** = **int_value** (default = 1)  How many files to build. Note: if nfiles > 1, then **file_name** and/or **dir** should not be a simple string. Rather it should be some generated string that provides a different save location for each file. See the section below on setting **str_value**.
+* **nfiles** = **int_value** (default = 1)  How many files to build. Note: if **nfiles** > 1, then **file_name** and/or **dir** should not be a simple string. Rather it should be some generated string that provides a different save location for each file. See the section below on setting **str_value**.
 * **psf** = *dict* (default = None)  You can optionally output noiseless images of the PSF used for each galaxy. This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the psf image to a different file (in the same directory as the main image).
     * **hdu** = **int_value** (either **file_name** or **hdu** is required) Write the psf image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
@@ -250,7 +250,7 @@ Options are:
             * **min** = **float_value** (default = None)
             * **max** = **float_value** (default = None)
         * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
-            * **gal.redshift** = **float_value** (required)  Special: The redshift item must be in the gal field, not magnification.
+            * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **magnification**.
         * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = **float_value** (default = 0)
             * **last** = **float_value** (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
@@ -369,7 +369,7 @@ Options are:
             * **first** = **shear_value** (required)
         * 'PowerSpectrumShear'  Calculate a shear from a given power spectrum.  This requires that **input.power_spectrum** be specified.
         * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
-            * **gal.redshift** = **float_value** (required)  Special: The redshift item must be in the **gal** field, not **shear**.
+            * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **shear**.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = **list** (required)  A list of **shear_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
@@ -403,13 +403,13 @@ evaluated.  For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.
 (This example is taken from demo3.yaml.)  This might be either easier than doing a calculation
 yourself or perhaps clearer as to how the number was formed.  For example, this example
 calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the result into arcsec.
-If you later wanted to change to a 6.5m telescope, it would be clear what to change, 
-compared to seeing a value of 0.041253.
+If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
+as opposed to if the value were listed as 0.041253.
 
 The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml 
 has some examples that use the `pos` variable, which GalSim will make available for you for any 
 'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
-'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'.  
+'0.9 + 0.5 * (pos.x\*\*2 + pos.y\*\*2) / 100\*\*2'.  
 
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
@@ -424,11 +424,17 @@ Variables that GalSim will provide for you to use:
 * `power_spectrum` = the current PowerSpectrum realization.
     * if input has an **power_spectrum** field.
 
+Python modules that GalSim will import for you to use:
+* 'math'
+* 'numpy'
+* 'os'
+* 'galim' (obviously)
+
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
 declares what type it should be evaluated to.  Then the rest of the attribute name is 
-the name of your variable.  E.g. in demo10.yaml, we define the attribute `fr` to be
-`{ type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
+the name of your variable.  E.g. in demo10.yaml, we define the attribute **fr** to be
+`{ type : Eval , str : '(pos.x\*\*2 + pos.y\*\*2)\*\*0.5' }`.  So this declares a float variable `r`
 that evaluates as the radial distance from the center.  Then the ellipticity is defined
 in terms of `r` directly rather than via `pos`.
 
