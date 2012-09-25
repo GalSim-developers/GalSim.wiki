@@ -406,7 +406,12 @@ calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the resu
 If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
 as opposed to if the value were listed as 0.041253.
 
-The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml has some examples that use the `pos` variable, which GalSim will make available for you for any 'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as `'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'`.  
+The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml has some 
+examples that use the `pos` variable, the position of the galaxy relative to the center of the 
+image, which GalSim will make available for you for any 
+'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
+`'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'` to calculate the PSF size as a function of
+position on the image.
 
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
@@ -425,7 +430,7 @@ Python modules that GalSim will import for you to use:
 * 'math'
 * 'numpy'
 * 'os'
-* 'galim' (obviously)
+* 'galsim' (obviously)
 
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
