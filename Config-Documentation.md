@@ -409,7 +409,7 @@ as opposed to if the value were listed as 0.041253.
 The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml 
 has some examples that use the `pos` variable, which GalSim will make available for you for any 
 'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
-'0.9 + 0.5 * (pos.x\*\*2 + pos.y\*\*2) / 100\*\*2'.  
+`'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'`.  
 
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
@@ -434,7 +434,7 @@ It is also possible to define your own variables to use in your expression simpl
 defining more attributes in addition to **str**.  The first letter of the attribute 
 declares what type it should be evaluated to.  Then the rest of the attribute name is 
 the name of your variable.  E.g. in demo10.yaml, we define the attribute **fr** to be
-`{ type : Eval , str : '(pos.x\*\*2 + pos.y\*\*2)\*\*0.5' }`.  So this declares a float variable `r`
+`{ type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
 that evaluates as the radial distance from the center.  Then the ellipticity is defined
 in terms of `r` directly rather than via `pos`.
 
