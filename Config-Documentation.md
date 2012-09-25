@@ -113,7 +113,7 @@ Valid **gal** fields are:
 
 Note: The modification items (**flux** through **shift**) are done in the above order. Some of these operations do not commute with each other, so the order is important. The first few (**flux**, **dilate**, **ellip**, **rotate**) are typically used to define the intrinsic profile of the galaxy. The next two (**magnify** and **shear**) are typically used to define how the profile is modified by lensing. The last one (**shift**) is used to provide variations in the sub-pixel position of the galaxy on the image.
 
-Also, resolution and signal_to_noise are only valid for the top level **gal** -- not for objects that are part of a **Sum**, **Convolution**, or **List**, and not for **psf** or **pix**.
+Also, **resolution** and **signal_to_noise** are only valid for the top level **gal** -- not for objects that are part of a 'Sum', 'Convolution', or 'List', and not for **psf** or **pix**.
 
 ### **pix**
 
