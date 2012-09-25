@@ -9,34 +9,34 @@ If you would like a kind of tutorial that goes through typical uses of the confi
 ## The top level fields
 
 At the top level, there are 6 basic fields:
-* psf defines what kind of PSF profile to use.
-* gal defines what kind of galaxy profile to use.
-* pix defines what kind of pixel profile to use.
-* image defines some extra information about the images to draw for each object.
-* input defines any necessary input files.
-* output defines the output files.
+* `psf` defines what kind of PSF profile to use.
+* `gal` defines what kind of galaxy profile to use.
+* `pix` defines what kind of pixel profile to use.
+* `image` defines some extra information about the images to draw for each object.
+* `input` defines any necessary input files.
+* `output` defines the output files.
 
-None of these are technically required, although it is an error to have _neither_ psf nor gal. (You need to draw something!)  But the most common usage would be to use at least psf, gal, image and output. It's not uncommon for there to be no input files, so you'll often omit the input field. And the default pix profile is normally what you want (a square pixel using the same pixel_scale that the drawn image will use), so you'll almost never want to bother with that one.
+None of these are technically required, although it is an error to have _neither_ `psf` nor `gal`. (You need to draw something!)  But the most common usage would be to use at least `psf`, `gal`, `image` and `output`. It's not uncommon for there to be no input files, so you'll often omit the `input` field. And the default pixel profile is normally what you want (a square pixel using the same `pixel_scale` that the drawn image will use), so you'll almost never want to bother with the `pix` field.
 
-We'll go through each one in turn. As we do, some values will be called float_value, int_value, etc. These can either be a value directly (e.g. float_value could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog). We defer the descriptions of those to the next section "Setting values" that explains how you can specify each kind of value.
+We'll go through each one in turn. As we do, some values will be called *float_value*, *int_value*, etc. These can either be a value directly (e.g. *float_value* could just be 1.5), or they can be a dict that describes how the value should be generated each time (e.g. a random number or read in from an input catalog). We defer the descriptions of those to the next section "Setting values" that explains how you can specify each kind of value.
 
 In addition each value will have either (required) or (default = something) to indicate whether the item is required or if there is some sensible default value. Occasionally, the default will be None which usually means that the action in question won't be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-### psf
+### `psf`
 
-The psf field defines the profile of the psf. Technically, any profile can be used for either psf or gal (or even pix). Internally, we don't restrict which profiles are valid for psf and which are valid for gal. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a psf, and the others will be described in the gal section.
+The `psf` field defines the profile of the PSF. Technically, any profile can be used for either `psf` or `gal` (or even `pix`). Internally, we don't restrict which profiles are valid for `ps`f and which are valid for `gal`. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a PSF, and the others will be described in the `gal` section.
 
-Valid psf fields are:
-* **type** = str (required)  Valid options are:
-    * 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
-        * **sigma** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
-        * **fwhm** = float_value (exactly one of sigma, fwhm or half_light_radius is required)
-        * **half_light_radius** = float_value (exactly one of sigma, fwhm or half_light_radius is required)  
-    * 'Moffat'  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta). This uses the following fields:
-        * **beta** = float_value (required)
-        * **scale_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
-        * **fwhm** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
-        * **half_light_radius** = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
+Valid `psf` fields are:
+* `type` = *str* (required)  Valid options are:
+    * `Gaussian`  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)). This uses the following fields:
+        * `sigma` = float_value (exactly one of sigma, fwhm or half_light_radius is required)
+        * `fwhm` = float_value (exactly one of sigma, fwhm or half_light_radius is required)
+        * `half_light_radius` = float_value (exactly one of sigma, fwhm or half_light_radius is required)  
+    * `Moffat`  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta). This uses the following fields:
+        * `beta` = float_value (required)
+        * `scale_radius` = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
+        * `fwhm` = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
+        * `half_light_radius` = float_value (exactly one of scale_radius, fwhm or half_light_radius is required)
         * **trunc** = float_value (default=0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
     * 'Airy'  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.) This uses the following fields:
         * **lam_over_D** = float_value (required)  Lambda / telescope_diameter.
