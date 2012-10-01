@@ -497,3 +497,5 @@ There are a number of features that we are planning to add that are not currentl
 * Related to the above, I suspect multiprocessing is currently very inefficient using RealGalaxy, since the whole real_galaxy_catalog needs to be passed into each process each time. If we switch the config parsing to the main process, this would become manageable (just the two SBInterpolatedImages for that particular real galaxy would be passed in, which would be ok.)
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.
+
+* Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy.)
