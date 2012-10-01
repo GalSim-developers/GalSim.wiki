@@ -253,6 +253,7 @@ Options are:
             * **max** = **float_value** (default = None)
         * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **magnification**.
+            * **max_scale** = **float_value** (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this squared (since mu is for area, rather than linear scale) or less than 0, then use max_scale instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
         * 'Sequence'  Generate a sequence of values. This uses the following fields:
             * **first** = **float_value** (default = 0)
             * **last** = **float_value** (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
