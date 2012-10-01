@@ -440,8 +440,22 @@ Python modules that GalSim will import for you to use:
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
 declares what type it should be evaluated to.  Then the rest of the attribute name is 
-the name of your variable.  E.g. in demo10.yaml, we define the attribute **fr** to be
-`{ type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
+the name of your variable.
+
+For example, we do not have a specific type for drawing from a Log-Normal distribution.
+If you want the flux, say, to be log-normally distributed, you can write something like
+the following:
+```
+flux :
+    type : Eval
+    str : '1.e5 * math.exp(lognormal)'
+    flognormal : { type : RandomGaussian , sigma : 0.2 }
+```
+The `f` at the start of `flognormal` indicates that the variable (`lognormal`) should be 
+evaluated as a **float_value**.  In this case using **type** = 'RandomGaussian'.  
+
+Another example appears in demo10.yaml.  There, we define the attribute `fr` to be
+`fr : { type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
 that evaluates as the radial distance from the center.  Then the ellipticity is defined
 in terms of `r` directly rather than via `pos`.
 
