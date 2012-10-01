@@ -454,10 +454,14 @@ flux :
 The `f` at the start of `flognormal` indicates that the variable (`lognormal`) should be 
 evaluated as a **float_value**.  In this case using **type** = 'RandomGaussian'.  
 
-Another example appears in demo10.yaml.  There, we define the attribute `fr` to be
-`fr : { type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }`.  So this declares a float variable `r`
-that evaluates as the radial distance from the center.  Then the ellipticity is defined
-in terms of `r` directly rather than via `pos`.
+Another example appears in demo10.yaml.  There, we define the ellipticity as:
+```
+ellip :
+    type : Eval
+    fr : { type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }
+    str : '0.4 * (r/100)**1.5'
+```
+So this declares a float variable `r` that evaluates as the radial distance from the center.  Then the ellipticity is defined in terms of `r` directly rather than via `pos`.
 
 Initial letters of user-defined variables for 'Eval':
 * 'f' = `float`
