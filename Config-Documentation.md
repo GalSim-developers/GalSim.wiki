@@ -226,6 +226,7 @@ Valid **output** fields are:
 * **weight** = *dict* (default = None)  You can optionally output the weight image (an inverse variance map of the noise properties). This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
+    * **include_obj_var** = **bool_value** (default = False)  Normally, the object variance is not included as a component for the inverse variance map.  If you would rather include it, set this to True.
 * **badpix** = *dict* (default = None)  You can optionally output the bad-pixel mask image.  This will be relevant when we eventually add the ability to add defects to the images.  For now the bad-pixel mask will be all 0s.  This uses the following fields:
     * **file_name** = **str_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
