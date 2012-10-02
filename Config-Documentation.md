@@ -467,7 +467,7 @@ the name of your variable.
 For example, we do not have a specific type for drawing from a Log-Normal distribution.
 If you want the flux, say, to be log-normally distributed, you can write something like
 the following:
-```
+```yaml
 flux :
     type : Eval
     str : '1.e5 * math.exp(lognormal)'
@@ -477,7 +477,7 @@ The `f` at the start of `flognormal` indicates that the variable (`lognormal`) s
 evaluated as a **float_value**.  In this case using **type** = 'RandomGaussian'.  
 
 Another example appears in demo10.yaml.  There, we define the ellipticity as:
-```
+```yaml
 ellip :
     type : Eval
     fr : { type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }
