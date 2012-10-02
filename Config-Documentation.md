@@ -13,7 +13,7 @@ For a concrete example of what a config file looks like, here is demo1.yaml (the
 gal :
     type : Gaussian
     sigma : 2  # arcsec
-    flux : 1.e5
+    flux : 1.e5  # total counts in all pixels
 
 psf :
     type : Gaussian
