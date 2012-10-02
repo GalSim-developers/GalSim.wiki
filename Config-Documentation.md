@@ -437,7 +437,7 @@ The 'Eval' type gets even more powerful when you use variables.  The file demo10
 examples that use the `pos` variable, the position of the galaxy relative to the center of the 
 image, which GalSim will make available for you for any 
 'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
-`'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'` to calculate the PSF size as a function of
+`'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'`, which calculates the PSF size as a function of
 position on the image.
 
 Variables that GalSim will provide for you to use:
