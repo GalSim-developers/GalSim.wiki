@@ -36,9 +36,9 @@ At the top level, there are 6 basic fields:
 * **psf** defines what kind of PSF profile to use.
 * **gal** defines what kind of galaxy profile to use.
 * **pix** defines what kind of pixel profile to use.
-* **image** defines some extra information about the images to draw for each object.
-* **input** defines any necessary input files.
-* **output** defines the output files.
+* **image** defines extra information about the images to draw for each object.
+* **input** defines any necessary input files or things that need some kind of initialization.
+* **output** defines the names and format of the output files.
 
 None of these are technically required, although it is an error to have _neither_ **psf** nor **gal**. (You need to draw something!)  But the most common usage would be to use at least **psf**, **gal**, **image** and **output**. It is not uncommon for there to be no input files, so you will often omit the **input** field. And the default pixel profile is normally what you want (a square pixel using the same **pixel_scale** that the drawn image will use), so you will almost never want to bother with the **pix** field.
 
