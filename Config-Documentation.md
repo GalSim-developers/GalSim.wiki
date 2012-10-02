@@ -8,6 +8,28 @@ Our example config files are all yaml files, which get read using the executable
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there are example config files in the examples directory. See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information. This documentation is meant to be more of a reference once you already have the basic idea of how the config files generally work.
 
+For a concrete example of what a config file looks like, here is demo1.yaml (the first file in the afore-mentioned tutorial) stripped of most of the comments to make it easier to see the essence of the structure:
+```
+gal :
+    type : Gaussian
+    sigma : 2  # arcsec
+    flux : 1.e5
+
+psf :
+    type : Gaussian
+    sigma : 1  # arcsec
+
+image :
+    pixel_scale : 0.2  # arcsec / pixel
+    noise :
+        type : Gaussian
+        sigma : 30
+
+output :
+    dir : output_yaml
+    file_name : demo1.fits
+```
+
 ## The top level fields
 
 At the top level, there are 6 basic fields:
