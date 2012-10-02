@@ -473,7 +473,7 @@ flux :
     str : '1.e5 * math.exp(normal)'
     fnormal : { type : RandomGaussian , sigma : 0.2 }
 ```
-The `f` at the start of `flognormal` indicates that the variable (`lognormal`) should be 
+The `f` at the start of `fnormal` indicates that the variable `normal` should be 
 evaluated as a **float_value**.  In this case using **type** = 'RandomGaussian'.  
 
 Another example appears in demo10.yaml.  There, we define the ellipticity as:
