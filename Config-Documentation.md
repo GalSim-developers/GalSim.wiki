@@ -470,8 +470,8 @@ the following:
 ```yaml
 flux :
     type : Eval
-    str : '1.e5 * math.exp(lognormal)'
-    flognormal : { type : RandomGaussian , sigma : 0.2 }
+    str : '1.e5 * math.exp(normal)'
+    fnormal : { type : RandomGaussian , sigma : 0.2 }
 ```
 The `f` at the start of `flognormal` indicates that the variable (`lognormal`) should be 
 evaluated as a **float_value**.  In this case using **type** = 'RandomGaussian'.  
