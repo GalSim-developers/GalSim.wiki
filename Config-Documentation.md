@@ -23,7 +23,7 @@ image :
     pixel_scale : 0.2  # arcsec / pixel
     noise :
         type : Gaussian
-        sigma : 30
+        sigma : 30   # standard deviation of the counts in each pixel
 
 output :
     dir : output_yaml
