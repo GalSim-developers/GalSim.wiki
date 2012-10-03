@@ -117,7 +117,8 @@ This seems to only be a problem for versions of python built from source.  Most 
 
 ## I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
 
-This seems to be a Mac problem with the linker on some Macs.  The solution is to use:
+This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The solution is to use:
 
     scons EXTRA_FLAGS='-Wl,-no_compact_unwind'
 
+It is advisable to remove these flags if you no longer wish to compile with gcc v4.7, as it is known to cause issues with, e.g., gcc v4.0.
