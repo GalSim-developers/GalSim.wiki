@@ -13,9 +13,13 @@ Ultimately we will want to fix these issues by changing where scons looks by def
 
 ## SCons ignores FFTW_DIR setting, even though the directory has been correctly specified.
 
-If you have two versions of FFTW installed in two directories, both of which SCons have been assigned to search, then if SCons finds the incompatible-with-the-rest version in the first directory, it will complain that it can't find it and exit, even if the correct version is in the second directory. Typically, the FFTW version will be incompatible if it was compiled with a different compiler than the one SCons is using.
+If you have two versions of FFTW installed in two directories, both of which SCons have been assigned to search, then if SCons finds the incompatible-with-the-rest version in the first directory, it will complain that it can't find it and exit, even if the correct version is in the second directory. For example, the FFTW version may be incompatible if it was compiled with a different compiler than the one SCons is using.
 
-The solutions are (1) remove the irrelevant version, or (2) re-install the irrelevant version in a directory that SCons does not see.  Another option is to (3) use a compiler compatible with the FFTW that SCons finds.
+The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  The logic is that you are most likely to want a special version of boost, which might need a special directory, then TMV, then finally FFTW, for which it is usually the case that whatever version is installed in a standard directory is probably fine.  But if that's not the case and you have a version of fftw installed in TMV_DIR (for instance), then it won't ever see your special fftw installed in FFTW_DIR.
+
+The solutions are (1) remove the irrelevant version or re-install it in a directory that SCons does not see, or (2) install versions of the other libraries (boost or tmv) that are in that directory other places, so you don't need to specify that directory for anything.
+
+If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.
 
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
@@ -100,21 +104,6 @@ In this case, the recommendation was to switch fink to 64-bit.  This is usually 
 
 If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
 
-## Scons ends with "Cannot run program built with NumPy."  Why not?  I can "import numpy" just fine from python.
-
-This could be because python was not configured to make the shared libraries required for using python with C (or C++) programs.  Look at the end of the file config.log.  It probably ends with something like:
-
-    .sconf_temp/conftest_7 > .sconf_temp/conftest_7.out
-    scons: Configure: no
-
-Then try running this program (.sconf_temp/conftest_7 above) and see why it fails.  If the output is:
-
-    ImportError: numpy.core.multiarray failed to import
-
-then this is likely the problem.  You need to recompile python starting at the configure step, and make sure to use the "--enable-shared" flag for the configure command.  This should make the required libraries.
-
-This seems to only be a problem for versions of python built from source.  Most of the distro versions seem to include the shared libraries.
-
 ## I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
 
 This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The solution is to use:
@@ -122,3 +111,9 @@ This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The 
     scons EXTRA_FLAGS='-Wl,-no_compact_unwind'
 
 It is advisable to remove these flags if you no longer wish to compile with gcc v4.7, as it is known to cause issues with, e.g., gcc v4.0.
+
+## When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
+
+(c.f. Issue #290)  This was found to happen when using MacPort's g++ 4.7 to install GalSim when some of the other libraries were installed with the system g++ 4.0.  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
+
+The solution in that case was to switch to using g++ 4.0 for installing GalSim.
