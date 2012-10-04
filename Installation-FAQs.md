@@ -10,11 +10,11 @@ This makes SCons forget everything that it had learned about your system and red
 
 ## Scons is not finding some of my include files for the various libraries.  What can I do about that?  (From Issue #16)
 
-The specific issue that Joerg was having with RHEL cfitsio is now fixed, but this might come up again in other situations.
+The specific issue that Joerg was having is now fixed, but this might come up again in other situations.
 
-The general solution if SCons isn't finding a header file or an include file is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
+The general solution if SCons isn't finding a header file or a library with the standard flags like `FFTW_DIR` is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
 
-    scons EXTRA_INCLUDE_PATH=/usr/include/cfitsio
+    scons EXTRA_INCLUDE_PATH=/usr/include/fftw3
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
