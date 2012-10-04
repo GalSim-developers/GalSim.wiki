@@ -90,7 +90,7 @@ collect2: ld returned 1 exit status
 scons: *** [lib/libgalsim.so.0] Error 1
 ```
 
-If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.
+If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.  However, before you do, you might check your system to see if there is a shared version of the library in some other directory that you could specify (with FFTW_DIR for example).
 
 ## Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
 
