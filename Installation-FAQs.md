@@ -108,9 +108,7 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 
 ## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
 
-This is actually a feature, not a bug, so let me explain.
-
-SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code. That includes EXTRA_FLAGS as well. So if you want to remove the EXTRA_FLAGS option that was previously set, you should run with EXTRA_FLAGS="".
+SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code.  So if you want to remove something that you previously specified, say an EXTRA_FLAGS option that didn't work out, you should run with EXTRA_FLAGS="".
 
 All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
 
