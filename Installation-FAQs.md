@@ -2,7 +2,7 @@
 Type `scons -c` at prompt.
 
 ## Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.
-Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a fresh start is to type
+Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a clean slate is to type
 
     /bin/rm -rf .scon*
 
