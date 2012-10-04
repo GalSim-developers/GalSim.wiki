@@ -1,7 +1,7 @@
 ## How do I "make clean" using scons?
 Type `scons -c` at prompt.
 
-## Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.
+## Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
 Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a clean slate is to type
 
     /bin/rm -rf .scon*
@@ -18,15 +18,15 @@ The general solution if SCons isn't finding a header file or a library with the 
 
 Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
 
-## SCons ignores FFTW_DIR setting, even though the directory has been correctly specified.
+## Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
 
-If you have two versions of FFTW installed in two directories, both of which SCons have been assigned to search, then if SCons finds the incompatible-with-the-rest version in the first directory, it will complain that it can't find it and exit, even if the correct version is in the second directory. For example, the FFTW version may be incompatible if it was compiled with a different compiler than the one SCons is using.
+The way SCons looks for libraries is the same way compilers normally look for libraries.  We specify the library paths with `-L` then the compiler looks for each library in those directories.  The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  So if you have one fftw library in BOOST_DIR, say, and another one in a different directory, specified by FFTW_DIR, then the one in BOOST_DIR will be found first.  If that library is incompatible with the compiler or something, then SCons will fail and say it can't find a good fftw library.
 
-The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  The logic is that you are most likely to want a special version of boost, which might need a special directory, then TMV, then finally FFTW, for which it is usually the case that whatever version is installed in a standard directory is probably fine.  But if that's not the case and you have a version of fftw installed in TMV_DIR (for instance), then it won't ever see your special fftw installed in FFTW_DIR.
+The logic of the above order is that you are most likely to want a special version of boost, which might need a special directory, then TMV, then finally FFTW, for which it is usually the case that whatever version is installed in a standard directory is probably fine.  But of course that's not always the case.
 
-The solutions are (1) remove the irrelevant version or re-install it in a directory that SCons does not see, or (2) install versions of the other libraries (boost or tmv) that are in that directory other places, so you don't need to specify that directory for anything.
+The possible solutions are (1) remove the irrelevant version or re-install it in a directory that SCons does not see, or (2) install versions of the other libraries (boost or tmv) that are in that directory other places, so you don't need to specify that directory for anything.
 
-If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.
+If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, and the sysadmin doesn't want to install a new version, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.  If the conflict is because that fftw library was not compiled with -fPIC, I'm afraid you will just need to be more persistent in pestering your sysadmin.
 
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
