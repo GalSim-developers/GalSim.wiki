@@ -46,7 +46,7 @@ If the Python library listed is the one you will be using, all is well. If not, 
 Even this sometimes doesn't work though.  There have been cases where boost seems to ignore such directives and still build against the wrong version of Python.  We're not sure what else might be required to force boost to use a particular python version.
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
-If you have
+If you
 
 1. Installed Boost.Python into a non-standard location, e.g. somewhere in your home directory.  This may be done to avoid requiring root/admin access to write into the normal locations such as `/usr/local`. And...
 
