@@ -1,6 +1,13 @@
 ## How do I "make clean" using scons?
 Type `scons -c` at prompt.
 
+## Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.
+Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a fresh start is to type
+
+    /bin/rm -rf .scon*
+
+This makes SCons forget everything that it had learned about your system and redoes all the checks from scratch.
+
 ## Scons is not finding some of my include files for the various libraries.  What can I do about that?  (From Issue #16)
 
 The specific issue that Joerg was having with RHEL cfitsio is now fixed, but this might come up again in other situations.
