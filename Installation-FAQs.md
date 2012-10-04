@@ -31,17 +31,17 @@ If the library is in a system location like /usr/lib64, and you aren't a sysadmi
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
 ### Was Boost.Python built against the "wrong" version of Python?
-Once you have installed Boost, you can check that it links to the version of python that will be used for GalSim and on which you have installed Numpy and Pyfits by typing
+[Apparently](http://stackoverflow.com/questions/8608830/how-to-tell-what-python-version-libboost-python-so-is-using), there is no 100% reliable way to determine which python version a boost library uses.  However, you may be able to figure it out by typing one of the following:
 
-  `ldd <BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.so` (on Linux)
-
-  `otool -L<BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.dylib` (on OSX)
+  `ldd <BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.so`    (on Linux)
+  `otool -L<BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.dylib`    (on OSX)
 
 If the Python library listed is the one you will be using, all is well. If not, Boost can be forced to use a different version by specifying the following options to the ./bootstrap.sh installation script (defaults in [] brackets):
 
   `--with-python=<PYTHON>` specify the Python executable [python]
-
   `--with-python-root=<DIR>` specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
+
+Even this sometimes doesn't work though.  There have been cases where boost seems to ignore such directives and still build against the wrong version of Python.  We're not sure what else might be required to force boost to use a particular python version.
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
 If you have
