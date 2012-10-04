@@ -64,7 +64,7 @@ Cannot run program built with Boost.Python.
 
 ### Are you using gcc version <= 4.2 on linux?
 
-If you are using gcc version <= 4.2 on linux, then there was a bug in their libgomp.so file that made it not dynamically loadable.  This manifests as an error message:
+If you are using gcc version <= 4.2 on linux, then there was a [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=28482) in their libgomp.so file that made it not dynamically loadable.  This manifests as an error message:
 
     ImportError: libgomp.so.1: shared object cannot be dlopen()ed
 
