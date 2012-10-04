@@ -1,36 +1,41 @@
 ## How do I "make clean" using scons?
-Type `scons -c` at prompt.
+
+`scons -c`
+
+## How do I "make -j3" using scons?
+
+`scons -j3`
 
 ## Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
+
 Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a clean slate is to type
 
     /bin/rm -rf .scon*
 
 This makes SCons forget everything that it had learned about your system and redoes all the checks from scratch.
 
-## Scons is not finding some of my include files for the various libraries.  What can I do about that?  (From Issue #16)
+## Scons is not finding some of my include files for the various libraries.  What can I do about that?  
 
-The specific issue that Joerg was having is now fixed, but this might come up again in other situations.
+The first choice solution is to use the scons flags like `TMV_DIR` to specify the location of the TMV library.  This should be the root directory for TMV, so `libtmv.so` should be in `TMV_DIR/lib` and the header file `TMV.h` should be in `TMV_DIR/include`.  Similarly, there are flags `BOOST_DIR` and `FFTW_DIR` for those libraries.
 
-The general solution if SCons isn't finding a header file or a library with the standard flags like `FFTW_DIR` is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
+However, sometimes things get installed such that the above directory specification doesn't work.  The general solution if SCons isn't finding a header file or a library with the above flags is to tell SCons about extra locations to look with the SCons parameters `EXTRA_INCLUDE_PATH` or `EXTRA_LIB_PATH`.  e.g.
 
     scons EXTRA_INCLUDE_PATH=/usr/include/fftw3
 
-Ultimately we will want to fix these issues by changing where scons looks by default, but if you have a non-standard installation of something, these flags may be necessary.
+## I get "Unable to build a python loadable module using the python executable..."  What could be wrong?
 
-## Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
+### Are you using gcc version <= 4.2 on linux?
 
-The way SCons looks for libraries is the same way compilers normally look for libraries.  We specify the library paths with `-L` then the compiler looks for each library in those directories.  The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  So if you have one fftw library in BOOST_DIR, say, and another one in a different directory, specified by FFTW_DIR, then the one in BOOST_DIR will be found first.  If that library is incompatible with the compiler or something, then SCons will fail and say it can't find a good fftw library.
+If you are using gcc version <= 4.2 on linux, then there was a [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=28482) in their libgomp.so file that made it not dynamically loadable.  This manifests as an error message:
 
-The logic of the above order is that you are most likely to want a special version of boost, which might need a special directory, then TMV, then finally FFTW, for which it is usually the case that whatever version is installed in a standard directory is probably fine.  But of course that's not always the case.
+    ImportError: libgomp.so.1: shared object cannot be dlopen()ed
 
-The possible solutions are (1) remove the irrelevant version or re-install it in a directory that SCons does not see, or (2) install versions of the other libraries (boost or tmv) that are in that directory other places, so you don't need to specify that directory for anything.
-
-If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, and the sysadmin doesn't want to install a new version, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.  If the conflict is because that fftw library was not compiled with -fPIC, I'm afraid you will just need to be more persistent in pestering your sysadmin.
+for conftest_8 in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
 
 ## SCons says I can't build against Boost.Python. What might be wrong?
 
 ### Was Boost.Python built against the "wrong" version of Python?
+
 [Apparently](http://stackoverflow.com/questions/8608830/how-to-tell-what-python-version-libboost-python-so-is-using), there is no 100% reliable way to determine which python version a boost library uses.  However, you may be able to figure it out by typing one of the following:
 
 `ldd <BOOST_LIBDIR>/libboost_python<POSSIBLE_SUFFIX>.so`    (on Linux)
@@ -46,6 +51,7 @@ If the Python library listed is the one you will be using, all is well. If not, 
 Even this sometimes doesn't work though.  If you have already installed boost once without the above flag(s), then you need to use the `-a` flag when you run `b2` to tell it to recompile the libraries rather than just use the existing libraries.
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
+
 If you
 
 1. Installed Boost.Python into a non-standard location, e.g. somewhere in your home directory.  This may be done to avoid requiring root/admin access to write into the normal locations such as `/usr/local`. And...
@@ -69,29 +75,7 @@ Cannot run program built with Boost.Python.
 ```
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
-## I get "Unable to build a python loadable module using the python executable..."  What could be wrong?
-
-### Are you using gcc version <= 4.2 on linux?
-
-If you are using gcc version <= 4.2 on linux, then there was a [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=28482) in their libgomp.so file that made it not dynamically loadable.  This manifests as an error message:
-
-    ImportError: libgomp.so.1: shared object cannot be dlopen()ed
-
-for conftest_8 in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
-
-## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
-
-Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
-
-## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?  (From Issue #22)
-
-This is actually a feature, not a bug, so let me explain.
-
-SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code. That includes EXTRA_FLAGS as well. So if you want to remove the EXTRA_FLAGS option that was previously set, you should run with EXTRA_FLAGS="".
-
-All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
-
-## I'm getting some error about a "bad value" and "recompile with -fPIC".  What's the problem? (from Issue #132)
+## I'm getting some error about a "bad value" and "recompile with -fPIC".  What's the problem? 
 
 Python loads all of its libraries at run time, which means that all the libraries need to be shared libraries, rather than the static libraries that you might be used to.  Usually, this isn't a problem as most distributions include shared libraries by default.  However, occasionally one might come only as a static library.  
 
@@ -107,6 +91,28 @@ scons: *** [lib/libgalsim.so.0] Error 1
 ```
 
 If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.
+
+## Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
+
+The way SCons looks for libraries is the same way compilers normally look for libraries.  We specify the library paths with `-L` then the compiler looks for each library in those directories.  The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  So if you have one fftw library in BOOST_DIR, say, and another one in a different directory, specified by FFTW_DIR, then the one in BOOST_DIR will be found first.  If that library is incompatible with the compiler or something, then SCons will fail and say it can't find a good fftw library.
+
+The logic of the above order is that you are most likely to want a special version of boost, which might need a special directory, then TMV, then finally FFTW, for which it is usually the case that whatever version is installed in a standard directory is probably fine.  But of course that's not always the case.
+
+The possible solutions are (1) remove the irrelevant version or re-install it in a directory that SCons does not see, or (2) install versions of the other libraries (boost or tmv) that are in that directory other places, so you don't need to specify that directory for anything.
+
+If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, and the sysadmin doesn't want to install a new version, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.  If the conflict is because that fftw library was not compiled with -fPIC, I'm afraid you will just need to be more persistent in pestering your sysadmin.
+
+## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
+
+Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
+
+## Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
+
+This is actually a feature, not a bug, so let me explain.
+
+SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code. That includes EXTRA_FLAGS as well. So if you want to remove the EXTRA_FLAGS option that was previously set, you should run with EXTRA_FLAGS="".
+
+All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
 
 ## I have TMV installed, but scons fails, and in the config.log file I see lines about library files not matching the architecture being linked.
 
