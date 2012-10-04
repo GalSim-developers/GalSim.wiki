@@ -77,7 +77,7 @@ If you are using gcc version <= 4.2 on linux, then there was a [bug](http://gcc.
 
     ImportError: libgomp.so.1: shared object cannot be dlopen()ed
 
-for conftest_8 in the file config.log.  This bug was apparently fixed in version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
+for conftest_8 in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
 
 ## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
 
