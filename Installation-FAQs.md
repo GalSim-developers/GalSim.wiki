@@ -60,6 +60,10 @@ Cannot run program built with Boost.Python.
 ```
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
+## I get "Unable to build a python loadable module using the python executable..."  What could be wrong?
+
+### If you are using gcc version <= 4.2 on linux, then there was a bug in their libgomp.so file that made it not dynamically loadable.  This was apparently fixed in version 4.3, so you could upgrade to that version.  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`.  
+
 ## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
 
 Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
