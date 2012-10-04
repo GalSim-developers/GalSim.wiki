@@ -62,7 +62,9 @@ Cannot run program built with Boost.Python.
 
 ## I get "Unable to build a python loadable module using the python executable..."  What could be wrong?
 
-### If you are using gcc version <= 4.2 on linux, then there was a bug in their libgomp.so file that made it not dynamically loadable.  This was apparently fixed in version 4.3, so you could upgrade to that version.  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`.  
+### Are you using gcc version <= 4.2 on linux?
+
+If you are using gcc version <= 4.2 on linux, then there was a bug in their libgomp.so file that made it not dynamically loadable.  This was apparently fixed in version 4.3, so you could upgrade to that version.  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`.  
 
 ## In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
 
