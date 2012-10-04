@@ -43,7 +43,7 @@ If the Python library listed is the one you will be using, all is well. If not, 
 
 `--with-python-root=<DIR>` specify the root of the Python installation  [automatically detected, but some users have found they have to force it to use a specific one because it detected the wrong one]
 
-Even this sometimes doesn't work though.  There have been cases where boost seems to ignore such directives and still build against the wrong version of Python.  We're not sure what else might be required to force boost to use a particular python version.
+Even this sometimes doesn't work though.  If you have already installed boost once without the above flag(s), then you need to use the `-a` flag when you run `b2` to tell it to recompile the libraries rather than just use the existing libraries.
 
 ### Have I installed Boost.Python in a non-standard (non-system) location?
 If you
