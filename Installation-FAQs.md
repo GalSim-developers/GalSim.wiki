@@ -127,6 +127,29 @@ In this case, the recommendation was to switch fink to 64-bit.  This is usually 
 
 If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
 
+## Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?
+
+For example, you might get errors that look like:
+```
+ERROR: Failure: ImportError (dlopen(/Users/Mike/GalSim/galsim/_galsim.so, 2): no suitable image found.  Did find:
+	/Users/Mike/GalSim/galsim/_galsim.so: mach-o, but wrong architecture)
+```
+This is similar to the above error.  It happen when you have both 32-bit and 64-bit libraries on your system, except now it's happening at run-time from a mismatch between the python bit-ness and the GalSim library you just compiled.  You can change from 32-bit to 64-bit by typing (for bash shells):
+```
+export VERSIONER_PYTHON_PREFER_64_BIT=no; export VERSIONER_PYTHON_PREFER_32_BIT=yes'
+```
+To go back to 32-bit, you would type
+```
+export VERSIONER_PYTHON_PREFER_32_BIT=no; export VERSIONER_PYTHON_PREFER_64_BIT=yes'
+```
+On my system with both 32 and 64 bit stuff, I have these aliased to `py32` and `py64` respectively to make it easy to switch.
+
+The other option is to make sure your compiler is building libraries that use the bit-ness that matches your default python.  You can do this by adding a flag to the compiler.  e.g.  
+```
+scons EXTRA_FLAGS='-m64'
+```
+to force it to build 64-bit libraries.  Note: all the other libraries you will be linking to also have to match.
+
 ## I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
 
 This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The solution is to use:
