@@ -160,6 +160,6 @@ It is advisable to remove these flags if you no longer wish to compile with gcc 
 
 ## When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
 
-(c.f. Issue #290)  This was found to happen when using MacPort's g++ 4.7 to install GalSim when some of the other libraries were installed with the system g++ 4.0.  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
+(c.f. Issue #290)  This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
 
-The solution in that case was to switch to using g++ 4.0 for installing GalSim.
+The solution in that case was to switch to using the system g++ (v4.0 or v4.2) for installing GalSim.  (This problem seems to manifest itself only on Mac OS X 10.5.8, but not on 10.7.4.)
