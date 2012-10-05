@@ -1,5 +1,3 @@
-* auto-gen TOC:
-{:toc}
 
 ## General questions, and basic scons usage
 
