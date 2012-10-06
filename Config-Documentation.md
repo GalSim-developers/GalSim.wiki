@@ -168,6 +168,7 @@ Valid **image** fields are:
         * **border** = **int_value** (default = 0) number of pixels between tiles. Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = **int_value** (default = **border**) number of pixels between tiles in the x direction
         * **yborder** = **int_value** (default = **border**) number of pixels between tiles in the y direction
+        * **order** = **str_value** (default = 'row')  Which order to fill the stamps.  'row' means to proceed row by row starting at the bottom row (each row is filled from left to right).  'column' means to fill the columns from left to right (each column is filled from bottom to top).  'random' means to place the tiles in a random order.
     * 'Scattered'  The image consists of a large contiguous area on which postage stamps of each object are placed at arbitrary positions, possibly overlapping each other (in which case the fluxes are added together for the final pixel value).
         * **size** = **int_value** (either **size** or both **xsize** and **ysize** are required)
         * **xsize** = **int_value** (either **size** or both **xsize** and **ysize** are required)
