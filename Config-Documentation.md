@@ -1,4 +1,4 @@
-## Note: This documentation is for the version of GalSim on branch #243.  Some of the features described here are not yet merged into master.
+## Note: This documentation is for the version of GalSim that will become release 0.2.  Some of the features described here were not in version 0.1.
 
 ## Overview
 
@@ -162,9 +162,9 @@ Valid **image** fields are:
     * 'Tiled' The image consists of a tiled array of postage stamps. This uses the following fields:
         * **nx_tiles** = **int_value** (required)
         * **ny_tiles** = **int_value** (required)
-        * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for 'Single'.  However, in this case, all the postage stamps must be the same size, so if **stamp_size** is 0 (or omitted), then the first object will have the size automatically chosen, and then all subsequent objects will use the same size.
-        * **stamp_xsize** = **int_value** (default = **size**)
-        * **stamp_ysize** = **int_value** (default = **size**)
+        * **stamp_size** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The size of square stamps on which to draw the objects.
+        * **stamp_xsize** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The xsize of the stamps on which to draw the objects.
+        * **stamp_ysize** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The ysize of the stamps on which to draw the objects.
         * **border** = **int_value** (default = 0) number of pixels between tiles. Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = **int_value** (default = **border**) number of pixels between tiles in the x direction
         * **yborder** = **int_value** (default = **border**) number of pixels between tiles in the y direction
