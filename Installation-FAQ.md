@@ -1,4 +1,3 @@
-
 ## General questions, and basic scons usage
 
 #### How do I "make clean" using scons?
@@ -62,13 +61,29 @@ If you are seeing this kind of error and you're not using fink, you just need to
 ---
 #### SCons is "Unable to build a python loadable module using the python executable..." 
 
+##### Does your tmv-link file include something with an explicit `~`?
+
+SCons outputs the contents of the tmv-link file that it finds after a line that says 
+
+`Using TMV_LINK file:...` 
+
+If this includes something like `-Lshare/~/lib` then this means that when you were installing TMV, SCons failed to expand the ~ into your home directory as it usually does.  This manifests at runtime when python tries to load the TMV library, and it gives an error like:
+``` 
+ImportError: ~/lib/libtmv_symband.so.0: cannot open shared object file: No such file or directory
+```
+(You should see this error in your config.log file somewhere around conftest_9.)
+
+The solution is to recompile TMV, specifying the full directory name of your home directory: 
+
+`scons PREFIX=/my/home/directory/`
+
 ##### Are you using gcc version <= 4.2 on linux?
 
 If you are using gcc version <= 4.2 on linux, then there was a [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=28482) in their libgomp.so file that made it not dynamically loadable.  This manifests as an error message:
 
     ImportError: libgomp.so.1: shared object cannot be dlopen()ed
 
-for conftest_8 in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
+for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
 
 ---
 #### SCons is unable to compile a file with #include "boost/python.hpp".
