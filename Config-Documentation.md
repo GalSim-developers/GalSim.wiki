@@ -511,12 +511,8 @@ There are a number of features that we are planning to add that are not currentl
 
 * Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
 
-* Make the real_catalog work with any changes that come out of issue #168.
-
-* Some of the config reading is not really multiprocess-safe. e.g. Things that are generated with a sequence will potentially be done out of order by multiprocessing, so the sequence values will be wrong. One way I thought to fix this is to do all the config parsing in the main thread and then pass the profile to be drawn to each sub-process, which would actually draw the image (the slow part of the code, so what we want to multi-process). However, this requires issue #218.
-
-* Related to the above, I suspect multiprocessing is currently very inefficient using RealGalaxy, since the whole real_galaxy_catalog needs to be passed into each process each time. If we switch the config parsing to the main process, this would become manageable (just the two SBInterpolatedImages for that particular real galaxy would be passed in, which would be ok.)
-
 * It would be useful to be able to output the values generated for various parameters to an output catalog.
 
 * Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy.)
+
+* Allow user-variables to somehow be accessible by multiple Eval items.  This would allow a single random variable to be used by two different parameters.  I don't have a particular use case in mind for this, but it seems like there could be reasons to want this.
