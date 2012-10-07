@@ -224,8 +224,8 @@ Valid **input** fields are:
     * **omega_lam** = **float_value** (default = 1-**omega_m** or 0.7 if neither is specified)
 
 * **power_spectrum** defines a power spectrum to use for any PowerSpectrumShear values.
-    * **e_power** = **str_value** (at least one of **e_power** and **b_power** is required)  A string describing the function of k to use for the E-mode power.  e.g. 'k**2'.
-    * **b_power** = **str_value** (at least one of **e_power** and **b_power** is required)  A string describing the function of k to use for the B-mode power.  e.g. 'k**2'.
+    * **e_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.
+    * **b_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'.
 
 ### **output**
 
