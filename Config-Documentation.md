@@ -516,8 +516,9 @@ Initial letters of user-defined variables for 'Eval':
 * 'p' = `galsim.PositionD`
 * 'g' = `galsim.Shear`
 
-There are some obvious extensions to the 'Eval' functionality such as user-defined variables
-that could be used for multiple different fields.  Or the ability to access the value
+Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called `eval_variables`.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
+
+There are some obvious extensions to the 'Eval' functionality such as the ability to access the value
 of other fields that have already been calculated.  E.g. if you want to calculate the 
 resolution differently from how we calculate it, it would be nice to have access to the 
 current psf size parameter when building the galaxy.  If you have a particular use case
@@ -537,5 +538,3 @@ There are a number of features that we are planning to add that are not currentl
 * It would be useful to be able to output the values generated for various parameters to an output catalog.
 
 * Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy.)
-
-* Allow user-variables to somehow be accessible by multiple Eval items.  This would allow a single random variable to be used by two different parameters.  I don't have a particular use case in mind for this, but it seems like there could be reasons to want this.
