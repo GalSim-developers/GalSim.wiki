@@ -429,7 +429,10 @@ Options are:
         * 'XY' Specify x and y separately. This uses the following fields:
             * **x** = **float_value** (required)
             * **y** = **float_value** (required)
-        * 'RandomCircle'  Generate a random value uniformly distributed within a circle of a given radius. This uses the following fields:
+        * 'RTheta' Specify using polar coordinate. This uses the following fields:
+            * **r** = **float_value** (required)
+            * **theta** = **angle_value** (required)
+        * 'RandomCircle'  Generate a random value uniformly distributed within a circle of a given radius.  (Note: this is different from RTheta with each one random, since that would preferentially pick locations near the center of the circle.)  This uses the following fields:
             * **radius** = **float_value** (required)  The size of the circle within which to draw a random value.
             * **inner_radius** = **float_value** (default = 0)  If desired, an inner circle may be excluded, making this an annulus rather than a full circle.
             * **center** = **pos_value** (default = 0,0)  The center of the circle.
