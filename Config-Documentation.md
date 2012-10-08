@@ -1,5 +1,26 @@
 ## Note: This documentation is for the version of GalSim that will become release 0.2.  Some of the features described here were not in version 0.1.
 
+## Table of Contents
+
+1. [Overview](#Overview)
+2. [Top level fields](#top)
+  - [psf](#psf)
+  - [gal](#gal)
+  - [pix](#pix)
+  - [image](#image)
+  - [input](#input)
+  - [output](#output)
+3. [Setting values](#setting)
+  - [float_value](#float)
+  - [int_value](#int)
+  - [bool_value](#bool)
+  - [str_value](#str)
+  - [angle_vale](#angle)
+  - [shear_value](#shear)
+  - [pos_value](#pos)
+4. [The Eval type](#eval)
+5. [TODO list](#todo)
+
 ## Overview
 
 The basic configuration method is to use a dictionary which can be parsed in python. Within that structure, each field can either be a value, another dictionary which is then further parsed, or occasionally a list of items (which can be either values or dictionaries). The hierarchy can go as deep as necessary. 
@@ -30,7 +51,7 @@ output :
     file_name : demo1.fits
 ```
 
-## The top level fields
+## <a id="top"></a>The top level fields
 
 At the top level, there are 6 basic fields:
 * **psf** defines what kind of PSF profile to use.
@@ -46,7 +67,7 @@ We will go through each one in turn. As we do, some values will be called **floa
 
 In addition each value will have either (required) or (default = _something_) to indicate whether the item is required or if there is some sensible default value. Occasionally, the default will be None which usually means that the action in question will not be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-### **psf**
+### <a id="psf"></a> **psf**
 
 The **psf** field defines the profile of the PSF. Technically, any profile can be used for either **psf** or **gal** (or even **pix**). Internally, we do not restrict which profiles are valid for **ps**f and which are valid for **gal**. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a PSF, and the others will be described in the **gal** section.
 
@@ -94,7 +115,7 @@ Valid **psf** fields are:
 
 Note: There are more ways to modify a profile than the two I listed above (**dilate** and **ellip**). Most of the other ways do not really apply to a PSF, but technically all the modifications described for **gal** below are also valid here. 
 
-### **gal**
+### <a id="gal"></a> **gal**
 
 The **gal** field defines the profile of the galaxy. As described above for **psf**, any profile can be used for either psf or **gal**. Here we describe the types that are more likely to be used as a galaxy profile.
 
@@ -141,7 +162,7 @@ Note: The modification items (**flux** through **shift**) are done in the above 
 
 Also, **resolution** and **signal_to_noise** are only valid for the top level **gal** -- not for objects that are part of a 'Sum', 'Convolution', or 'List', and not for **psf** or **pix**.
 
-### **pix**
+### <a id="pix"></a> **pix**
 
 The **pix** field defines the profile of the pixel. However, you will almost never need to specify this one. The default is to use the same pixel shape as the image uses, namely a square pixel whose size is **image.pixel_scale**. However, if you want to model something a bit unusual like a slightly non-square pixel, or a non-uniform response across the pixel or something, then you might want to use this. Of course, any profile type that is valid for **psf** or **gal** is technically allowed here as well. But there is really only one that probably makes sense to use.
 
@@ -153,7 +174,7 @@ Valid **pix** fields are:
 
 All of the modifiers like **flux**, **ellip**, etc. that gal has are also valid here.
 
-### **image**
+### <a id="image"></a> **image**
 
 The **image** field defines some extra information about how to draw the images. 
 
@@ -204,7 +225,7 @@ Valid **image** fields are:
             * **shear** = **shear_value** (required)  The shear to apply.
 * **nproc** = **int_value**  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
-### **input**
+### <a id="input"></a> **input**
 
 The **input** field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
@@ -231,7 +252,7 @@ Valid **input** fields are:
     * **e_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.
     * **b_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'.
 
-### **output**
+### <a id="output"></a> **output**
 
 The **output** field indicates where to write the output files and what kind of output format they should be.
 
@@ -257,9 +278,9 @@ Valid **output** fields are:
     * **hdu** = **int_value** (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')
 * **nproc** = **int_value**  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what **image.nproc** means).
 
-## Setting values
+## <a id="setting"></a> Setting values
 
-### **float_value**
+### <a id="float"></a> **float_value**
 
 Options are:
 * A normal float value (e.g. 1.8)
@@ -290,7 +311,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-### **int_value**
+### <a id="int"></a> **int_value**
 
 Options are:
 * A normal int value (e.g. 8)
@@ -313,7 +334,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-### **bool_value**
+### <a id="bool"></a> **bool_value**
 
 Options are:
 * A normal bool value (i.e. True or False)
@@ -333,7 +354,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-### **str_value**
+### <a id="str"></a> **str_value**
 
 Options are:
 * A normal str value (e.g. 'out.fits')
@@ -351,7 +372,7 @@ Options are:
             * **digits** = **int_value** (default = as many as needed)  How many digits to use (minimum) to write the number.  The number will be left-padded with 0s as needed.
             * **ext** = **str_value** (default = '.fits' for output.file_name, '.asc' for input.catalog, and '' for all other uses)  An extension to place after the number.
 
-### **angle_value**
+### <a id="angle"></a> **angle_value**
 
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
@@ -367,7 +388,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-### **shear_value**
+### <a id="shear"></a> **shear_value**
 
 Options are:
 * A dict with:
@@ -401,7 +422,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-### **pos_value**
+### <a id="pos"></a> **pos_value**
 
 Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
@@ -419,7 +440,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
-## The 'Eval' type
+## <a id="eval"></a> The 'Eval' type
 
 Every kind of value has 'Eval' as one of its allowed types.  This works a little bit differently
 than the other types, so we describe it here in its own section.  
@@ -503,7 +524,7 @@ that you think would benefit from expanding the functionality of 'Eval', let us 
 It is always easier to design new functionality when there is a concrete use case to 
 focus the effort.
 
-## TODO list:
+## <a id="todo"></a> TODO list:
 There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.
 
 * Implement gal.signal_to_noise for draw_method=phot. 
