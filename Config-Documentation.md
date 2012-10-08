@@ -216,7 +216,7 @@ Valid **image** fields are:
             * **sigma** = **float_value** (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = **float_value** (either sigma or variance is required)  The variance of the noise in ADU^2.
         * 'CCDNoise' is usually what you want, so it is the default.  It includes Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
-            * **sky_level** = **float_value** (default = **image.sky_level** if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.
+            * **sky_level** = **float_value** (default = **image.sky_level** if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and **image.sky_level** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level**.
             * **gain** = **float_value** (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = **float_value** (default = 0.0)  The CCD read noise in ADU.
 * **wcs** = *dict*  Specify a WCS shear to apply to the image.
