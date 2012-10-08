@@ -115,6 +115,10 @@ Valid **gal** fields are:
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that **input.real_catalog** be specified. It uses the following fields:
         * **index** = **int_value** (default = 'Sequence' from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
         * **id** = **str_value** (only one of id or index may be specified)  The id in the catalog of the object to use.
+    * 'Ring' Generate galaxies in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.)  The Ring type is only available for a top-level galaxy.  Not for an element of a Sum, Convolution or List, and not for psf or pix.  This uses the following fields:
+        * **first** (required)  The profile to use for the first element in each ring.
+        * **num** = **int_value** (required)  How many objects to include in the ring.
+        * **full_rotation** = **angle_value** (default = 180 degrees)  What angle should be spanned by the full rotation?  The default of 180 degrees is appropriate for the typical case of a rotationally symmetric galaxy (e.g. a sheared Exponential), but if the **first** profile does not have rotational symmetry, then you probably want to set this to 360 degrees.
     * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together. This uses the following field:
@@ -162,9 +166,9 @@ Valid **image** fields are:
     * 'Tiled' The image consists of a tiled array of postage stamps. This uses the following fields:
         * **nx_tiles** = **int_value** (required)
         * **ny_tiles** = **int_value** (required)
-        * **stamp_size** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The size of square stamps on which to draw the objects.
-        * **stamp_xsize** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The xsize of the stamps on which to draw the objects.
-        * **stamp_ysize** = **int_value** (either stamp_size or both stamp_xsize and stamp_ysize are required)  The ysize of the stamps on which to draw the objects.
+        * **stamp_size** = **int_value** (either **stamp_size** or both **stamp_xsize** and **stamp_ysize** are required)  The size of square stamps on which to draw the objects.
+        * **stamp_xsize** = **int_value** (either **stamp_size** or both **stamp_xsize** and **stamp_ysize** are required)  The xsize of the stamps on which to draw the objects.
+        * **stamp_ysize** = **int_value** (either **stamp_size** or both **stamp_xsize** and **stamp_ysize** are required)  The ysize of the stamps on which to draw the objects.
         * **border** = **int_value** (default = 0) number of pixels between tiles. Note: the border value may be negative, in which case the tiles will overlap each other.
         * **xborder** = **int_value** (default = **border**) number of pixels between tiles in the x direction
         * **yborder** = **int_value** (default = **border**) number of pixels between tiles in the y direction
@@ -389,9 +393,6 @@ Options are:
         * 'QBeta' Specify as an axis ratio and position angle. This uses the following fields:
             * **q** = **float_value** (required)
             * **beta** = **angle_value** (required)
-        * 'Ring' Generate shears in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.) This uses the following fields:
-            * **num** = **int_value** (required)
-            * **first** = **shear_value** (required)
         * 'PowerSpectrumShear'  Calculate a shear from a given power spectrum.  This requires that **input.power_spectrum** be specified.
         * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **shear**.
