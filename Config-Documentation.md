@@ -1,6 +1,6 @@
 ### Note: This documentation is for the version of GalSim that will become release 0.2.  Some of the features described here were not in version 0.1.
 
-#### Table of Contents
+### Table of Contents
 
 1. [Overview](#Overview)
 2. [Top level fields](#top)
