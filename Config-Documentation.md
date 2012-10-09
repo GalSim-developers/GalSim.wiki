@@ -302,11 +302,12 @@ Options are:
         * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **magnification**.
             * **max_scale** = **float_value** (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this squared (since mu is for area, rather than linear scale) or less than 0, then use max_scale instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
-        * 'Sequence'  Generate a sequence of values. This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the **input** and **output** fields are indexed by the *file_num*, in the **image** field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * **first** = **float_value** (default = 0)
-            * **last** = **float_value** (default = None)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
             * **step** = **float_value** (default = 1) The step size between items.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
+            * **last** = **float_value** (default = None; at most one of **last** and **nitems** is allowed)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
+            * **nitems** = **int_value** (default = None; at most one of **last** and **nitems** is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **float_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
@@ -324,12 +325,13 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
         * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
             * **min** = **int_value** (required)
-            * **max** = **int_value** (required)  Note: the range includes both min and max.
-        * 'Sequence'  Generate a sequence of values. This uses the following fields:
+            * **max** = **int_value** (required)  Note: the range includes both **min** and **max**.
+        * 'Sequence'  Generate a sequence of values.  Note: Sequence items in the **input** and **output** fields are indexed by the *file_num*, in the **image** field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * **first** = **int_value** (default = 0)
-            * **last** = **int_value** (default = None)  Note: if last is provided, the sequence includes last (assuming the step value lets it be included). After this value, the sequence will repeat starting with first again.
             * **step** = **int_value** (default = 1) The step size between items.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
+            * **last** = **int_value** (default = None; at most one of **last** and **nitems** is allowed)  Note: if last is provided, the sequence includes last (assuming the step value lets it be included). After this value, the sequence will repeat starting with first again.
+            * **nitems** = **int_value** (default = None; at most one of **last** and **nitems** is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **int_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
@@ -347,7 +349,7 @@ Options are:
             * **col** = **int_value** for ASCII catalog or **str_value** for FITS catalog (required)
             * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
         * 'Random'  Generate a random bool value. 
-        * 'Sequence'  Generate a sequence of values. This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the **input** and **output** fields are indexed by the *file_num*, in the **image** field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * **first** = **bool_value** (default = 0)  For bool, the only two values in the sequence are 0 and 1, so step and last are not needed.
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list. This uses the following fields:
