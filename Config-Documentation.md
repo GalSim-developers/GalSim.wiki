@@ -469,23 +469,24 @@ position on the image.
 
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
-    * if image **type** is 'Scattered' or 'Tiled'.
-    * a `galsim.PositionD` instance
+    * Only available if image **type** is 'Scattered' or 'Tiled'.
+    * A `galsim.PositionD` instance
 * `rng` = the random number generator being used for this object.
-    * a `galsim.BaseDeviate` instance
-    * you can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
+    * A `galsim.BaseDeviate` instance
+    * You can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
 * `catalog` = the current input catalog
-    * if input has a **catalog** field.
+    * Only available if input has a **catalog** field.
     * a `galsim.InputCatalog` instance
 * `real_catalog` = the current real galaxy catalog
-    * if input has a **real_catalog** field.
+    * Only available if input has a **real_catalog** field.
     * a `galsim.RealGalaxyCatalog` instance
-* `nfw_halo` = the current NFWHalo object.
-    * if input has an **nfw_halo** field.
-    * a `galsim.NFWHalo` instance
-* `power_spectrum` = the current PowerSpectrum realization.
-    * if input has an **power_spectrum** field.
-    * a `galsim.PowerSpectrum` instance
+* `nfw_halo` = the current NFW halo object.
+    * Only available if input has an **nfw_halo** field.
+    * A `galsim.NFWHalo` instance
+* `power_spectrum` = the current power spectrum realization.
+    * Only available if input has an **power_spectrum** field.
+    * A `galsim.PowerSpectrum` instance
+    * The gridded version of `getShear` will already have been called at the start of the image if the image type is Tiled or Scattered.
 
 Python modules that GalSim will import for you to use:
 * 'math'
