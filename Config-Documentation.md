@@ -463,13 +463,13 @@ as opposed to if the value were listed as 0.041253.
 The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml has some 
 examples that use the `pos` variable, the position of the galaxy relative to the center of the 
 image, which GalSim will make available for you for any 
-'Scattered' or 'Tiled' image.  The PSF **fwhm** is given as 
+'Tiled' or 'Scattered' image.  The PSF **fwhm** is given as 
 `'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'`, which calculates the PSF size as a function of
 position on the image.
 
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
-    * Only available if image **type** is 'Scattered' or 'Tiled'.
+    * Only available if image **type** is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
 * `rng` = the random number generator being used for this object.
     * A `galsim.BaseDeviate` instance
@@ -486,7 +486,7 @@ Variables that GalSim will provide for you to use:
 * `power_spectrum` = the current power spectrum realization.
     * Only available if input has an **power_spectrum** field.
     * A `galsim.PowerSpectrum` instance
-    * The gridded version of `getShear` will already have been called at the start of the image if the image type is Tiled or Scattered.
+    * The gridded version of `getShear` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
 * 'math'
