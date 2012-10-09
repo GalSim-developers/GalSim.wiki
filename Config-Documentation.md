@@ -470,22 +470,22 @@ position on the image.
 Variables that GalSim will provide for you to use:
 * `pos` = the position of the object relative to the center of the image.
     * if image **type** is 'Scattered' or 'Tiled'.
-    * a galsim.PositionD instance
+    * a `galsim.PositionD` instance
 * `rng` = the random number generator being used for this object.
-    * a galsim.BaseDeviate instance
+    * a `galsim.BaseDeviate` instance
     * you can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
 * `catalog` = the current input catalog
     * if input has a **catalog** field.
-    * a galsim.InputCatalog instance
+    * a `galsim.InputCatalog` instance
 * `real_catalog` = the current real galaxy catalog
     * if input has a **real_catalog** field.
-    * a galsim.RealGalaxyCatalog instance
+    * a `galsim.RealGalaxyCatalog` instance
 * `nfw_halo` = the current NFWHalo object.
     * if input has an **nfw_halo** field.
-    * a galsim.NFWHalo instance
+    * a `galsim.NFWHalo` instance
 * `power_spectrum` = the current PowerSpectrum realization.
     * if input has an **power_spectrum** field.
-    * a galsim.PowerSpectrum instance
+    * a `galsim.PowerSpectrum` instance
 
 Python modules that GalSim will import for you to use:
 * 'math'
