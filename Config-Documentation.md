@@ -135,7 +135,7 @@ Valid **gal** fields are:
         * **index** = **int_value** (default = 'Sequence' from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
         * **id** = **str_value** (only one of id or index may be specified)  The id in the catalog of the object to use.
     * 'Ring' Generate galaxies in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.)  The Ring type is only available for a top-level galaxy -- not for an element of a Sum, Convolution or List, and not for psf or pix.  This uses the following fields:
-        * **first** (required)  The profile to use for the first element in each ring.
+        * **first** = **gal** type (required)  The profile to use for the first element in each ring.
         * **num** = **int_value** (required)  How many objects to include in the ring.
         * **full_rotation** = **angle_value** (default = 180 degrees)  What angle should be spanned by the full rotation?  The default of 180 degrees is appropriate for the typical case of a rotationally symmetric galaxy (e.g. a sheared Exponential), but if the **first** profile does not have rotational symmetry, then you probably want to set this to 360 degrees.
     * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
@@ -152,7 +152,7 @@ Valid **gal** fields are:
 * **magnify** or **magnification** = **float_value** (default = 1.0)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = **shear_value** (default = None)  Shear the profile by a given shear.
 * **shift** = **pos_value** (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
-* **resolution** = **float_value** (default = None)  Special: if the base profile allows a **half_light_radius** parameter, and the psf is able to calculate a **half_light_radius**, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the **half_light_radius** of the galaxy explicitly. This is especially useful if the PSF size is generated randomly. 
+* **resolution** = **float_value** (default = None)  Special: if the base profile allows a **half_light_radius** parameter, and the psf is able to calculate a **half_light_radius**, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the **half_light_radius** of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
 * **signal_to_noise** = **float_value** (default = None)  You may specify a signal-to-noise value rather than a **flux**. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires draw_method = fft.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
 * **redshift** = **float_value** (default = None)  The redshift of the galaxy.  This is required when using NFWHaloShear or NFWHaloMag.
 
