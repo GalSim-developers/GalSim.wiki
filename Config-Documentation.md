@@ -454,8 +454,8 @@ than the other types, so we describe it here in its own section.
 The only required attribute to go along with an 'Eval' is **str**, which is the string to be
 evaluated using the python `eval` function.
 
-For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.041253.  (This example is taken from demo3.yaml.)  This might be either easier than doing a calculation
-yourself or perhaps clearer as to how the number was formed.  For example, this example
+For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.041253.  (This example is taken from demo3.yaml.)  This might either be easier than doing a calculation
+yourself or perhaps be clearer as to how the number was formed.  For example, this example
 calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the result into arcsec.
 If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
 as opposed to if the value were listed as 0.041253.
