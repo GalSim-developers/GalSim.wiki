@@ -452,7 +452,7 @@ Every kind of value has 'Eval' as one of its allowed types.  This works a little
 than the other types, so we describe it here in its own section.  
 
 The only required attribute to go along with an 'Eval' is **str**, which is the string to be
-evaluated.  
+evaluated using the python `eval` function.
 
 For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.041253.  (This example is taken from demo3.yaml.)  This might be either easier than doing a calculation
 yourself or perhaps clearer as to how the number was formed.  For example, this example
