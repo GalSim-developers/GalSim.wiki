@@ -183,7 +183,8 @@ It is advisable to remove these flags if you no longer wish to compile with gcc 
 
 Issue #298 reported the following warning messages:
 ```
-/usr/local/lib/python2.7/site-packages/numpy/core/include/numpy/npy_deprecated_api.h:11:2: warning: #warning "Using deprecated NumPy API, disable it by #defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION"
+/usr/local/lib/python2.7/site-packages/numpy/core/include/numpy/npy_deprecated_api.h:11:2: warning: 
+#warning "Using deprecated NumPy API, disable it by #defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION"
 ```
 This is caused by using NumPy version 1.7 or later.  As of this writing, NumPy 1.7 is considered a beta version, and they are still working on some of the details about its backwards compatibility.  So until 1.7 is considered a stable release, we will not work to support it.  
 
