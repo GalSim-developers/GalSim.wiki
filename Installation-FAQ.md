@@ -179,7 +179,7 @@ This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The 
 It is advisable to remove these flags if you no longer wish to compile with gcc v4.7, as it is known to cause issues with, e.g., gcc v4.0.
 
 ---
-### I'm getting warning about "Deprecated NumPy API".  Can I get rid of them?
+### SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?
 
 Issue #298 reported the following warning messages:
 ```
