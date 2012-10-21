@@ -207,7 +207,8 @@ Finally, if you get this warning, and NumPy 1.7 is considered stable, then pleas
 
 For example, you might get errors that look like:
 ```
-ERROR: Failure: ImportError (dlopen(/Users/Mike/GalSim/galsim/_galsim.so, 2): no suitable image found.  Did find:
+ERROR: Failure: ImportError (dlopen(/Users/Mike/GalSim/galsim/_galsim.so, 2): no suitable image found.  
+Did find:
 	/Users/Mike/GalSim/galsim/_galsim.so: mach-o, but wrong architecture)
 ```
 This happens when you have both 32-bit and 64-bit libraries on your system, similar to an issue above about incompatible architecture, except now it's happening at run-time from a mismatch between the python bit-ness and the GalSim library you just compiled.  You can change from 32-bit to 64-bit by typing (for bash shells):
