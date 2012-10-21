@@ -47,9 +47,12 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 
 Issue #203 is an example of this.  Some of the lines in the config.log file were:
 ```
-ld: warning: in /sw/lib/libtmv_symband.dylib, file was built for i386 which is not the architecture being linked (x86_64)
-ld: warning: in /sw/lib/libfftw3.dylib, file was built for i386 which is not the architecture being linked (x86_64)
-ld: warning: in /sw/lib/libtmv.dylib, file was built for i386 which is not the architecture being linked (x86_64)
+ld: warning: in /sw/lib/libtmv_symband.dylib, file was built for i386 which is not the architecture 
+being linked (x86_64)
+ld: warning: in /sw/lib/libfftw3.dylib, file was built for i386 which is not the architecture being 
+linked (x86_64)
+ld: warning: in /sw/lib/libtmv.dylib, file was built for i386 which is not the architecture being 
+linked (x86_64)
 ```
 
 The problem here is that some systems intermix 32 bit and 64 bit libraries.  In this case, it was a Mac running Snow Leopard, but there may be other systems with similar issues.  The TMV libraries installed by fink were installed as 32 bit libraries.  But for GalSim, g++ was building 64 bit binaries.  Since they didn't match, g++ ignores the discrepant libraries and then gets linking errors.
