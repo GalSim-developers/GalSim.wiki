@@ -126,7 +126,8 @@ If you
 
 2. Are getting build error messages something like (Linux):
 ```
-.sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open shared object file: No such file or directory
+.sconf_temp/conftest_10: error while loading shared libraries: libboost_python.so.1.49.0: cannot open 
+shared object file: No such file or directory
 Checking if we can build against Boost.Python... no
 Cannot run program built with Boost.Python.
 ```
