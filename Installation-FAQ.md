@@ -1,6 +1,6 @@
 ## General questions, and basic scons usage
 
-#### How do I "make clean" using scons?
+### How do I "make clean" using scons?
 
 `scons -c`
 
