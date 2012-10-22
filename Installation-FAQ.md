@@ -15,8 +15,8 @@
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
     - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
 3. Runtime and testing errors
-    - [What should I do if `scons tests` gives errors about wrong architecture?](#architecture)
-    - [What should I do if `scons tests` fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
+    - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
+    - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
 
 ## General questions, and basic scons usage
 
@@ -227,7 +227,7 @@ Finally, if you get this warning, and NumPy 1.7 is considered stable, then pleas
 ===
 ## Runtime and testing errors
 
-### <a id="architecture"></a>What should I do if `scons tests` give errors about wrong architecture?
+### <a id="architecture"></a>What should I do if "scons tests" give errors about wrong architecture?
 
 For example, you might get errors that look like:
 ```
@@ -252,7 +252,7 @@ scons EXTRA_FLAGS='-m64'
 to force it to build 64-bit libraries.  Note: all the other libraries you will be linking to also have to match.
 
 ---
-### <a id="intfailure"></a>What should I do if `scons tests` fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
+### <a id="intfailure"></a>What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
 
 (c.f. Issue #290)  This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
 
