@@ -1,9 +1,9 @@
-1. General questions, and basic scons usage
-    - [How do I "make clean" using scons?](#clean)
-    - [How do I "make -j3" using scons?](#j3)
-    - [Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?](#rebuild)
-    - [Scons is not finding some of my include files for the various libraries.  What can I do about that?](#include) 
-    - [Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?](#retain)
+1. General questions, and basic SCons usage
+    - [How do I "make clean" using SCons?](#clean)
+    - [How do I "make -j3" using SCons?](#j3)
+    - [How do I force SCons to rebuild certain files?](#rebuild)
+    - [How can I tell SCons where to look for certain header files or libraries?](#header) 
+    - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
     - [SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.](#tmv_link)
@@ -30,16 +30,18 @@
 `scons -j3`
 
 ---
-### <a id="rebuild"></a>Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
+### <a id="rebuild"></a>How do I force SCons to rebuild certain files? 
 
-Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a clean slate is to type
+Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice, so it might not rebuild certain files that should be rebuilt.  The best bet when you want to start SCons from a clean slate is to type
 
     /bin/rm -rf .scon*
 
 This makes SCons forget everything that it had learned about your system and redoes all the checks from scratch.
 
 ---
-### <a id="include"></a>Scons is not finding some of my include files for the various libraries.  What can I do about that?  
+### <a id="header"></a>How can I tell SCons where to look for certain header files or libraries?  
+
+If scons is not automatically finding some of your include files for the various libraries, there are a few options.
 
 The first choice solution is to use the scons flags like `TMV_DIR` to specify the location of the TMV library.  This should be the root directory for TMV, so `libtmv.so` should be in `TMV_DIR/lib` and the header file `TMV.h` should be in `TMV_DIR/include`.  Similarly, there are flags `BOOST_DIR` and `FFTW_DIR` for those libraries.
 
@@ -47,10 +49,12 @@ However, sometimes things get installed such that the above directory specificat
 
     scons EXTRA_INCLUDE_PATH=/usr/include/fftw3
 
----
-### <a id="retain"></a>Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
+Another option that is sometimes useful if your sysadmin tends to use system variables like `C_INCLUDE_PATH` and `LD_LIBRARY_PATH` to specify where things are is to use the scons flag `IMPORT_PATHS`.  This tells scons to import these paths as search paths for the compiler.
 
-SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code.  So if you want to remove something that you previously specified, say an EXTRA_FLAGS option that didn't work out, you should run with EXTRA_FLAGS="".
+---
+### <a id="retain"></a>How do I get SCons to forget options I previously set?
+
+SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code; however, it can occasionally be slightly unintuitive.  If you want to remove something that you previously specified, say an EXTRA_FLAGS option that didn't work out, you should run with EXTRA_FLAGS="".
 
 All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
 
