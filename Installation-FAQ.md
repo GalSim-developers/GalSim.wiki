@@ -1,36 +1,36 @@
 1. General questions, and basic scons usage
-    - How do I "make clean" using scons?
-    - How do I "make -j3" using scons?
-    - Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
-    - Scons is not finding some of my include files for the various libraries.  What can I do about that?  
-    - Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
-    - In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
+    - [How do I "make clean" using scons?](#clean)
+    - [How do I "make -j3" using scons?](#j3)
+    - [Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?](#rebuild)
+    - [Scons is not finding some of my include files for the various libraries.  What can I do about that?](#include) 
+    - [Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?](#retain)
+    - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
-    - SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.
-    - SCons is "Unable to build a python loadable module using the python executable..." 
-    - SCons is unable to compile a file with #include "boost/python.hpp".
-    - SCons is unable to build against Boost.Python.
-    - SCons reports some error about a "bad value" and "recompile with -fPIC".
-    - Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
-    - I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
-    - SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?
+    - [SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.](#tmv_link)
+    - [SCons is "Unable to build a python loadable module using the python executable..."](#module)
+    - [SCons is unable to compile a file with #include "boost/python.hpp".](#boost_compile)
+    - [SCons is unable to build against Boost.Python.](#boost_build)
+    - [SCons reports some error about a "bad value" and "recompile with -fPIC".](#fpic)
+    - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
+    - [I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?](#unwind)
+    - [SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?](#numpy_api)
 3. Runtime and testing errors
-    - Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?
-    - When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
+    - [Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?](#architecture)
+    - [When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"](#intfailure)
 
 ## General questions, and basic scons usage
 
-### How do I "make clean" using scons?
+### <a id="clean"></a>How do I "make clean" using scons?
 
 `scons -c`
 
 ---
-### How do I "make -j3" using scons?
+### <a id="j3"></a>How do I "make -j3" using scons?
 
 `scons -j3`
 
 ---
-### Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
+### <a id="rebuild"></a>Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
 
 Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice.  The best bet when you want to start SCons from a clean slate is to type
 
@@ -39,7 +39,7 @@ Scons can detect when things change in the GalSim directory, but if you change t
 This makes SCons forget everything that it had learned about your system and redoes all the checks from scratch.
 
 ---
-### Scons is not finding some of my include files for the various libraries.  What can I do about that?  
+### <a id="include"></a>Scons is not finding some of my include files for the various libraries.  What can I do about that?  
 
 The first choice solution is to use the scons flags like `TMV_DIR` to specify the location of the TMV library.  This should be the root directory for TMV, so `libtmv.so` should be in `TMV_DIR/lib` and the header file `TMV.h` should be in `TMV_DIR/include`.  Similarly, there are flags `BOOST_DIR` and `FFTW_DIR` for those libraries.
 
@@ -48,14 +48,14 @@ However, sometimes things get installed such that the above directory specificat
     scons EXTRA_INCLUDE_PATH=/usr/include/fftw3
 
 ---
-### Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
+### <a id="retain"></a>Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
 
 SCons will retain any flags that you specify on the command line until you change them to something else. This is usually helpful, since once you get the correct BOOST_DIR, TMV_DIR, etc. working, you don't want to have to specify them every time you recompile the code.  So if you want to remove something that you previously specified, say an EXTRA_FLAGS option that didn't work out, you should run with EXTRA_FLAGS="".
 
 All the currently active (non-default) parameters are listed in the file gs_scons.conf. You can even edit them directly there if you want, which is sometimes easier. Especially if you just want to remove a parameter, it can be quicker to open the file, delete that line, and then type scons. Or if you need to edit a directory entry, it can be easier to edit it in the conf file, rather than retype the whole thing correctly.
 
 ---
-### In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
+### <a id="fink"></a>In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
 
 Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
 
@@ -63,7 +63,7 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 ===
 ## SCons fails to build
 
-### SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.
+### <a id="tmv_link"></a>SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.
 
 Issue #203 is an example of this.  Some of the lines in the config.log file were:
 ```
@@ -82,7 +82,7 @@ In this case, the recommendation was to switch fink to 64-bit.  This is usually 
 If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
 
 ---
-### SCons is "Unable to build a python loadable module using the python executable..." 
+### <a id="module"></a>SCons is "Unable to build a python loadable module using the python executable..." 
 
 ##### Does your tmv-link file include something with an explicit `~`?
 
@@ -109,7 +109,7 @@ If you are using gcc version 4.2 on linux (or possibly earlier, but I think just
 for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
 
 ---
-### SCons is unable to compile a file with #include "boost/python.hpp".
+### <a id="boost_compile"></a>SCons is unable to compile a file with #include "boost/python.hpp".
 
 ##### Does config.log end with errors like:
 
@@ -120,7 +120,7 @@ If so, this is due to older boost libraries being incompatible with newer g++ co
 The solution is to either use an older g++ (e.g. 4.2 is known to work) or a newer boost (e.g. 1.46 is known to work).  If you are using fink, and you want to stick with g++ 4.7 for some reason, then you'll need to use fink's boost1.46.1.cmake.  However, this will use the system python, not fink's python.  So you'll need to make sure numpy and pyfits (at least) are installed for that version of python.  These generally need to be done by hand.  (Although installation is very easy for them, so it's not too onerous.)
 
 ---
-### SCons is unable to build against Boost.Python.
+### <a id="boost_build"></a>SCons is unable to build against Boost.Python.
 
 ##### Was Boost.Python built against the "wrong" version of Python?
 
@@ -165,7 +165,7 @@ Cannot run program built with Boost.Python.
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
 ---
-### SCons reports some error about a "bad value" and "recompile with -fPIC".
+### <a id="fpic"></a>SCons reports some error about a "bad value" and "recompile with -fPIC".
 
 Python loads all of its libraries at run time, which means that all the libraries need to be shared libraries, rather than the static libraries that you might be used to.  Usually, this isn't a problem as most distributions include shared libraries by default.  However, occasionally one might come only as a static library.  
 
@@ -183,7 +183,7 @@ scons: *** [lib/libgalsim.so.0] Error 1
 If you get a message similar to this, then it means that you need to re-install the library in question.  In the above example it is the fftw3 library.  You need to re-install the library with whatever options are necessary to get it to build a shared library rather than a static library.  However, before you do, you might check your system to see if there is a shared version of the library in some other directory that you could specify (with FFTW_DIR for example).
 
 ---
-### Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
+### <a id="fftw_dir"></a>Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
 
 The way SCons looks for libraries is the same way compilers normally look for libraries.  We specify the library paths with `-L` then the compiler looks for each library in those directories.  The order that the \*_DIR directories will be searched are BOOST_DIR, then TMV_DIR, then FFTW_DIR.  So if you have one fftw library in BOOST_DIR, say, and another one in a different directory, specified by FFTW_DIR, then the one in BOOST_DIR will be found first.  If that library is incompatible with the compiler or something, then SCons will fail and say it can't find a good fftw library.
 
@@ -194,7 +194,7 @@ The possible solutions are (1) remove the irrelevant version or re-install it in
 If the library is in a system location like /usr/lib64, and you aren't a sysadmin on the system in question, and the sysadmin doesn't want to install a new version, then you might be out of luck as far as the above options go.  You may need to just use that version of the fftw library.  If the conflict is due to a compiler mismatch, you may then be forced to use the same compiler for GalSim.  If the conflict is because that fftw library was not compiled with -fPIC, I'm afraid you will just need to be more persistent in pestering your sysadmin.
 
 ---
-### I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
+### <a id="unwind"></a>I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
 
 This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The solution is to use:
 
@@ -203,7 +203,7 @@ This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The 
 It is advisable to remove these flags if you no longer wish to compile with gcc v4.7, as it is known to cause issues with, e.g., gcc v4.0.
 
 ---
-### SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?
+### <a id="numpy_api"></a>SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?
 
 Issue #298 reported the following warning messages:
 ```
@@ -223,7 +223,7 @@ Finally, if you get this warning, and NumPy 1.7 is considered stable, then pleas
 ===
 ## Runtime and testing errors
 
-### Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?
+### <a id="architecture"></a>Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?
 
 For example, you might get errors that look like:
 ```
@@ -248,7 +248,7 @@ scons EXTRA_FLAGS='-m64'
 to force it to build 64-bit libraries.  Note: all the other libraries you will be linking to also have to match.
 
 ---
-### When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
+### <a id="intfailure"></a>When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
 
 (c.f. Issue #290)  This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
 
