@@ -1,3 +1,23 @@
+1. General questions, and basic scons usage
+    - How do I "make clean" using scons?
+    - How do I "make -j3" using scons?
+    - Scons isn't rebuilding certain files even though I changed things on my system, so I need them to be rebuilt.  What should I do?
+    - Scons is not finding some of my include files for the various libraries.  What can I do about that?  
+    - Scons seems to be retaining variables specified at the command line inappropriately.  How do I get it to forget previous options?
+    - In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?
+2. SCons fails to build
+    - SCons fails to link TMV, even though TMV is installed and it finds the right tmv_link file.
+    - SCons is "Unable to build a python loadable module using the python executable..." 
+    - SCons is unable to compile a file with #include "boost/python.hpp".
+    - SCons is unable to build against Boost.Python.
+    - SCons reports some error about a "bad value" and "recompile with -fPIC".
+    - Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?
+    - I'm getting lots of warnings with "ld: warning: could not create compact unwind for..."  Can I get rid of them?
+    - SCons fails with a warning about "Deprecated NumPy API".  Can I get rid of them?
+3. Runtime and testing errors
+    - Everything compiles fine, but `scons tests` give errors about wrong architecture.  What's going on?
+    - When running scons tests, it says "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
+
 ## General questions, and basic scons usage
 
 ### How do I "make clean" using scons?
