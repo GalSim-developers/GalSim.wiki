@@ -265,7 +265,7 @@ The solution in that case was to switch to using the system g++ (v4.0 or v4.2) f
 ### <a id="anonymous"></a>What should I do for warnings about "can't add line info to anonymous symbol"?
 
 On some Mac systems, `scons install` will output some warnings that look something like:
-```bash
+```none
 ld: warning: can't add line info to anonymous symbol cstring=p == 0 || p != px from src/.obj/SBSersic.os
 ld: warning: can't add line info to anonymous symbol cstring=px != 0 from src/.obj/SBLaguerre.os
 ld: warning: can't add line info to anonymous symbol cstring=Interpolant2d::shoot() not implemented for this kernel from src/.obj/SBInterpolatedImage.os
