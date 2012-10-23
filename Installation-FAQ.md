@@ -273,4 +273,4 @@ ld: warning: can't add line info to anonymous symbol galsim::SBDeconvolve::SBDec
 ld: warning: can't add line info to anonymous symbol tmv::DiagMatrixView<std::complex<double>, 0>::cdiag() const [clone .lsda] from src/.obj/Table.os
 ld: warning: can't add line info to anonymous symbol cstring=HSM Error:  from src/hsm/.obj/PSFCorr.os
 ```
-You can ignore these.  [Apparently](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45196), it is a bug in the XCode 3.x linker that usually shows up for i386 systems, but not x86_64 systems.  The warning was removed in XCode 4.0.
+You can ignore these.  [Apparently](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45196), it is a bug in the XCode 3.x linker that usually shows up for i386 systems, but not x86_64 systems.  The warning was removed in XCode 4.0.  These warnings should not prevent GalSim from building correctly.
