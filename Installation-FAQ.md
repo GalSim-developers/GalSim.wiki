@@ -17,6 +17,8 @@
 3. Runtime and testing errors
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
+4. Miscellaneous
+    - [What should I do for warnings about "can't add line info to anonymous symbol"?](#anonymous)
 
 ## General questions, and basic scons usage
 
@@ -257,3 +259,18 @@ to force it to build 64-bit libraries.  Note: all the other libraries you will b
 (c.f. Issue #290)  This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
 
 The solution in that case was to switch to using the system g++ (v4.0 or v4.2) for installing GalSim.  (This problem seems to manifest itself only on Mac OS X 10.5.8, but not on 10.7.4.)
+
+===
+## Miscellaneous
+### <a id="anonymous"></a>What should I do for warnings about "can't add line info to anonymous symbol"?
+
+On some Mac systems, `scons install` will output some warnings that look something like:
+```
+ld: warning: can't add line info to anonymous symbol cstring=p == 0 || p != px from src/.obj/SBSersic.os
+ld: warning: can't add line info to anonymous symbol cstring=px != 0 from src/.obj/SBLaguerre.os
+ld: warning: can't add line info to anonymous symbol cstring=Interpolant2d::shoot() not implemented for this kernel from src/.obj/SBInterpolatedImage.os
+ld: warning: can't add line info to anonymous symbol galsim::SBDeconvolve::SBDeconvolveImpl::~SBDeconvolveImpl() [clone .lsda] from src/.obj/SBDeconvolve.os
+ld: warning: can't add line info to anonymous symbol tmv::DiagMatrixView<std::complex<double>, 0>::cdiag() const [clone .lsda] from src/.obj/Table.os
+ld: warning: can't add line info to anonymous symbol cstring=HSM Error:  from src/hsm/.obj/PSFCorr.os
+```
+You can ignore these.  [Apparently](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45196), it is a bug in the XCode 3.x linker that usually shows up for i386 systems, but not x86_64 systems.  The warning was removed in XCode 4.0.
