@@ -420,7 +420,7 @@ Options are:
             * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **shear**.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = **list** (required)  A list of **shear_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ### <a id="pos"></a> **pos_value**
