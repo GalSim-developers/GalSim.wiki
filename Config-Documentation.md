@@ -401,8 +401,8 @@ Options are:
             * **e** = **float_value** (required)
             * **beta** = **angle_value** (required)
         * 'G1G2' Specify as a reduced shear in cartesian coordinates. This uses the following fields:
-            * **e1** = **float_value** (required)
-            * **e2** = **float_value** (required)
+            * **g1** = **float_value** (required)
+            * **g2** = **float_value** (required)
         * 'GBeta' Specify as a reduced shear in polar coordinates. This uses the following fields:
             * **g** = **float_value** (required)
             * **beta** = **angle_value** (required)
