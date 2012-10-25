@@ -104,7 +104,7 @@ Valid **psf** fields are:
         * **items** = *list* (required)  A list of profiles to be convolved.
     * 'List'  Select profile from a list. This uses the following fields:
         * **items** = *list* (required)  A list of profiles.
-        * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)  Which item in the list to select each time.
+        * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)  Which item in the list to select each time.
 * **flux** = **float_value** (default = 1.0)  Set the flux. This is usually not needed (or desired), since PSFs should always have unit flux. However, if you add two profiles together, you should either set **flux**=1.0 explicitly for the compound profile, or make sure the component profiles have (relative) fluxes set that sum to 1.0.
 * **dilate** or **dilation** = **float_value** (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = **shear_value** (default = None)  Shear the profile by a given shear to give the PSF some non-round shape.
@@ -142,7 +142,7 @@ Valid **gal** fields are:
         * **items** = *list* (required)  A list of profiles to be convolved.
     * 'List'  Select profile from a list. This uses the following fields:
         * **items** = *list* (required)  A list of profiles.
-        * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)  Which item in the list to select each time.
+        * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)  Which item in the list to select each time.
 * **flux** = **float_value** (default = 1.0)  Set the flux of the galaxy in ADU. Note that the component **items** in a **Sum** can also have fluxes specified, which can be used as fractional fluxes (e.g. 0.6 for the disk and 0.4 for the bulge). Then the outer level profile can set the real flux for the whole thing.
 * **dilate** or **dilation** = **float_value** (default = 1.0)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = **shear_value** (default = None)  Shear the profile by a given shear to give the galaxy some non-round intrinsic shape.
@@ -308,7 +308,7 @@ Options are:
             * **nitems** = **int_value** (default = None; at most one of **last** and **nitems** is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **float_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ### <a id="int"></a> **int_value**
@@ -332,7 +332,7 @@ Options are:
             * **nitems** = **int_value** (default = None; at most one of **last** and **nitems** is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **int_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ### <a id="bool"></a> **bool_value**
@@ -352,7 +352,7 @@ Options are:
             * **repeat** = **int_value** (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **bool_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ### <a id="str"></a> **str_value**
@@ -366,7 +366,7 @@ Options are:
             * **index** = **int_value** (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **str_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
         * 'NumberedFile'  Build a string that includes a number portion: rootNNNNext.  e.g. file0001.fits, file0002.fits, etc.
             * **root** = **str_value** (required)  The part of the string that comes before the number.
             * **num** = **int_value** (default = 'Sequence' starting with 0)  The number to use in the string.
@@ -386,7 +386,7 @@ Options are:
         * 'Random'  Generate a random angle uniformly distributed from 0 to 2pi radians.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **angle_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ### <a id="shear"></a> **shear_value**
@@ -441,7 +441,7 @@ Options are:
             * **center** = **pos_value** (default = 0,0)  The center of the circle.
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **pos_value** items.
-            * **index** = **int_value** (default = 'Sequence' from 0 to len(**items**)-1)
+            * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
 	* 'Eval'  Evaluate a string.  See below.
 
 ## <a id="eval"></a> The 'Eval' type
