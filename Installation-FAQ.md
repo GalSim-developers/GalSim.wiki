@@ -7,7 +7,7 @@
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
     - [Why does SCons fail to link TMV, citing architecture issues, even though it finds the right tmv_link file?](#tmv_link)
-    - [Why does SCons fail to link to TMV, when TMV is compiled using the Intel MKL BLAS and/or LAPACK libraries?](#tmv_blas)
+    - [Why does SCons fail to link to TMV, when TMV is compiled using the Intel MKL BLAS and/or LAPACK libraries, even though it finds the right tmv_link file?](#tmv_blas)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
     - [Why is SCons unable to build against Boost.Python?](#boost_build)
