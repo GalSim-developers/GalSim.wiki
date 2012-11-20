@@ -91,7 +91,7 @@ If you are seeing this kind of error and you're not using fink, you just need to
 ---
 ### <a id="tmv_blas"></a>Why does SCons fail to link to TMV, when TMV is compiled using the Intel MKL BLAS and/or LAPACK libraries, even though it finds the right tmv_link file?
 
-Issue #314 is an example of this.  The TMV library has been built linking to the Intel Math Kernel Library (MKL) optimised implementations of the Basic Linear Algebra Subprograms (BLAS).  However, when linking to TMV built in this way gives linker errors such as:
+Issue #314 is an example of this.  The TMV library has been built linking to the Intel Math Kernel Library (MKL) optimised implementations of the Basic Linear Algebra Subprograms (BLAS).  However, when linking to TMV built in this way gives errors such as:
 ```
 Output of the command .sconf_temp/conftest_6 is:
 .sconf_temp/conftest_6: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
@@ -106,7 +106,9 @@ Output of the command .sconf_temp/conftest_9 is:
 .sconf_temp/conftest_9: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
 ```
 
-As discussed in Issue #314, the current best workaround is to install TMV using the non-default `scons WITH_BLAS=False` option.  This will not cause a large slowdown in GalSim, as the use of the TMV linear algebra suite is fairly minimal.  We will update this FAQ if a better solution is found to this issue of using TMV+MKL+GalSim.
+As discussed in Issue #314, the current best workaround is to install TMV using the (non-default!) `scons WITH_BLAS=False` option.  TMV will then use its own implementation of the BLAS.
+
+This will not cause a large slowdown in GalSim, as the use of the TMV linear algebra suite is fairly minimal.  We will update this FAQ if a better solution is found to this issue of using TMV+MKL+GalSim.
 
 ---
 ### <a id="module"></a>Why is SCons "Unable to build a python loadable module using the python executable..."?
