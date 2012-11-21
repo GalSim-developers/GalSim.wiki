@@ -15,7 +15,6 @@
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
     - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
-
 3. Runtime and testing errors
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
