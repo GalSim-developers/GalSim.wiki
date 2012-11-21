@@ -112,7 +112,7 @@ As discussed in Issue #314, the current best workaround is to install TMV using 
 
 This will not cause a large slowdown in GalSim, as the use of the TMV linear algebra suite is fairly minimal.  We will update this FAQ if a better solution is found to this issue of using TMV+MKL+GalSim.
 
-Another option may be to use icpc as your compiler for both TMV and GalSim.  This usually works fine, but for the particular system in Issue #314, the user ran into a bug with icpc that prevented GalSim from compiling, so that turned out not to work either.
+Another option may be to use icpc as your compiler for both TMV and GalSim.  This usually works fine, but for the particular system in Issue #314, the user ran into a [bug](#iomanip) with icpc that prevented GalSim from compiling, so that turned out not to work either.
 
 ---
 ### <a id="module"></a>Why is SCons "Unable to build a python loadable module using the python executable..."?
