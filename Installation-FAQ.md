@@ -6,8 +6,7 @@
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
-    - [Why does SCons fail to link TMV, citing architecture issues, even though it finds the right tmv_link file?](#tmv_link)
-    - [Why does SCons fail to link to TMV, when TMV is compiled using the Intel MKL BLAS and/or LAPACK libraries, even though it finds the right tmv_link file?](#tmv_blas)
+    - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
     - [Why is SCons unable to build against Boost.Python?](#boost_build)
@@ -15,6 +14,8 @@
     - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
     - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
+    - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
+
 3. Runtime and testing errors
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
@@ -70,7 +71,9 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 ===
 ## SCons fails to build
 
-### <a id="tmv_link"></a>Why does SCons fail to link TMV, citing architecture issues, even though it finds the right tmv_link file?
+### <a id="tmv_link"></a>Why does SCons fail to link TMV, even though it finds the right tmv_link file?
+
+##### If you look in the config.log file, are you linker warnings about the architecture being wrong?
 
 Issue #203 is an example of this.  Some of the lines in the config.log file were:
 ```
@@ -88,8 +91,7 @@ In this case, the recommendation was to switch fink to 64-bit.  This is usually 
 
 If you are seeing this kind of error and you're not using fink, you just need to find some way to install the library with the right bit-ness.  Usually, this would just involve re-installing the problematic library and make sure you use the same compiler that you are using for GalSim.  This should usually do the trick.
 
----
-### <a id="tmv_blas"></a>Why does SCons fail to link to TMV, when TMV is compiled using the Intel MKL BLAS and/or LAPACK libraries, even though it finds the right tmv_link file?
+##### Does TMV use MKL, and your compiler is g++?
 
 Issue #314 is an example of this.  The TMV library has been built linking to the Intel Math Kernel Library (MKL) optimised implementations of the Basic Linear Algebra Subprograms (BLAS).  However, when linking to TMV built in this way gives errors such as:
 ```
@@ -109,6 +111,8 @@ Output of the command .sconf_temp/conftest_9 is:
 As discussed in Issue #314, the current best workaround is to install TMV using the (non-default!) `scons WITH_BLAS=False` option.  TMV will then use its own implementation of the BLAS.
 
 This will not cause a large slowdown in GalSim, as the use of the TMV linear algebra suite is fairly minimal.  We will update this FAQ if a better solution is found to this issue of using TMV+MKL+GalSim.
+
+Another option may be to use icpc as your compiler for both TMV and GalSim.  This usually works fine, but for the particular system in Issue #314, the user ran into a bug with icpc that prevented GalSim from compiling, so that turned out not to work either.
 
 ---
 ### <a id="module"></a>Why is SCons "Unable to build a python loadable module using the python executable..."?
@@ -248,6 +252,28 @@ scons WARN=false
 (This isn't recommended for developers, but it perfectly fine for users.)  
 
 Finally, if you get this warning, and NumPy 1.7 is considered stable, then please reopen issue #298 (or make a new issue), and we will try to fix the problem, since at that point, we'll consider it a bug in GalSim.
+
+### <a id="iomanip"></a>What should I do for an error "iomanip(64): error: expected an expression"?
+
+Issue #314 reported the following error during compilation:
+```
+icpc -o src/.obj/Laguerre.os -c -O2 -vec-report0 -fPIC -Iinclude/galsim -Iinclude -I/home/browe/local/64/include src/Laguerre.cpp
+/usr/local/include/c++/4.5.0/iomanip(64): error: expected an expression
+    { return { __mask }; }
+             ^
+
+/usr/local/include/c++/4.5.0/iomanip(94): error: expected an expression
+    { return { __mask }; }
+             ^
+[...]
+```
+
+This can happen for some systems using the icpc compiler.  Apparently it is a [known bug](http://software.intel.com/en-us/forums/topic/289446) in icpc when the gcc library has some C++11 features in it, and icpc is slightly older (<12.0).  In the [discussion](http://software.intel.com/en-us/forums/topic/289446) about the bug, they claim that upgrading to icpc version 12 and compiling with the flag -std=c++0x will fix the problem.
+
+You can add that flag to GalSim's compilation with:
+```
+scons EXTRA_FLAGS=-std=c++0x
+```
 
 ===
 ## Runtime and testing errors
