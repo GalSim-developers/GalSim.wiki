@@ -6,7 +6,7 @@
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
-    - [In Mac OSX, previously successful GalSim build fails to find TMV.h after OS upgrade](#osupgrade)
+    - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#osupgrade)
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
@@ -70,11 +70,22 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 ===
 ## SCons fails to build
 
-### <a id="osupgrade"></a>In Mac OSX, previously successful GalSim build fails to find TMV.h after OS upgrade
+### <a id="osupgrade"></a>Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?
 
-After upgrading from Mac OSX 10.5 or 10.6 to 10.7 or 10.8, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS), it is possible that a previously successful GalSim build will fail when it comes to some of the basic C++ header files, but this will show up as a failure to find TMV.h.  Inspection of config.log will show that in fact it found TMV.h but had trouble with the C++ header files that it includes, like iostream.  This failure will not necessarily be reproducible at the command line.  The reason for this failure is as follows:
+First, TMV_DIR should not be the directory where TMV.h is located.  Rather TMV.h should be in TMV_DIR/include.  In other words, TMV_DIR should match the PREFIX given during TMV installation.  And the TMV library files should be in TMV_DIR/lib.
 
-Scons tries to import your environment before compiling, but if your python was a version that was built in OSX 10.5 or 10.6, it will include an extra variable MAXOSX_DEPLOYMENT_TARGET which is set to 10.5.  This variable is not set if you are compiling using g++ from the command-line.  When that variable is set, the system tries to compile using the old header files, which leads to compilation failures when using a new g++ that was built with the new OS.  There are a few options here: (a) run scons as "scons EXTRA_FLAGS=-mmacosx-version-min=10.7" (first rebuilding TMV this way, then rebuilding GalSim), (b) use clang (c++), which reportedly does not have this problem, or (c) use a system python, which should have been upgraded when the OS was upgraded.
+If all of that seems to be correct, it is possible that SCons is using the correct directory, but there is a problem when it tries to compile a simple program using it.  Look in your cofig.log file to see what might be going on when SCons tries to compile with TMV.  
+
+##### Are there errors about "error: explicit instantiation of ‘std::basic_ostream<_CharT, _Traits>& std::operator<<(...)"?
+
+This error can show up after upgrading from Mac OSX 10.5 or 10.6 to 10.7 or 10.8, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS).  It is a more general problem involving the C++ header files changing in incompatible ways, and g++ erroneously using the old headers.  But in the GalSim installation, this error first shows up when trying to compile with TMV.  
+
+The reason for this failure is that Scons tries to import your environment before compiling, but if your python was a version that was built in OSX 10.5 or 10.6, it will include an extra variable MAXOSX_DEPLOYMENT_TARGET which is set to 10.5.  This variable is not set if you are compiling using g++ from the command-line.  When that variable is set, the system tries to compile using the old header files, which leads to compilation failures when using a new g++ that was built with the new OS.  
+
+There are a few options here: 
+- Run scons as `scons EXTRA_FLAGS=-mmacosx-version-min=10.7` (first rebuilding TMV this way, then rebuilding GalSim)
+- Use clang: `scons CXX=c++`, which reportedly does not have this problem
+- Use a system python, which should have been upgraded when the OS was upgraded.
 
 ---
 ### <a id="tmv_link"></a>Why does SCons fail to link TMV, even though it finds the right tmv_link file?
