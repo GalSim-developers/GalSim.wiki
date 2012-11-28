@@ -78,7 +78,7 @@ If all of that seems to be correct, it is possible that SCons is actually findin
 
 ##### Are there errors about "error: explicit instantiation of ‘std::basic_ostream<_CharT, _Traits>& std::operator<<(...)"?
 
-This error can show up after upgrading from Mac OSX 10.6 or earlier to 10.7 or later, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS).  It is a more general problem involving the C++ header files changing in incompatible ways, and g++ erroneously using the old headers.  But in the GalSim installation, this error first shows up when trying to compile with TMV.  
+This error can show up after upgrading from Mac OSX 10.6 or earlier to 10.7 or later, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS).  It is a more general problem involving the C++ header files changing in incompatible ways, and g++ erroneously using the old headers.  In the GalSim installation, this error first shows up when trying to compile with TMV, so that's why GalSim reports it as an error with TMV.
 
 The reason for this failure is that Scons tries to import your environment before compiling, but if your python was a version that was built in OSX 10.5 or 10.6, it will include an extra variable MAXOSX_DEPLOYMENT_TARGET which is set to 10.5.  This variable is not set if you are compiling using g++ from the command-line.  When that variable is set, the system tries to compile using the old header files, which leads to compilation failures when using a new g++ that was built with the new OS.  
 
