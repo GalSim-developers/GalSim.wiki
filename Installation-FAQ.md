@@ -5,8 +5,8 @@
     - [How can I tell SCons where to look for certain header files or libraries?](#header) 
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
-    - [In Mac OSX, previously successful GalSim build fails after OS upgrade](#osupgrade)
 2. SCons fails to build
+    - [In Mac OSX, previously successful GalSim build fails to find TMV.h after OS upgrade](#osupgrade)
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
@@ -67,16 +67,16 @@ All the currently active (non-default) parameters are listed in the file gs_scon
 
 Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
 
----
-### <a id="osupgrade"></a>In Mac OSX, previously successful GalSim build fails after OS upgrade
-
-After upgrading from Mac OSX 10.5 or 10.6 to 10.7 or 10.8, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS), it is possible that a previously successful GalSim build will fail when it comes to some of the basic C++ header files.  This failure will not be reproducible at the command line.  The reason for this failure is as follows:
-
-Scons tries to import your environment before compiling, but if your python was a version that was built in OSX 10.5 or 10.6, it will include an extra variable MAXOSX_DEPLOYMENT_TARGET which is set to 10.5.  This variable is not set if you are compiling using g++ from the command-line.  When that variable is set, the system tries to compile using the old header files, which leads to compilation failures when using a new g++ that was built with the new OS.  There are a few options here: (a) run scons as "scons EXTRA_FLAGS=-mmacosx-version-min=10.7" (first rebuilding TMV this way, then rebuilding GalSim), (b) use clang (c++), which reportedly does not have this problem, or (c) use a system python, which should have been upgraded when the OS was upgraded.
-
 ===
 ## SCons fails to build
 
+### <a id="osupgrade"></a>In Mac OSX, previously successful GalSim build fails to find TMV.h after OS upgrade
+
+After upgrading from Mac OSX 10.5 or 10.6 to 10.7 or 10.8, when using a custom python build (e.g., the EPD python) and trying to compile with g++ (a new version after re-installing Xcode for the new OS), it is possible that a previously successful GalSim build will fail when it comes to some of the basic C++ header files, but this will show up as a failure to find TMV.h.  Inspection of config.log will show that in fact it found TMV.h but had trouble with the C++ header files that it includes, like iostream.  This failure will not necessarily be reproducible at the command line.  The reason for this failure is as follows:
+
+Scons tries to import your environment before compiling, but if your python was a version that was built in OSX 10.5 or 10.6, it will include an extra variable MAXOSX_DEPLOYMENT_TARGET which is set to 10.5.  This variable is not set if you are compiling using g++ from the command-line.  When that variable is set, the system tries to compile using the old header files, which leads to compilation failures when using a new g++ that was built with the new OS.  There are a few options here: (a) run scons as "scons EXTRA_FLAGS=-mmacosx-version-min=10.7" (first rebuilding TMV this way, then rebuilding GalSim), (b) use clang (c++), which reportedly does not have this problem, or (c) use a system python, which should have been upgraded when the OS was upgraded.
+
+---
 ### <a id="tmv_link"></a>Why does SCons fail to link TMV, even though it finds the right tmv_link file?
 
 ##### If you look in the config.log file, are you linker warnings about the architecture being wrong?
