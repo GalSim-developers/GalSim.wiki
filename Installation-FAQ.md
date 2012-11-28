@@ -70,11 +70,11 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 ===
 ## SCons fails to build
 
-### <a id="osupgrade"></a>Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?
+### <a id="osupgrade"></a>Why can't SCons find "TMV.h", even though I give it the correct directory as TMV_DIR?
 
-First, TMV_DIR should not be the directory where TMV.h is located.  Rather TMV.h should be in TMV_DIR/include.  In other words, TMV_DIR should match the PREFIX given during TMV installation.  And the TMV library files should be in TMV_DIR/lib.
+First, TMV_DIR should not be the directory where "TMV.h" is located.  Rather, the file "TMV.h" should be in TMV_DIR/include.  In other words, TMV_DIR should match the PREFIX given during TMV installation.  And the TMV library files should be in TMV_DIR/lib.
 
-If all of that seems to be correct, it is possible that SCons is using the correct directory, but there is a problem when it tries to compile a simple program using it.  Look in your cofig.log file to see what might be going on when SCons tries to compile with TMV.  
+If all of that seems to be correct, it is possible that SCons is actually finding the right file, but there is a problem when it tries to compile a simple program using it.  Look in your cofig.log file to see what might be going on when SCons tries to compile with TMV.  
 
 ##### Are there errors about "error: explicit instantiation of ‘std::basic_ostream<_CharT, _Traits>& std::operator<<(...)"?
 
