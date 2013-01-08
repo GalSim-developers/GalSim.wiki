@@ -132,6 +132,11 @@ Valid **gal** fields are:
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that **input.real_catalog** be specified. It uses the following fields:
         * **index** = **int_value** (default = 'Sequence' from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
         * **id** = **str_value** (only one of id or index may be specified)  The id in the catalog of the object to use.
+    * 'InterpolatedImage'  A profile described simply by a provided image (given in a fits file).  It uses the following fields:
+        * **image** = **str_value**  The file name from which to read the image.
+        * **interpolant** = **str_value** (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
+        * **normalization** = **str_value**  (default = 'flux')  What normalization to assume for the input image.  Options are ('flux' or 'f') or ('surface brightness' or 'sb').
+        * **dx** = **float_value**  (default = 'GS_SCALE' entry from the fits header, or 1 if not present)  What pixel scale to use for the image pixels.
     * 'Ring' Generate galaxies in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.)  The Ring type is only available for a top-level galaxy -- not for an element of a Sum, Convolution, List or Ring, and not for psf or pix.  This uses the following fields:
         * **first** = **gal** type (required)  The profile to use for the first element in each ring.
         * **num** = **int_value** (required)  How many objects to include in the ring.
