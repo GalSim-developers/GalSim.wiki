@@ -15,6 +15,8 @@ Welcome to the GalSim Wiki!
 
 * [README](https://github.com/GalSim-developers/GalSim/blob/master/README.md)
 * [INSTALL](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md)
+* [CHANGELOG](https://github.com/GalSim-developers/GalSim/blob/master/CHANGELOG.md)
+* [HISTORY](https://github.com/GalSim-developers/GalSim/blob/master/HISTORY.md)
 
 ## Pages for GalSim developers
 
