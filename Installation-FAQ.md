@@ -67,6 +67,20 @@ All the currently active (non-default) parameters are listed in the file gs_scon
 
 Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.md for details.
 
+##### After apparently successfully installing GalSim with fink do you get a segmentation fault when doing `import galsim`?
+
+This happened with OSX 10.8, reported in Issue #348.  We didn't figure out what caused this, but the workaround was to reinstall all the fink packages from scratch.  You can do this with `fink rebuild foo`.  Probably you need to do this for all the GalSim prerequisites: python27, python27-shlibs, numpy-py27, pyfits-py27, yaml-py27, and boost1.35.python27-shlibs.
+
+##### Are you having trouble with an xcode dependency?
+
+Also in Issue #348, there was a problem with gcc47, which is part of GalSim's dependency tree on OSX 10.8.  The failure message was:
+```
+Can't resolve dependency "xcode (>= 4.5)" for package "gcc47-4.7.2-1000" (no
+matching packages/versions found)
+Exiting with failure.
+```
+even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8), xcode to fink really means the XCode Command Line Tools.  So, after installing a new version of XCode, you also need to open XCode, go to Preferences, Downloads tab, and update the "Command Line Tools" there.  This fixed the problem in that case.
+
 ===
 ## SCons fails to build
 
