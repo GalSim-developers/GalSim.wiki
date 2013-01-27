@@ -69,7 +69,7 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 
 ##### After apparently successfully installing GalSim with fink, do you get a segmentation fault when doing `import galsim`?
 
-This happened with OSX 10.8, reported in Issue #348.  We didn't figure out what caused this, but the workaround was to reinstall all the fink packages from scratch.  You can do this with `fink rebuild foo`.  Probably you need to do this for all the GalSim prerequisites: python27, python27-shlibs, numpy-py27, pyfits-py27, yaml-py27, and boost1.35.python27-shlibs.
+This happened with OSX 10.8, reported in Issue #348.  We didn't figure out what caused this, but the workaround was to reinstall all the fink packages from scratch.  You can do this with `fink rebuild foo`.  Probably you need to do this for all the GalSim prerequisites: python27, python27-shlibs, numpy-py27, pyfits-py27, yaml-py27, and boost1.35.python27-shlibs.  However, the user who reported issue #348 actually started over with a completely new fink installation, so we didn't confirm this solution.
 
 ##### Are you having trouble with an xcode dependency?
 
