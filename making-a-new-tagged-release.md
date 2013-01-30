@@ -1,10 +1,10 @@
 Before tagging:
-* ask GalSim-developers to all check compilation and unit tests one last time; fix any issues that arise
-* increase the version number
-* update README, INSTALL, wiki, and quick reference regarding version number and outdated references in general
+* Ask GalSim-developers to all check compilation and unit tests one last time; fix any issues that arise
+* Increase the version number
+* Update README, INSTALL, wiki, and quick reference regarding version number and outdated references in general
 
 After tagging:
 * Get it onto fink, macports, homebrew
-* e-mail galsim-announce list about new tagged version
+* E-mail galsim-announce list about new tagged version
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
 * Increment the version number (e.g., 0.3 -> 0.3.1) on master to distinguish it from the tagged version
