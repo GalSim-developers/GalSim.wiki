@@ -314,7 +314,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **float_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="int"></a> **int_value**
 
@@ -338,7 +338,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **int_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="bool"></a> **bool_value**
 
@@ -380,6 +380,7 @@ Options are:
         * 'FormattedStr'  Build a string using a format akin to the normal python %-style formatting or C/C++ printf-style formatting.  
             * **format** = **str_value** (required)  The formatting string to use.  (e.g. 'image_%f_%d.fits')
             * **items** = *list* (required)  A list of items to insert into the corresponding % items in the format string.  The letter after the % indicates what kind of value each item is.  So for the above example, the first item in the string should be a **float_value** to put into the %f spot.  The second should be an **int_value** to put into the %d spot.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="angle"></a> **angle_value**
 
@@ -395,7 +396,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **angle_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="shear"></a> **shear_value**
 
@@ -429,7 +430,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = **list** (required)  A list of **shear_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="pos"></a> **pos_value**
 
@@ -450,7 +451,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **pos_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ## <a id="eval"></a> The 'Eval' type
 
