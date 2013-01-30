@@ -7,4 +7,4 @@ After tagging:
 * Get it onto fink, macports, homebrew
 * e-mail galsim-announce list about new tagged version
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
-* As soon as we make any change on master, increment the version number (e.g., 0.3 -> 0.3.1) to distinguish it from the tagged version
+* Increment the version number (e.g., 0.3 -> 0.3.1) on master to distinguish it from the tagged version
