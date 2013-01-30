@@ -358,7 +358,7 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * **items** = *list* (required)  A list of **bool_value** items.
             * **index** = **int_value** (default = 'Sequence' from 0 to len(items)-1)
-	* 'Eval'  Evaluate a string.  See below.
+        * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="str"></a> **str_value**
 
