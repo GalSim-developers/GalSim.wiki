@@ -557,4 +557,4 @@ There are a number of features that we are planning to add that are not currentl
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.
 
-* Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy.)
+* Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy, or use an applied shear value or resolution as part of the filename.)
