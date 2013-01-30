@@ -377,6 +377,7 @@ Options are:
             * **num** = **int_value** (default = 'Sequence' starting with 0)  The number to use in the string.
             * **digits** = **int_value** (default = as many as needed)  How many digits to use (minimum) to write the number.  The number will be left-padded with 0s as needed.
             * **ext** = **str_value** (default = '.fits' for output.file_name, '.asc' for input.catalog, and '' for all other uses)  An extension to place after the number.
+        * 'FormattedStr'  Build a string 
 
 ### <a id="angle"></a> **angle_value**
 
