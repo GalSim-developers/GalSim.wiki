@@ -172,6 +172,7 @@ Valid **pix** fields are:
     * 'Pixel' which uses the following fields:
         * **xw** = **float_value** (required)
         * **yw** = **float_value** (default = **xw**)
+    * 'None' means no pixel response should be included in the effective PSF.  Typically, this would only be used when the PSF already has the pixel response included, e.g. because it is an image of an actual observed PSF.  Note: This cannot be used with the photon shooting method of drawing the image.
 
 All of the modifiers like **flux**, **ellip**, etc. that gal has are also valid here.
 
@@ -250,8 +251,12 @@ Valid **input** fields are:
     * **omega_lam** = **float_value** (default = 1-**omega_m** or 0.7 if neither is specified)
 
 * **power_spectrum** defines a power spectrum to use for any PowerSpectrumShear values.
-    * **e_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.
-    * **b_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'.
+    * **e_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.  Alternatively, it may be a file name from which a tabulated power specrum is read in.
+    * **b_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'. Alternatively, it may be a file name from which a tabulated power specrum is read in.
+    * **delta2** = **bool_value** (default = false)  Whether the function is really Delta^2(k) = k^2 P(k)/2pi rather than P(k).
+    * **units** = **str_value**  (default = 'arcsec')  The appropriate units for k^-1.  The default is to use our canonical units, arcsec, for all position variables.  However, power spectra are often more appropriately defined in terms of radians, so that can be specified here to let GalSim handle the units conversion.  Other choices are arcmin or degrees.
+    * **grid_spacing** = **float_value**  (required for 'Scattered' image type, automatic for 'Tiled')  The distance between grid points on which the power spectrum shears are instantiated.  
+    * **interpolant** = **str_value** (default = 'Linear')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
 
 ### <a id="output"></a> **output**
 
