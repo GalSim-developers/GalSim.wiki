@@ -1,7 +1,7 @@
 Before tagging:
 * Ask GalSim-developers to all check compilation and unit tests one last time; fix any issues that arise
-* Increase the version number
-* Update README, INSTALL, wiki, and quick reference regarding version number and outdated references in general
+* Increase the version number in base.py
+* Update README, INSTALL, wiki, Doxyfile, and quick reference regarding version number and outdated references in general
 
 After tagging:
 * Get it onto fink, macports, homebrew
