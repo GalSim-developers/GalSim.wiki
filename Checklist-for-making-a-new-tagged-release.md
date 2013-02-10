@@ -6,5 +6,6 @@ Before tagging:
 After tagging:
 * Get it onto fink, macports, homebrew
 * E-mail galsim-announce list about new tagged version
+* Check Jenkins and online documentation to make sure it's all properly updated
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
 * Increment the version number (e.g., 0.3 -> 0.3.1) on master to distinguish it from the tagged version
