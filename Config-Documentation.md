@@ -311,7 +311,7 @@ Options are:
             * **function** = **str_value** (required) A string describing the function of x to use for the probability distribution.  e.g. 'x**-3'.  Alternatively, it may be a file name from which a tabulated function (with columns of x, p(x)) is read in.
             * **x_min** = **float_value** (required unless **function** is a file name) The minimum value of x to use for the distribution.  (If **function** is a file name, the minimum value read in is taken as **x_min**.)
             * **x_max** = **float_value** (required unless **function** is a file name) The maximum value of x to use for the distribution.  (If **function** is a file name, the maximum value read in is taken as **x_max**.)
-            * **n_points** = **int_value** (default = 256) How many points to use for the cumulative probability distribution (CDF), which is used to map from a uniform deviate to the given distribution.  More points will be more accurate, but slower.
+            * **npoints** = **int_value** (default = 256) How many points to use for the cumulative probability distribution (CDF), which is used to map from a uniform deviate to the given distribution.  More points will be more accurate, but slower.
             * **interpolant** = **str_value** (default = 'Linear')  What to use for interpolating between tabulated points in the CDF.  Options are 'Nearest', 'Linear', 'Cubic' or 'Quintic'.  (Technically, 'Sinc' and 'LanczosN' are also possible, but they don't make sense here.)
         * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that **input.nfw_halo** be specified.
             * **gal.redshift** = **float_value** (required)  Special: The **redshift** item must be in the **gal** field, not **magnification**.
