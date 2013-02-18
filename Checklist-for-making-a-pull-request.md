@@ -1,5 +1,6 @@
 If you've completed some piece of code that you want to have merged into master, below is a checklist for what you should do on the branch containing the new code before making a pull request (or after making it, if you do any substantial overhaul to the code then you should redo these steps):
 
+* Get the branch up to date, by merging in any recent changes from the master branch.
 * A final check that you can build the code and examples: "scons", "scons examples"
 * Make sure the unit tests still work: "scons tests".  Ideally there should be some new unit tests for the new functionality, unless the work is completely covered by existing unit tests.
 * Check the documentation for your code at the C++ and python level to make sure it's complete and up-to-date.
