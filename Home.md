@@ -28,4 +28,6 @@ Welcome to the GalSim Wiki!
 
 ### [Jenkins](https://great08.projects.phys.ucl.ac.uk/jenkins/job/Great3) -- automatic builds and tests of current code.
 
+### [Checklist for making a pull request](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-pull-request)
+
 ### [Checklist for making a new tagged release](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-new-tagged-release) 
