@@ -256,9 +256,11 @@ Valid **input** fields are:
 * **catalog** defines an input catalog that has values for each object.
     * **file_name** = **str_value** (required)  Filename of the input catalog.
     * **dir** = **str_value** (default = '.')  Directory catalog is in.
-    * **file_type** = **str_value** (default = **ASCII**) Valid options are:
-        * **ASCII** is currently the only valid option; however, we are planning on implementing the ability to use FITS-binary tables, which will be **file_type** = **FITS**.  This uses the following field:
+    * **file_type** = **str_value** (default = automatically determined from file_name) Valid options are:
+        * **ASCII** Read from an ASCII file.  This uses the following additional field:
             * **comments** = **str_value** (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
+        * **FITS** Read from a FITS binary table.  This uses the following additional field:
+            * **hdu** = **int_value** (default = 1) Which hdu to use within the FITS file.
 * **real_catalog** defines a catalog of real galaxy images.
     * **image_dir** = **str_value** (required)  Directory containing the real galaxy images.
     * **file_name** = **str_value** (required)  Filename of the input catalog.
