@@ -230,10 +230,18 @@ Valid **image** fields are:
         * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
             * **sigma** = **float_value** (either sigma or variance is required)  The rms of the noise in ADU.
             * **variance** = **float_value** (either sigma or variance is required)  The variance of the noise in ADU^2.
-        * 'CCDNoise' is usually what you want, so it is the default.  It includes Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
+        * 'Poisson' adds Poisson noise for the flux value in each pixel, with an optional sky background level and an optional readout gain.  It uses the following fields:
+            * **sky_level** = **float_value** (default = **image.sky_level** if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and **image.sky_level** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level**.
+            * **gain** = **float_value** (default = 1.0)  The CCD gain in e-/ADU.
+        * 'CCDNoise' is usually what you want, so it is the default.  It includes both Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
             * **sky_level** = **float_value** (default = **image.sky_level** if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and **image.sky_level** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level**.
             * **gain** = **float_value** (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = **float_value** (default = 0.0)  The CCD read noise in ADU.
+        * 'COSMOS' provides spatially correlated noise of the sort found in the F814W HST COSMOS science images described by Leauthaud et al (2007).  The point variance (given by the zero distance correlation function value) may be normalized by the user as required, as well as the dimensions of the correlation function.  It uses the following fields:
+            * **file_name** = **str_value** (required) The path and filename of the FITS file containing the correlation function data used to generate the COSMOS noise field.  The relevant file 'acs_I_unrot_sci_20_cf.fits' is included in the GalSim repository in the examples/data/ directory, so file_name will very commonly simply need to be '/YOUR/REPO/PATH/GalSim/examples/data/acs_I_unrot_sci_20_cf.fits'.
+            * **dx_cosmos** = **float_value** (default=0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale dx_cosmos adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that dx_cosmos takes the value corresponding to 0.03 arcsec in your chosen system.
+            * **variance** = **float_value** (default=0.) Scale the point variance of the noise field to the desired value, equivalent to scaling the correlation function to have this value at zero separation distance.  Choosing the default scaling of 0. uses the variance in the original COSMOS noise fields.
+
 * **wcs** = *dict*  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **Shear**)
         * 'Shear' is the currently the only valid type.  And since it is the default, you do not need to specify **type** for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
