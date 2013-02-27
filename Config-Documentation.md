@@ -405,7 +405,7 @@ Options are:
             * **root** = **str_value** (required)  The part of the string that comes before the number.
             * **num** = **int_value** (default = 'Sequence' starting with 0)  The number to use in the string.
             * **digits** = **int_value** (default = as many as needed)  How many digits to use (minimum) to write the number.  The number will be left-padded with 0s as needed.
-            * **ext** = **str_value** (default = '.fits' for output.file_name, '.asc' for input.catalog, and '' for all other uses)  An extension to place after the number.
+            * **ext** = **str_value** (default = '.fits' for output.file_name and file_name for sub-items within output (psf, weight, badpix), and '' for all other uses)  An extension to place after the number.
         * 'FormattedStr'  Build a string using a format akin to the normal python %-style formatting or C/C++ printf-style formatting.  
             * **format** = **str_value** (required)  The formatting string to use.  (e.g. 'image_%f_%d.fits')
             * **items** = *list* (required)  A list of items to insert into the corresponding % items in the format string.  The letter after the % indicates what kind of value each item is.  So for the above example, the first item in the string should be a **float_value** to put into the %f spot.  The second should be an **int_value** to put into the %d spot.
