@@ -19,6 +19,7 @@
 3. Runtime and testing errors
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
+    - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#mkl_mc)
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#anonymous)
 
@@ -342,6 +343,17 @@ to force it to build 64-bit libraries.  Note: all the other libraries you will b
 
 The solution in that case was to switch to using the system g++ (v4.0 or v4.2) for installing GalSim.  (This problem seems to manifest itself only on Mac OS X 10.5.8, but not on 10.7.4.)
 
+---
+### <a id="mkl_mc"></a>What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?
+
+(c.f. Issue #261)  This issue should be fixed now, but it can still show up if you change your SCons parameters after a successful build, since SCons may not realize that it needs to redo certain tests.  So the first thing to try is `/bin/rm .scon*` and then rebuild.  
+
+If this doesn't work, the basic problem is that certain extra libraries need to be linked for modules that use MKL that aren't necessary for executables.  So the TMV installation didn't include them in the list of required libraries.  If SCons isn't figuring this out correctly, you can try adding them yourself with one of the following (or perhaps a different library -- look in the MKL lib directory on your system to see what might be a good library name to try for your version of MKL).
+
+    scons EXTRA_LIBS='mkl_rt'
+    scons EXTRA_LIBS='mkl_mc'
+    scons EXTRA_LIBS='mkl_mc3'
+    etc.
 ===
 ## Miscellaneous
 ### <a id="anonymous"></a>What should I do for warnings about "can't add line info to anonymous symbol"?
