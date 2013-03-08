@@ -326,6 +326,7 @@ The first thing to do is to run nosetests yourself with more verbose output to n
 We're still working this one out in #363.  This stub is just to help us remember to put something here once we figure it out.  So far, two possibly useful links are:
 
 http://sourceforge.net/p/math-atlas/support-requests/873/
+
 http://math-atlas.sourceforge.net/atlas_install/node21.html
 
 ### <a id="architecture"></a>What should I do if "scons tests" give errors about wrong architecture?
