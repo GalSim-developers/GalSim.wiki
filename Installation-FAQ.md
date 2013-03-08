@@ -21,6 +21,7 @@
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#mkl_mc)
+    - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#mkl_gcc)
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#anonymous)
 
@@ -371,6 +372,16 @@ If this doesn't work, the basic problem is that certain extra libraries need to 
     scons EXTRA_LIBS='mkl_mc'
     scons EXTRA_LIBS='mkl_mc3'
     etc.
+
+### <a id="mkl_gcc"></a> What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?
+
+##### Had you previously used `scons CXX=icpc` and then switched to `CXX=g++`?
+
+This happens to me on one system where I regularly test GalSim with both icpc and g++.  When I switch, I also have to do `/bin/rm -rf .scon*` to make SCons forget about the [MKL runtime libraries that icpc needs](#mkl_mc).  Otherwise I get a runtime error:
+```none
+../usr/bin/python2.6: symbol lookup error: /opt/intel/composerxe-2011.4.191/mkl/lib/intel64/libmkl_intel_thread.so: undefined symbol: omp_get_num_procs
+Nosetests returned error code  127
+```
 
 ===
 ## Miscellaneous
