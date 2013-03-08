@@ -17,7 +17,7 @@
     - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
 3. Runtime and testing errors
-    - [What should I do if "scons tests" crashes?  (i.e. nosetests never finishes)](#nose_crash)
+    - [What should I do if "scons tests" crashes without finishing?](#nose_crash)
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#mkl_mc)
@@ -313,7 +313,7 @@ scons EXTRA_FLAGS=-std=c++0x
 ===
 ## Runtime and testing errors
 
-### <a id="nose_crash"></a>What should I do if "scons tests" crashes?  (i.e. nosetests never finishes)
+### <a id="nose_crash"></a>What should I do if "scons tests" crashes without finishing?
 
 The first thing to do is to run nosetests yourself with more verbose output to narrow down where the problems is.  So:
 
