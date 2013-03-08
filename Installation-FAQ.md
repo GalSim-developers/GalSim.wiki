@@ -182,9 +182,9 @@ for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently
 
 `/numeric_op.hpp:290:31: error: missing binary operator before token "("`
 
-If so, this is due to older boost libraries being incompatible with newer g++ compilers.  e.g. Using the fink boost1.35.python27 with g++ 4.7 is known to cause this problem.
+If so, this is due to older boost libraries being incompatible with newer g++ compilers.  e.g. Using the fink boost1.35.python27 with g++ 4.7 is known to cause this problem.  Here are the tickets about this problem for [gcc](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=36453) and for [boost](https://svn.boost.org/trac/boost/ticket/2069).  It looks like gcc won this argument, so boost had to change.
 
-The solution is to either use an older g++ (e.g. 4.2 is known to work) or a newer boost (e.g. 1.46 is known to work).  If you are using fink, and you want to stick with g++ 4.7 for some reason, then you'll need to use fink's boost1.46.1.cmake.  However, this will use the system python, not fink's python.  So you'll need to make sure numpy and pyfits (at least) are installed for that version of python.  These generally need to be done by hand.  (Although installation is very easy for them, so it's not too onerous.)
+The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37).  If you are using fink, and you want to stick with g++ 4.7 for some reason, then you'll need to use fink's boost1.46.1.cmake.  However, this will use the system python, not fink's python.  So you'll need to make sure numpy and pyfits (at least) are installed for that version of python.  These generally need to be done by hand.  (Although installation is very easy for them, so it's not too onerous.)
 
 ---
 ### <a id="boost_build"></a>Why is SCons unable to build against Boost.Python?
