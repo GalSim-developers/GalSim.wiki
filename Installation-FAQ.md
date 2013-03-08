@@ -17,6 +17,7 @@
     - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
 3. Runtime and testing errors
+    - [What should I do if "scons tests" crashes?  (i.e. nosetests never finishes)](#nose_crash)
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#mkl_mc)
@@ -312,6 +313,21 @@ scons EXTRA_FLAGS=-std=c++0x
 ===
 ## Runtime and testing errors
 
+### <a id="nose_crash"></a>What should I do if "scons tests" crashes?  (i.e. nosetests never finishes)
+
+The first thing to do is to run nosetests yourself with more verbose output to narrow down where the problems is.  So:
+
+    scons install
+    cd tests
+    nosetests -v
+
+##### Do you get something with "assertion !pthread_create(&thr->thrH, &attr, rout, arg) failed, line 55 of file ..."?
+
+We're still working this one out in #363.  This stub is just to help us remember to put something here once we figure it out.  So far, two possibly useful links are:
+
+http://sourceforge.net/p/math-atlas/support-requests/873/
+http://math-atlas.sourceforge.net/atlas_install/node21.html
+
 ### <a id="architecture"></a>What should I do if "scons tests" give errors about wrong architecture?
 
 For example, you might get errors that look like:
@@ -354,6 +370,7 @@ If this doesn't work, the basic problem is that certain extra libraries need to 
     scons EXTRA_LIBS='mkl_mc'
     scons EXTRA_LIBS='mkl_mc3'
     etc.
+
 ===
 ## Miscellaneous
 ### <a id="anonymous"></a>What should I do for warnings about "can't add line info to anonymous symbol"?
