@@ -379,7 +379,8 @@ If this doesn't work, the basic problem is that certain extra libraries need to 
 
 This happens to me on one system where I regularly test GalSim with both icpc and g++.  When I switch, I also have to do `/bin/rm -rf .scon*` to make SCons forget about the [MKL runtime libraries that icpc needs](#mkl_mc).  Otherwise I get a runtime error:
 ```none
-../usr/bin/python2.6: symbol lookup error: /opt/intel/composerxe-2011.4.191/mkl/lib/intel64/libmkl_intel_thread.so: undefined symbol: omp_get_num_procs
+../usr/bin/python2.6: symbol lookup error: /opt/intel/composerxe-2011.4.191/mkl/lib/intel64/libmkl_i
+ntel_thread.so: undefined symbol: omp_get_num_procs
 Nosetests returned error code  127
 ```
 
