@@ -7,5 +7,6 @@ If you've completed some piece of code that you want to have merged into master,
 * Update CHANGELOG.md to mention your change.
 * If the change is sufficiently major, update the quick reference guide in doc/ref/ (the .tex file) and the PDF version in doc/ .
 * Make sure you can still run all demos using python and config.
+* Make sure any new files have GPL at the top.
 * Depending on the nature of the change, check whether updates to README and INSTALL are needed.
 * If your update has changed the available options in config, then prepare an update to the config wiki page.  However, this change should not be included until the new code is on master.
