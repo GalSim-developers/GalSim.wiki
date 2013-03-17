@@ -279,15 +279,10 @@ Issue #298 reported the following warning messages:
 /usr/local/lib/python2.7/site-packages/numpy/core/include/numpy/npy_deprecated_api.h:11:2: warning: 
 #warning "Using deprecated NumPy API, disable it by #defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION"
 ```
-This is caused by using NumPy version 1.7 or later.  As of this writing, NumPy 1.7 is considered a beta version, and they are still working on some of the details about its backwards compatibility.  So until 1.7 is considered a stable release, we will not work to support it.  
-
-The recommended fix is to use the latest stable release (currently 1.6.2).  The workaround if this isn't possible it to install with
+This is caused by using NumPy version 1.7 or later.  They changed the API pretty significantly with this version and deprecated much of the old API.  However, the old API is still allowed -- it just emits a warning if used.  So until we get around to supporting the new NumPy API, the fix is to install with 
 ```
 scons WARN=false
 ```
-(This isn't recommended for developers, but it perfectly fine for users.)  
-
-Finally, if you get this warning, and NumPy 1.7 is considered stable, then please reopen issue #298 (or make a new issue), and we will try to fix the problem, since at that point, we'll consider it a bug in GalSim.
 
 ### <a id="iomanip"></a>What should I do for an error "iomanip(64): error: expected an expression"?
 
