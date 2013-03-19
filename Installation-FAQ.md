@@ -319,11 +319,12 @@ The first thing to do is to run nosetests yourself with more verbose output to n
 
 ##### Do you get something with "assertion !pthread_create(&thr->thrH, &attr, rout, arg) failed, line 55 of file ..."?
 
-We're still working this one out in #363.  This stub is just to help us remember to put something here once we figure it out.  So far, two possibly useful links are:
+This seems to indicate a problem with your ATLAS installation.  Two possibly useful links to help you fix the problem are:
 
 http://sourceforge.net/p/math-atlas/support-requests/873/
-
 http://math-atlas.sourceforge.net/atlas_install/node21.html
+
+If you don't want to go through the effort of figuring this out, then another solution is to rebuild TMV to use either a different BLAS if there is another one on your system (see the TMV manual for options for doing this), or no BLAS library at all (with the option `WITH_BLAS = false`).
 
 ### <a id="architecture"></a>What should I do if "scons tests" give errors about wrong architecture?
 
