@@ -11,10 +11,10 @@
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
     - [Why is SCons unable to run program built with Boost.Python?](#boost_run)
+    - [Why is SCons unable to compile a file with numpy?](#numpy)
     - [Why does SCons report some error about a "bad value" and "recompile with -fPIC"?](#fpic)
     - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
-    - [What should I do for a warning about "Deprecated NumPy API"?](#numpy_api)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
 3. Runtime and testing errors
     - [What should I do if "scons tests" crashes without finishing?](#nose_crash)
@@ -234,6 +234,15 @@ Cannot run program built with Boost.Python.
 ...then you may simply be suffering from a library linking issue that can be solved (as a temporary, stopgap measure) by adding the Boost.Python library location to the environment variable `LD_LIBRARY_PATH` (Linux) or `DYLD_LIBRARY_PATH` (Mac OSX).  See the following link for some details in Linux: http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html (Section 3.5); and the following link for some details in Mac OSX: https://developer.apple.com/library/mac/#documentation/Darwin/Reference/Manpages/man1/dyld.1.html.
 
 ---
+### <a id="numpy"></a>Why is SCons unable to compile a file with numpy?
+
+Look at the end of the config.log file that SCons creates.  Do you see things about using a deprecated numpy API?  (c.f. discussion on issues #298 and #373)  
+
+This is caused by using NumPy version newer than 1.7, currently the latest one we support.  They changed the API pretty significantly with this version and deprecated much of the old API.  We fixed our code to work with the new API as of version 1.7.  But the development branch (to become version 1.8) doesn't work with our code as of this writing.  So if you have a development branch version of numpy, you should downgrade to version 1.7.  
+
+If you have this problem, and the numpy version you are using is considered a stable release (i.e. it is available on [SourceForge](http://sourceforge.net/projects/numpy/files/NumPy/) and there is no "rc" or "b" after the version number), then please file an Issue for us to look into this again.
+
+---
 ### <a id="fpic"></a>Why does SCons report some error about a "bad value" and "recompile with -fPIC"?
 
 Python loads all of its libraries at run time, which means that all the libraries need to be shared libraries, rather than the static libraries that you might be used to.  Usually, this isn't a problem as most distributions include shared libraries by default.  However, occasionally one might come only as a static library.  
@@ -272,18 +281,6 @@ This seems to be a Mac problem with the linker on some Macs with gcc v4.7.  The 
 It is advisable to remove these flags if you no longer wish to compile with gcc v4.7, as it is known to cause issues with, e.g., gcc v4.0.
 
 ---
-### <a id="numpy_api"></a>What should I do for a warning about "Deprecated NumPy API"?
-
-Issue #298 reported the following warning messages:
-```
-/usr/local/lib/python2.7/site-packages/numpy/core/include/numpy/npy_deprecated_api.h:11:2: warning: 
-#warning "Using deprecated NumPy API, disable it by #defining NPY_NO_DEPRECATED_API NPY_1_7_API_VERSION"
-```
-This is caused by using NumPy version 1.7 or later.  They changed the API pretty significantly with this version and deprecated much of the old API.  However, the old API is still allowed -- it just emits a warning if used.  So until we get around to supporting the new NumPy API, the fix is to install with 
-```
-scons WARN=false
-```
-
 ### <a id="iomanip"></a>What should I do for an error "iomanip(64): error: expected an expression"?
 
 Issue #314 reported the following error during compilation:
