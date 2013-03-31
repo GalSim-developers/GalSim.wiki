@@ -5,6 +5,7 @@ If you've completed some piece of code that you want to have merged into master,
 * Make sure the unit tests still work: "scons tests".  Ideally there should be some new unit tests for the new functionality, unless the work is completely covered by existing unit tests.
 * Check the documentation for your code at the C++ and python level to make sure it's complete and up-to-date.
 * Update CHANGELOG.md to mention your change.
+* Make sure that the new code conforms to our code guidelines, for example no tabs (4 spaces), 100 character line width.
 * If the change is sufficiently major, update the quick reference guide in doc/ref/ (the .tex file) and the PDF version in doc/ .
 * Make sure you can still run all demos using python and config.
 * Make sure any new files have GPL at the top.
