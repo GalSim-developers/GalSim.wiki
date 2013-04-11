@@ -11,7 +11,7 @@
   - [int_value](#int)
   - [bool_value](#bool)
   - [str_value](#str)
-  - [angle_vale](#angle)
+  - [angle_value](#angle)
   - [shear_value](#shear)
   - [pos_value](#pos)
 4. [The Eval type](#eval)
