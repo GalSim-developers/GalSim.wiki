@@ -10,7 +10,7 @@
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#boost_compile)
-    - [Why is SCons unable to run program built with Boost.Python?](#boost_run)
+    - [Why is SCons unable to run a program built with Boost.Python?](#boost_run)
     - [Why is SCons unable to compile a file with numpy?](#numpy)
     - [Why does SCons report some error about a "bad value" and "recompile with -fPIC"?](#fpic)
     - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
@@ -195,7 +195,7 @@ If so, this is due to older boost libraries being incompatible with newer g++ co
 The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37).  If you are using fink, and you want to stick with g++ 4.7 for some reason, then you'll need to use fink's boost1.46.1.cmake.  However, this will use the system python, not fink's python.  So you'll need to make sure numpy and pyfits (at least) are installed for that version of python.  These generally need to be done by hand.  (Although installation is very easy for them, so it's not too onerous.)
 
 ---
-### <a id="boost_run"></a>Why is SCons unable to run program built with Boost.Python?
+### <a id="boost_run"></a>Why is SCons unable to run a program built with Boost.Python?
 
 ##### Was Boost.Python built against the "wrong" version of Python?
 
