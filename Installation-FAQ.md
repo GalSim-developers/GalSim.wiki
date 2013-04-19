@@ -1,7 +1,7 @@
 1. General questions, and basic SCons usage
     - [How do I "make clean" using SCons?](#clean)
-    - [How do I "make -j3" using SCons?](#j3)
-    - [How do I force SCons to rebuild certain files?](#rebuild)
+    - [How do I control the number of parallel jobs scons uses?](#sconsjobs)
+    - [How do I force SCons to start over from scratch?](#rebuild)
     - [How can I tell SCons where to look for certain header files or libraries?](#header) 
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
@@ -29,15 +29,21 @@
 
 ### <a id="clean"></a>How do I "make clean" using scons?
 
-`scons -c`
+`scons -c` will delete the local object files, libraries, and executables.
+
+`scons -c install` will also delete the installed executables, libraries, and copied python files.
 
 ---
-### <a id="j3"></a>How do I "make -j3" using scons?
+### <a id="sconsjobs"></a>How do I control the number of parallel jobs scons uses?
 
-`scons -j3`
+SCons has a `-j` flag just like make.  So `scons -j4` directs SCons to use 4 processes when compiling.  
+
+If you don't specify any `-j` flag, the GalSim SCons script will try to determine how many processors your system has and use that.  This is normally the right value, but if you are running on a system with many other people running jobs as well, it might actually be slower to do this.  So you might want to specify some smaller number of processes explicitly.
+
+Also, when you don `scons tests`, we pass the number of jobs (either automatically determined or given by the `-j` flag) to nosetests, so it can run the tests in parallel as well.  If you don't want this, you can do `scons tests -j1`, which will only use one process for running the unit tests.
 
 ---
-### <a id="rebuild"></a>How do I force SCons to rebuild certain files? 
+### <a id="rebuild"></a>How do I force SCons to start over from scratch?
 
 Scons can detect when things change in the GalSim directory, but if you change things about your system (rebuild libraries, change symlinks, etc.) then it doesn't always notice, so it might not rebuild certain files that should be rebuilt.  The best bet when you want to start SCons from a clean slate is to type
 
