@@ -1,6 +1,6 @@
 1. General questions, and basic SCons usage
     - [How do I "make clean" using SCons?](#clean)
-    - [How do I control the number of parallel jobs scons uses?](#sconsjobs)
+    - [How do I control the number of parallel jobs SCons uses?](#sconsjobs)
     - [How do I force SCons to start over from scratch?](#rebuild)
     - [How can I tell SCons where to look for certain header files or libraries?](#header) 
     - [How do I get SCons to forget options I previously set?](#retain)
@@ -34,7 +34,7 @@
 `scons -c install` will also delete the installed executables, libraries, and copied python files.
 
 ---
-### <a id="sconsjobs"></a>How do I control the number of parallel jobs scons uses?
+### <a id="sconsjobs"></a>How do I control the number of parallel jobs SCons uses?
 
 SCons has a `-j` flag just like make.  So `scons -j4` directs SCons to use 4 processes when compiling.  
 
