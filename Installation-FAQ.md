@@ -82,7 +82,7 @@ This happened with OSX 10.8, reported in Issue #348.  We didn't figure out what 
 
 ##### Are you having trouble with an xcode dependency?
 
-Also in Issue #348, there was a problem with gcc47, which is part of GalSim's dependency tree on OSX 10.8.  The failure message was:
+In Issue #348, there was a problem with gcc47, which is part of GalSim's dependency tree on OSX 10.8.  The failure message was:
 ```
 Can't resolve dependency "xcode (>= 4.5)" for package "gcc47-4.7.2-1000" (no
 matching packages/versions found)
