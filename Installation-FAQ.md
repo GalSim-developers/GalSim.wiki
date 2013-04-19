@@ -40,7 +40,7 @@ SCons has a `-j` flag just like make.  So `scons -j4` directs SCons to use 4 pro
 
 If you don't specify any `-j` flag, the GalSim SCons script will try to determine how many processors your system has and use that.  This is normally the right value, but if you are running on a system with many other people running jobs as well, it might actually be slower to do this.  So you might want to specify some smaller number of processes explicitly.
 
-Also, when you don `scons tests`, we pass the number of jobs (either automatically determined or given by the `-j` flag) to nosetests, so it can run the tests in parallel as well.  If you don't want this, you can do `scons tests -j1`, which will only use one process for running the unit tests.
+Also, when you do `scons tests`, we pass the number of jobs (either automatically determined or given by the `-j` flag) to nosetests, so it can run the tests in parallel as well.  If you don't want this, you can do `scons tests -j1`, which will only use one process for running the unit tests.
 
 ---
 ### <a id="rebuild"></a>How do I force SCons to start over from scratch?
