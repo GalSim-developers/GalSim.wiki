@@ -574,6 +574,30 @@ Initial letters of user-defined variables for 'Eval':
 
 Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called `eval_variables`.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
 
+This is similar in spirit to the functionality that YAML provides where any variable can be defined in one place with an `&` before it.  Then later, you can refer to the value by that name preceded by a `*`, rather than repeat the value.  e.g. demo9.yaml needs to use the number of objects in each ring for a ring test in two different calculations.  The first time it is used, it is written `&num_in_ring 20`.  Then the second time, it is just `*num_in_ring`.  
+
+It can be convenient to combine the YAML naming scheme with our `eval_variables` setup in the following way:
+```
+eval_variables :
+    fpixel_scale : &pixel_scale 0.3
+    istamp_size : &stamp_size 100
+    infiles : &nfiles 30
+    [ ... ]
+```
+This can be put near the top of the YAML file with anything you think might want to be changed.  Then each variable can be used with the YAML `*` notation:
+```
+image:
+    pixel_scale : *pixel_scale
+```
+or as part of an `Eval` item:
+```
+shift :
+    type : RTheta
+    r : { type : Eval , str : 'pixel_scale * 0.5' }
+    theta : { type : Random }
+```
+
+
 There are some obvious extensions to the 'Eval' functionality such as the ability to access the value
 of other fields that have already been calculated.  E.g. if you want to calculate the 
 resolution differently from how we calculate it, it would be nice to have access to the 
