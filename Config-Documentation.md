@@ -275,7 +275,6 @@ Valid **input** fields are:
     * **pos** = **pos_value** (default = 0,0)  The position of the halo relative to the center of the image.
     * **omega_m** = **float_value** (default = 1-**omega_lam**)  
     * **omega_lam** = **float_value** (default = 1-**omega_m** or 0.7 if neither is specified)
-
 * **power_spectrum** defines a power spectrum to use for any PowerSpectrumShear values.
     * **e_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.  Alternatively, it may be a file name from which a tabulated power specrum is read in.
     * **b_power_function** = **str_value** (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'. Alternatively, it may be a file name from which a tabulated power specrum is read in.
