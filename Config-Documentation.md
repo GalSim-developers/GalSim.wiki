@@ -267,7 +267,8 @@ Valid **input** fields are:
     * **image_dir** = **str_value** (required)  Directory containing the real galaxy images.
     * **file_name** = **str_value** (required)  Filename of the input catalog.
     * **dir** = **str_value** (default = **image_dir**)  Directory catalog is in.
-    * **preload** = **bool_value** (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.  * **nfw_halo** defines an NFW halo to use for any NFWHaloShear or NFWHaloMag values.
+    * **preload** = **bool_value** (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.
+* **nfw_halo** defines an NFW halo to use for any NFWHaloShear or NFWHaloMag values.
     * **mass** = **float_value** (required)  The mass of the halo in units of (Msolar / h).
     * **conc** = **float_value** (required)  The concentration parameter, defined as the virial radius / scale radius.
     * **redshift** = **float_value** (required)  The redshift of the halo.
