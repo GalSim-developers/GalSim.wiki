@@ -93,6 +93,8 @@ Valid **psf** fields are:
         * **astig2** = **float_value** (default = 0)
         * **coma1** = **float_value** (default = 0)
         * **coma2** = **float_value** (default = 0)
+        * **trefoil1** = **float_value** (default = 0)
+        * **trefoil2** = **float_value** (default = 0) 
         * **spher** = **float_value** (default = 0)
         * **circular_pupil** = **bool_value** (default = True)
         * **obscuration** = **float_value** (default = 0)
@@ -219,9 +221,11 @@ Valid **image** fields are:
         * **stamp_size** = **int_value** (default = 0)  The stamp size attributes work like the size attributes for 'Single'.
         * **stamp_xsize** = **int_value** (default = **stamp_size**)
         * **stamp_ysize** = **int_value** (default = **stamp_size**)
-        * **center** = **pos_value** (default = **XY** with **x** = 'Random' from 1..**xsize**, **y** = 'Random' from 1..**ysize**)  The position on the image at which to place the center of the postage stamp for each object.
+        * **sky_pos** = **pos_value**  The position in sky coordinates relative to the center of the image at which to place the center of the postage stamp for each object.
+        * **image_pos** = **pos_value** (default if neither **sky_pos** nor **image_pos** are given = **XY** with **x** = 'Random' from 1..**xsize**, **y** = 'Random' from 1..**ysize**)  The position on the image at which to place the center of the postage stamp for each object.
 * **pixel_scale** = **float_value** (default = 1.0)  The pixel scale, typically taken to be arcsec/pixel. Most size parameters for the profiles are taken to be specified in arcsec. If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.  Or if you want all your units to be degrees or radians or something else, then just set this pixel scale in the same units. 
 * **sky_level** = **float_value** (default = 0.0)  The background level of the image in ADU/arcsec^2
+* **image_convention** = **str_value** (default = 'FITS')  The convention for what to call the lower left pixel of the image.  The standard FITS convention is to call this pixel (1,1).  However, this can be counter-intuitive to people used to C or python indexing.  So if **image_convention** is 'C' or 'python' or '0', then the image origin will be considered (0,0) instead.  (While unnecessary to specify explicitly since it is the default, the (1,1) convention may be called 'FITS', 'Fortran' or '1'.)
 * **random_seed** = **int_value** (default = 0)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default = 0 means to use the time as the initial seed.
 * **draw_method** = **str_value** (default = **fft**)  Valid options are:
     * **fft**  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
@@ -272,7 +276,7 @@ Valid **input** fields are:
     * **mass** = **float_value** (required)  The mass of the halo in units of (Msolar / h).
     * **conc** = **float_value** (required)  The concentration parameter, defined as the virial radius / scale radius.
     * **redshift** = **float_value** (required)  The redshift of the halo.
-    * **pos** = **pos_value** (default = 0,0)  The position of the halo relative to the center of the image.
+    * **halo_pos** = **pos_value** (default = 0,0)  The position of the halo in sky coordinates relative to the center of the image.
     * **omega_m** = **float_value** (default = 1-**omega_lam**)  
     * **omega_lam** = **float_value** (default = 1-**omega_m** or 0.7 if neither is specified)
 * **power_spectrum** defines a power spectrum to use for any PowerSpectrumShear values.
@@ -511,7 +515,10 @@ image, which GalSim will make available for you for any
 position on the image.
 
 Variables that GalSim will provide for you to use:
-* `pos` = the position of the object relative to the center of the image.
+* `sky_pos` = the position of the object in sky coordinates relative to the center of the image.
+    * Only available if image **type** is 'Tiled' or 'Scattered'.
+    * A `galsim.PositionD` instance
+* `image_pos` = the position of the object on the image in pixels.
     * Only available if image **type** is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
 * `rng` = the random number generator being used for this object.
@@ -577,7 +584,7 @@ Sometimes it is useful to have the same variable used by multiple Eval calculati
 This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an '&' before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo9.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
 
 It can be convenient to combine the YAML naming scheme with our `eval_variables` setup in the following way:
-```
+```yaml
 eval_variables :
     fpixel_scale : &pixel_scale 0.3
     istamp_size : &stamp_size 100
@@ -585,12 +592,12 @@ eval_variables :
     [ ... ]
 ```
 This can be put near the top of the YAML file to put the important values all in one place with appropriate names.  Then in the rest of the file, the variables can be used with the YAML `*` notation:
-```
+```yaml
 image:
     pixel_scale : *pixel_scale
 ```
 or as part of an `Eval` item:
-```
+```yaml
 shift :
     type : RTheta
     r : { type : Eval , str : 'pixel_scale * 0.5' }
