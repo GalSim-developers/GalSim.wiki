@@ -14,7 +14,6 @@ Also in devel/ are:
 * doxygen_readme.txt: comments on the Doxygen documentation system
 
 # Workflow
-
 When working on GalSim collaboratively via Github, we broadly employ "Github-flow":
 see http://scottchacon.com/2011/08/31/github-flow.html
 
