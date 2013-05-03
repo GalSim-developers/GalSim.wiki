@@ -20,19 +20,19 @@ see http://scottchacon.com/2011/08/31/github-flow.html
 
 In particular, paraphrasing from the article above:
 
-* Anything in the master branch is deployable
+* Anything in the master branch is deployable.
 
-* To work on something new, create a descriptively named branch off of master (ie: #ISSUE_NUMBER)
+* To work on something new, create a descriptively named branch off of master (ie: #ISSUE_NUMBER).
 
-* Commit to that branch locally and regularly push your work to the same named branch on the server
+* Commit to that branch locally and regularly push your work to the same named branch on the server.
 
-* When you need feedback or help, or you think the branch is ready for merging, open a pull request
+* When you need feedback or help, or you think the branch is ready for merging, open a pull request.
 
-* After someone else has reviewed and signed off on the feature, you can merge it into master
+* After someone else has reviewed and signed off on the feature, you can merge it into master.
 
-* Once it is merged and pushed to ‘master’, you can and should deploy immediately
+* Once it is merged and pushed to ‘master’, you can and should deploy immediately.
 
-So far, this system has proved to be convenient for code review, with hundreds of successful Pul Requests to date.
+So far, this system has proved to be very convenient for in depth code review, with hundreds of successful Pull Requests to date.
 
 # Documents describing tasks for GalSim developers
 Barney and Rachel have put together draft documents describing the main tasks that need to be addressed in the GalSim project, and split these into three broad topics:
