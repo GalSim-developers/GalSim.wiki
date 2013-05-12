@@ -80,14 +80,14 @@ Valid **psf** fields are:
         * **half_light_radius** = **float_value** (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
         * **trunc** = **float_value** (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
     * 'Airy'  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.) This uses the following fields:
-        * **lam_over_D** = **float_value** (required)  Lambda / telescope_diameter.
+        * **lam_over_diam** = **float_value** (required)  Lambda / telescope_diameter.
         * **obscuration** = **float_value** (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
     * 'Kolmogorov'  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3). This uses the following fields:
         * **lam_over_r0** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
         * **fwhm** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
     * 'OpticalPSF'  A PSF from aberrated telescope optics. This uses the following fields:
-        * **lam_over_D** = **float_value** (required)
+        * **lam_over_diam** = **float_value** (required)
         * **defocus** = **float_value** (default = 0)
         * **astig1** = **float_value** (default = 0)
         * **astig2** = **float_value** (default = 0)
