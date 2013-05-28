@@ -126,13 +126,17 @@ Valid **gal** fields are:
     * 'Exponential'  A radial exponential profile: I(r) ~ exp(-r/scale_radius). This uses the following fields:
         * **scale_radius** = **float_value** (exactly one of **scale_radius** or **half_light_radius** is required)
         * **half_light_radius** = **float_value** (exactly one of **scale_radius** or **half_light_radius** is required)
-    * 'Sersic'  A Sersic profile: I(r) ~ exp(-b r^(-1/n)). This uses the following fields:
+    * 'Sersic'  A Sersic profile: I(r) ~ exp(-(r/scale_radius)^(1/n)) = exp(-b (r/half_light_radius)^(1/n)). This uses the following fields:
         * **n** = **float_value** (required)
-        * **half_light_radius** = **float_value** (required)
+        * **half_light_radius** = **float_value** (exactly one of **half_light_radius** or **scale_radius** is required)
+        * **scale_radius** = **float_value** (exactly one of **half_light_radius** or **scale_radius** is required)
         * **trunc** = **float_value** (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
-    * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-b r^(-1/4)) (aka n=4 Sersic). This uses the following field:
-        * **half_light_radius** = **float_value** (required)
+        * **flux_untruncated** = **bool_value** (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
+    * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-(r/scale_radius)^(1/4)) = exp(-b (r/half_light_radius)^(1/4)) (aka n=4 Sersic). This uses the following field:
+        * **half_light_radius** = **float_value** (exactly one of **half_light_radius** or **scale_radius** is required)
+        * **scale_radius** = **float_value** (exactly one of **half_light_radius** or **scale_radius** is required)
         * **trunc** = **float_value** (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
+        * **flux_untruncated** = **bool_value** (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that **input.real_catalog** be specified. It uses the following fields:
         * **index** = **int_value** (default = 'Sequence' from 0 to **real_catalog.nobjects**-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
         * **id** = **str_value** (only one of id or index may be specified)  The id in the catalog of the object to use.
