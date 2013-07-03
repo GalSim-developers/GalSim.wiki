@@ -16,6 +16,7 @@
     - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
+    - [What should I do about "no newline at end of file" errors?](#newline)
 3. Runtime and testing errors
     - [What should I do if "scons tests" crashes without finishing?](#nose_crash)
     - [What should I do if "scons tests" gives errors about wrong architecture?](#architecture)
@@ -307,6 +308,45 @@ This can happen for some systems using the icpc compiler.  Apparently it is a [k
 You can add that flag to GalSim's compilation with:
 ```
 scons EXTRA_FLAGS=-std=c++0x
+```
+
+---
+### <a id="newline"></a>What should I do about "no newline at end of file" errors?
+
+Some boost installations have an error in their auto-built file "tuple.hpp" and related files, where they don't get the newline at the end.  For header files, the newline is required, otherwise things can join up improperly in the .cpp file where they are included.
+
+In this case, you can get errors like:
+```
+In file included from /home/mjarvis/include/boost/fusion/tuple/tuple.hpp:22,
+                 from /home/mjarvis/include/boost/fusion/tuple.hpp:10,
+                 from /home/mjarvis/include/boost/fusion/include/tuple.hpp:10,
+                 from /home/mjarvis/include/boost/math/tools/tuple.hpp:89,
+                 from /home/mjarvis/include/boost/math/special_functions/detail/igamma_inverse.hpp:13,
+                 from /home/mjarvis/include/boost/math/special_functions/gamma.hpp:1651,
+                 from src/SBSersic.cpp:31:
+/home/mjarvis/include/boost/fusion/tuple/detail/preprocessed/tuple.hpp:21:7: error: no newline at end of file
+In file included from /home/mjarvis/include/boost/fusion/tuple/make_tuple.hpp:27,
+                 from /home/mjarvis/include/boost/fusion/tuple.hpp:11,
+                 from /home/mjarvis/include/boost/fusion/include/tuple.hpp:10,
+                 from /home/mjarvis/include/boost/math/tools/tuple.hpp:89,
+                 from /home/mjarvis/include/boost/math/special_functions/detail/igamma_inverse.hpp:13,
+                 from /home/mjarvis/include/boost/math/special_functions/gamma.hpp:1651,
+                 from src/SBSersic.cpp:31:
+/home/mjarvis/include/boost/fusion/tuple/detail/preprocessed/make_tuple.hpp:21:7: error: no newline at end of file
+```
+... etc.
+
+The solution is either to install a more recent version of boost (they apparently fixed the problem in 1.50.0) or to manually add a newline at the end of each of the files mentioned in the error message.  Here is a quick bash command that will do this for you:
+```
+for f in [INCLUDE_PATH]/boost/fusion/tuple/detail/preprocessed/*.hpp; do echo >> $f; done
+```
+Or if you prefer python:
+```
+import glob
+for file in glob.glob('[INCLUDE_PATH]/boost/fusion/tuple/detail/preprocessed/*.hpp'):
+   f = open(file,'a')
+   print >> f, '\n'
+   f.close()
 ```
 
 ===
