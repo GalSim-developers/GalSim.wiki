@@ -313,9 +313,7 @@ scons EXTRA_FLAGS=-std=c++0x
 ---
 ### <a id="newline"></a>What should I do about "no newline at end of file" errors?
 
-Some boost installations have an error in their auto-built file "tuple.hpp" and related files, where they don't get the newline at the end.  For header files, the newline is required, otherwise things can join up improperly in the .cpp file where they are included.
-
-In this case, you can get errors like:
+Some boost installations have an error in their auto-built file "tuple.hpp" and related files, where they don't get the newline at the end.  For header files, the newline is required, otherwise things can join up improperly in the .cpp file where they are included, so g++ spits out errors like:
 ```
 In file included from /home/mjarvis/include/boost/fusion/tuple/tuple.hpp:22,
                  from /home/mjarvis/include/boost/fusion/tuple.hpp:10,
