@@ -100,6 +100,9 @@ Valid **psf** fields are:
         * **obscuration** = **float_value** (default = 0)
         * **oversampling** = **float_value** (default = 1.5)
         * **pad_factor** = **float_value** (default = 1.5)
+        * **nstruts** = **int_value** (default = 0)
+        * **strut_thick** = **float_value** (default = 0.05)
+        * **strut_angle** = **angle_value** (default = 0 degrees)
     * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
         * **items** = *list* (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together. This uses the following field:
