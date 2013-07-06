@@ -253,7 +253,7 @@ Valid **image** fields are:
             * **dx_cosmos** = **float_value** (default=0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale dx_cosmos adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that dx_cosmos takes the value corresponding to 0.03 arcsec in your chosen system.
             * **variance** = **float_value** (default=0.) Scale the point variance of the noise field to the desired value, equivalent to scaling the correlation function to have this value at zero separation distance.  Choosing the default scaling of 0. uses the variance in the original COSMOS noise fields.
 
-* **wmult** = **float_value** A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using `wmult > 1`.
+* **wmult** = **float_value** (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using `wmult > 1`.
 
 * **wcs** = *dict*  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **Shear**)
