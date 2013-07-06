@@ -235,7 +235,7 @@ Valid **image** fields are:
     * **fft**  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
     * **phot**  Use photon shooting instead, which may be faster for low S/N objects. 
         * **max_extra_noise** = **float_value** (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
-        * **n_photons** = **int_value** Specifies the total number of photons to shoot as a hard, fixed number.  In both **n_photons** and **max_extra_noise** are specified in the options, **max_extra_noise** is ignored and a warning is generated.
+        * **n_photons** = **int_value** Specifies the total number of photons to shoot as a hard, fixed number.  If both **n_photons** and **max_extra_noise** are specified in the options, **max_extra_noise** is ignored and a warning is generated.
 * **noise** = *dict*  Specify the kind of noise you want added to the image.
     * **type** = *str* (default = **CCDNoise**)  Valid options are:
         * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
