@@ -1,4 +1,5 @@
 ### **CAVEAT**: 
+
 This documentation is now being prepared for the forthcoming version 1.0 release. Some features described here are not in the last release (0.5).  Some are even still in pull requests and are not merged into master yet.
 ---
 
