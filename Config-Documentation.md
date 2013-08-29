@@ -63,7 +63,7 @@ We will go through each one in turn. As we do, some values will be called *float
 
 In addition each value will have either (required) or (default = _something_) to indicate whether the item is required or if there is some sensible default value. Occasionally, the default will be None which usually means that the action in question will not be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-### <a id="psf"></a> `psf`
+### <a id="psf"></a> psf
 
 The `psf` field defines the profile of the PSF. Technically, any profile can be used for either `psf` or `gal` (or even `pix`). Internally, we do not restrict which profiles are valid for `psf` and which are valid for `gal`. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a PSF, and the others will be described in the `gal` section.
 
@@ -116,7 +116,7 @@ Valid `psf` fields are:
 
 Note: There are more ways to modify a profile than the two I listed above, `dilate` and `ellip`. Most of the other ways do not really apply to a PSF, but technically all the modifications described for `gal` below are also valid here. 
 
-### <a id="gal"></a> `gal`
+### <a id="gal"></a> gal
 
 The `gal` field defines the profile of the galaxy. As described above for `psf`, any profile can be used for either psf or `gal`. Here we describe the types that are more likely to be used as a galaxy profile.
 
@@ -187,7 +187,7 @@ Note: The modification items, `flux` through `shift`, are done in the above orde
 
 Also, `resolution` and `signal_to_noise` are only valid for the top level `gal` -- not for objects that are part of a 'Sum', 'Convolution', 'List' or 'Ring' and not for `psf` or `pix`.
 
-### <a id="pix"></a> `pix`
+### <a id="pix"></a> pix
 
 The `pix` field defines the profile of the pixel. However, you will almost never need to specify this one. The default is to use the same pixel shape as the image uses, namely a square pixel whose size is `image.pixel_scale`. However, if you want to model something a bit unusual like a slightly non-square pixel, or a non-uniform response across the pixel or something, then you might want to use this. Of course, any profile type that is valid for `psf` or `gal` is technically allowed here as well. But there is really only one that probably makes sense to use.
 
@@ -200,7 +200,7 @@ Valid `pix` fields are:
 
 All of the modifiers like `flux`, `ellip`, etc. that gal has are also valid here.
 
-### <a id="image"></a> `image`
+### <a id="image"></a> image
 
 The `image` field defines some extra information about how to draw the images. 
 
@@ -264,7 +264,7 @@ Valid `image` fields are:
             * `shear` = *shear_value* (required)  The shear to apply.
 * `nproc` = *int_value*  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
-### <a id="input"></a> `input`
+### <a id="input"></a> input
 
 The `input` field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
@@ -297,7 +297,7 @@ Valid `input` fields are:
     * `grid_spacing` = *float_value*  (required for 'Scattered' image type, automatic for 'Tiled')  The distance between grid points on which the power spectrum shears are instantiated.  
     * `interpolant` = *str_value* (default = 'Linear')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
 
-### <a id="output"></a> `output`
+### <a id="output"></a> output
 
 The `output` field indicates where to write the output files and what kind of output format they should be.
 
@@ -328,7 +328,7 @@ Valid `output` fields are:
 
 ## <a id="setting"></a> Setting values
 
-### <a id="float"></a> *float_value*
+### <a id="float"></a> float_value
 
 Options are:
 * A normal float value (e.g. 1.8)
@@ -366,7 +366,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="int"></a> *int_value*
+### <a id="int"></a> int_value
 
 Options are:
 * A normal int value (e.g. 8)
@@ -390,7 +390,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="bool"></a> *bool_value*
+### <a id="bool"></a> bool_value
 
 Options are:
 * A normal bool value (i.e. True or False)
@@ -410,7 +410,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="str"></a> *str_value*
+### <a id="str"></a> str_value
 
 Options are:
 * A normal str value (e.g. 'out.fits')
@@ -432,7 +432,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="angle"></a> *angle_value*
+### <a id="angle"></a> angle_value
 
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
@@ -448,7 +448,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="shear"></a> *shear_value*
+### <a id="shear"></a> shear_value
 
 Options are:
 * A dict with:
@@ -482,7 +482,7 @@ Options are:
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="pos"></a> *pos_value*
+### <a id="pos"></a> pos_value
 
 Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
@@ -626,12 +626,13 @@ focus the effort.
 ## <a id="todo"></a> TODO list:
 There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.
 
-* Implement gal.signal_to_noise for draw_method=phot. 
+* It would be useful to be able to output the values generated for various parameters to an output catalog.  (Issue #301)
 
-* Add more WCS types than just a shear value.
+* Add more WCS types than just a shear value.  (Issue #364)
 
-* Add FITS catalog files for input.catalog.  Also, determine the catalog type from the extension.
+* Add *shear_type* = 'Sum' to add two shears correctly.  (Issue #457)
 
-* It would be useful to be able to output the values generated for various parameters to an output catalog.
+* Implement psf.signal_to_noise when no galaxy is present.  (Issue #459)
 
-* Include the ability in the "Eval" method to use the "current_val" of things that have already been calculated previously in the config processing for that object.  (e.g. use aspects of the PSF that might be random variates when building the galaxy, or use an applied shear value or resolution as part of the filename.)
+* Implement gal.signal_to_noise for draw_method=phot.  (No issue yet.)
+
