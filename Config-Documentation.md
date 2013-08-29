@@ -50,7 +50,7 @@ output :
 ## <a id="top"></a>The top level fields
 
 At the top level, there are 6 basic fields:
-* **psf** defines what kind of PSF profile to use.
+* `psf` defines what kind of PSF profile to use.
 * **gal** defines what kind of galaxy profile to use.
 * **pix** defines what kind of pixel profile to use.
 * **image** defines extra information about the images to draw for each object.
