@@ -145,28 +145,29 @@ Valid `gal` fields are:
         * `trunc` = *float_value* (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
         * `flux_untruncated` = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when `trunc` > 0; ignored otherwise.
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that `input.real_catalog` be specified. It uses the following fields:
-        * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
-        * `id` = *str_value* (only one of id or index may be specified)  The id in the catalog of the object to use.
+        * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1; only one of `id` or `index` may be specified)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
+        * `id` = *str_value* (only one of `id` or `index` may be specified)  The ID in the catalog of the object to use.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
         * `k_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers in Fourier space, for convolution.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.  See docstring for this class for caveats about changing this parameter.
-        * `flux` = *float_value* (default = 0) If non-zero, rescale to this total flux.
-        * `pad_factor` = *float_value* (default = 4) Amount of padding to use around the image when creating the SBInterpolatedImage.  See docstring for this class for caveats about changing this parameter.
-        * `noise_pad` = *str_value* (default = '') Filename to use for padding the `image` with noise according to a noise correlation function, rather than padding by zeros.  This is cached so that repeated initializations with the same value of `noise_pad` are much faster.
-        * `pad_image` = *str_value* (default = '') Filename to use for directly padding the `image` (deterministically) rather than padding with zeros.
+        * `flux` = *float_value* (default = 0) If set, this works as described below.  However, `RealGalaxy` has a different default.  If `flux` is omitted, the flux of the actual galaxy in the catalog is used.
+        * `pad_factor` = *float_value* (default = 4) Amount of zero-padding to use around the image when creating the InterpolatedImage.  See docstring for this class for caveats about changing this parameter.
+        * `whiten` = *bool_value* (default = False) Whether or not a noise-whitening procedure should be done on the image after it is drawn to make the noise uncorrelated (white noise).
+        * `noise_pad_size` = *float* (default = 0) If non-zero, then the original image is padded to a larger image of this size using the noise profile of the original image.  This is important if you are using `whiten=True`.  You want to make sure the image has the original noise all the way to the edge of the postage stamp.  Otherwise, the edges will have the wrong noise profile.
+        * `num` = *int_value* (default = 0)  If `input.real_catalog` is a list, this indicates which number catalog to use.
     * 'InterpolatedImage'  A profile described simply by a provided image (given in a fits file).  It uses the following fields:
         * `image` = *str_value* (required)  The file name from which to read the image.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
         * `k_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers in Fourier space, for convolution.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.  See docstring for this class for caveats about changing this parameter.
         * `normalization` = *str_value* (default = 'flux')  What normalization to assume for the input image.  Options are ('flux' or 'f') or ('surface brightness' or 'sb').
         * `dx` = *float_value* (default = 'GS_SCALE' entry from the fits header, or 1 if not present)  What pixel scale to use for the image pixels.
-        * `flux` = *float_value* (default = 0) If non-zero, rescale to this total flux.
-        * `pad_factor` = *float_value* (default = 4) Amount of padding to use around the image when creating the SBInterpolatedImage.  See docstring for this class for caveats about changing this parameter.
-        * `noise_pad` = *str_value* (default = '') Filename to use for padding the `image` with noise according to a noise correlation function, rather than padding by zeros.  This is cached so that repeated initializations with the same value of `noise_pad` are much faster.
-        * `pad_image` = *str_value* (default = '') Filename to use for directly padding the `image` (deterministically) rather than padding with zeros.
+        * `pad_factor` = *float_value* (default = 4) Amount of zero-padding to use around the image when creating the SBInterpolatedImage.  See docstring for this class for caveats about changing this parameter.
+        * `noise_pad_size` = *float_value* (default = 0; required if `noise_pad` is provided) If non-zero, then the original image is padded to a larger image of this size using the noise specified in `noise_pad`.
+        * `noise_pad` = *str_value* (default = ''; required if `noise_pad_size` is provided) Either a filename to use for padding the `image` with noise according to a noise correlation function, or a variance value to pad with Gaussian noise.
+        * `pad_image` = *str_value* (default = '') Filename to use for directly padding the `image` (deterministically) rather than padding with noise.
         * `calculate_stepk` = *bool_value* (default = True) Recalculate optimal Fourier space separation for convolutions?  Can lead to significant optimization compared to default values.
         * `calculate_maxk` = *bool_value* (default = True) Recalculate optimal Fourier space total k range for convolutions?  Can lead to significant optimization compared to default values.
     * 'Ring' Generate galaxies in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.)  The Ring type is only available for a top-level galaxy -- not for an element of a Sum, Convolution, List or Ring, and not for psf or pix.  This uses the following fields:
-        * `first` = `gal` type (required)  The profile to use for the first element in each ring.
+        * `first` = *dict* (required)  The profile to use for the first element in each ring.
         * `num` = *int_value* (required)  How many objects to include in the ring.
         * `full_rotation` = *angle_value* (default = 180 degrees)  What angle should be spanned by the full rotation?  The default of 180 degrees is appropriate for the typical case of a rotationally symmetric galaxy (e.g. a sheared Exponential), but if the `first` profile does not have rotational symmetry, then you probably want to set this to 360 degrees.
     * 'Sum' or 'Add'  Add several profiles together. This uses the following field:
@@ -185,7 +186,7 @@ Valid `gal` fields are:
 * `shift` = *pos_value* (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * `resolution` = *float_value* (default = None)  Special: if the base profile allows a `half_light_radius` parameter, and the psf is able to calculate a `half_light_radius`, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the `half_light_radius` of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
 * `signal_to_noise` = *float_value* (default = None)  You may specify a signal-to-noise value rather than a `flux`. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires draw_method = fft.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
-* `redshift` = *float_value* (default = None)  The redshift of the galaxy.  This is required when using NFWHaloShear or NFWHaloMag.
+* `redshift` = *float_value* (default = None)  The redshift of the galaxy.  This is required when using `NFWHaloShear` or `NFWHaloMagnification`.
 
 Note: The modification items, `flux` through `shift`, are done in the above order. Some of these operations do not commute with each other, so the order is important. The first few, `flux`, `dilate`, `ellip`, and `rotate`, are typically used to define the intrinsic profile of the galaxy. The next two, `magnify` and `shear`, are typically used to define how the profile is modified by lensing. The last one, `shift`, is used to provide variations in the sub-pixel position of the galaxy on the image.
 
@@ -232,27 +233,30 @@ Valid `image` fields are:
         * `stamp_size` = *int_value* (default = 0)  The stamp size attributes work like the size attributes for 'Single'.
         * `stamp_xsize` = *int_value* (default = `stamp_size`)
         * `stamp_ysize` = *int_value* (default = `stamp_size`)
-        * `sky_pos` = *pos_value*  The position in sky coordinates relative to the center of the image at which to place the center of the postage stamp for each object.
-        * `image_pos` = *pos_value* (default if neither `sky_pos` nor `image_pos` are given = `XY` with `x` = 'Random' from 1..`xsize`, `y` = 'Random' from 1..`ysize`)  The position on the image at which to place the center of the postage stamp for each object.
+        * `sky_pos` = *pos_value* (only one of `sky_pos` and `image_pos` is allowed) The position in sky coordinates relative to the center of the image at which to place the center of the postage stamp for each object.
+        * `image_pos` = *pos_value* (only one of `sky_pos` and `image_pos` is allowed; default if neither is given = `XY` with `x` = 'Random' from 1..`xsize`, `y` = 'Random' from 1..`ysize`)  The position on the image at which to place the center of the postage stamp for each object.
 * `pixel_scale` = *float_value* (default = 1.0)  The pixel scale, typically taken to be arcsec/pixel. Most size parameters for the profiles are taken to be specified in arcsec. If you would rather specify everything in pixels, just leave off the pixel_scale (or set it to 1.0) and then 1 pixel = 1 arcsec, so everything should work the way you expect.  Or if you want all your units to be degrees or radians or something else, then just set this pixel scale in the same units. 
-* `sky_level` = *float_value* (default = 0.0)  The background level of the image in ADU/arcsec^2
+* `sky_level` = *float_value* (default = 0.0; only one of `sky_level` and `sky_level_pixel` is allowed)  The background level of the image in ADU/arcsec^2
+* `sky_level_pixel` = *float_value* (default = 0.0; only one of `sky_level` and `sky_level_pixel` is allowed)  The background level of the image in ADU/pixel
 * `index_convention` = *str_value* (default = 'FITS')  The convention for what to call the lower left pixel of the image.  The standard FITS convention is to call this pixel (1,1).  However, this can be counter-intuitive to people used to C or python indexing.  So if `index_convention` is 'C' or 'python' or '0', then the image origin will be considered (0,0) instead.  (While unnecessary to specify explicitly since it is the default, the (1,1) convention may be called 'FITS', 'Fortran' or '1'.)
 * `random_seed` = *int_value* (default = 0)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default = 0 means to use the time as the initial seed.
-* `draw_method` = *str_value* (default = `fft`)  Valid options are:
-    * `fft`  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
-    * `phot`  Use photon shooting instead, which may be faster for low S/N objects. 
+* `draw_method` = *str_value* (default = 'fft')  Valid options are:
+    * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
+    * 'phot'  Use photon shooting instead, which may be faster for low S/N objects. 
         * `max_extra_noise` = *float_value* (default = 0.01)  If the image is sky dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
         * `n_photons` = *int_value* Specifies the total number of photons to shoot as a hard, fixed number.  If both `n_photons` and `max_extra_noise` are specified in the options, `max_extra_noise` is ignored and a warning is generated.
-* `noise` = *dict*  Specify the kind of noise you want added to the image.
-    * `type` = *str* (default = `CCDNoise`)  Valid options are:
+* `noise` = *dict* (default = None)  Specify the kind of noise you want added to the image.
+    * `type` = *str* (default = 'CCDNoise')  Valid options are:
         * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).  It uses the following fields:
-            * `sigma` = *float_value* (either sigma or variance is required)  The rms of the noise in ADU.
-            * `variance` = *float_value* (either sigma or variance is required)  The variance of the noise in ADU^2.
+            * `sigma` = *float_value* (either `sigma` or `variance` is required)  The rms of the noise in ADU.
+            * `variance` = *float_value* (either `sigma` or `variance` is required)  The variance of the noise in ADU^2.
         * 'Poisson' adds Poisson noise for the flux value in each pixel, with an optional sky background level and an optional readout gain.  It uses the following fields:
-            * `sky_level` = *float_value* (default = `image.sky_level` if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and `image.sky_level` are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be `image.sky_level`.
+            * `sky_level` = *float_value* (default = `image.sky_level` if provided, otherwise either `sky_level` or `sky_level_pixel` is required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and `image.sky_level` are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be `image.sky_level`.
+            * `sky_level_pixel` = *float_value* (default = `image.sky_level_pixel` if provided, otherwise either `sky_level` or `sky_level_pixel` is required)  The sky level level in ADU/pixel to use for the noise.
             * `gain` = *float_value* (default = 1.0)  The CCD gain in e-/ADU.
         * 'CCDNoise' is usually what you want, so it is the default.  It includes both Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.  It uses the following fields:
-            * `sky_level` = *float_value* (default = `image.sky_level` if provided, otherwise required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and `image.sky_level` are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be `image.sky_level`.
+            * `sky_level` = *float_value* (default = `image.sky_level` if provided, otherwise either `sky_level` or `sky_level_pixel` is required)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and `image.sky_level` are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be `image.sky_level`.
+            * `sky_level_pixel` = *float_value* (default = `image.sky_level_pixel` if provided, otherwise either `sky_level` or `sky_level_pixel` is required)  The sky level level in ADU/pixel to use for the noise.
             * `gain` = *float_value* (default = 1.0)  The CCD gain in e-/ADU.
             * `read_noise` = *float_value* (default = 0.0)  The CCD read noise in ADU.
         * 'COSMOS' provides spatially correlated noise of the sort found in the F814W HST COSMOS science images described by Leauthaud et al (2007).  The point variance (given by the zero distance correlation function value) may be normalized by the user as required, as well as the dimensions of the correlation function.  It uses the following fields:
@@ -262,7 +266,7 @@ Valid `image` fields are:
 
 * `wmult` = *float_value* (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using `wmult > 1`.
 
-* `wcs` = *dict*  Specify a WCS shear to apply to the image.
+* `wcs` = *dict* (default = None)  Specify a WCS shear to apply to the image.
     * `type` = *str* (default = `Shear`)
         * 'Shear' is the currently the only valid type.  And since it is the default, you do not need to specify `type` for wcs.  However, this leaves open the possibility of adding other, more sophisticated WCS schemes someday.
             * `shear` = *shear_value* (required)  The shear to apply.
@@ -273,33 +277,47 @@ Valid `image` fields are:
 The `input` field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
 Valid `input` fields are:
-* `catalog` defines an input catalog that has values for each object.
+* `catalog` defines an input catalog that has values for each object.  Connected with `type = Catalog` values described below.
     * `file_name` = *str_value* (required)  Filename of the input catalog.
     * `dir` = *str_value* (default = '.')  Directory catalog is in.
-    * `file_type` = *str_value* (default = automatically determined from file_name) Valid options are:
-        * `ASCII` Read from an ASCII file.  This uses the following additional field:
+    * `file_type` = *str_value* (default = automatically determined from extension of file_name) Valid options are:
+        * 'ascii' Read from an ASCII file.  This uses the following additional field:
             * `comments` = *str_value* (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
-        * `FITS` Read from a FITS binary table.  This uses the following additional field:
+        * 'fits' Read from a FITS binary table.  This uses the following additional field:
             * `hdu` = *int_value* (default = 1) Which hdu to use within the FITS file.
-* `real_catalog` defines a catalog of real galaxy images.
-    * `image_dir` = *str_value* (required)  Directory containing the real galaxy images.
+* `dict` defines an input dictionary, such as a YAML or JSON file.  Connected with `type = Dict` values described below.
+    * `file_name` = *str_value* (required)  Name of the dictionary file.
+    * `dir` = *str_value* (default = '.')  Directory file is in.
+    * `file_type` = *str_value* (default = automatically determined from extension of file_name) Valid options are:
+        * 'yaml' Read from a YAML file.  
+        * 'json' Read from a JSON file.
+        * 'pickle' Read from a python pickle file.
+    * `key_split` = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If `key_split = '.'` (the default) then `key = galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
+* `fits_header` lets you read from the header section of a FITS file.  Connected with `type = FitsHeader` values described below.
+    * `file_name` = *str_value* (required)  Name of the FITS file.
+    * `dir` = *str_value* (default = '.')  Directory the file is in.
+* `real_catalog` defines a catalog of real galaxy images.  Connected with `type = RealGalaxy` profiles described above.
     * `file_name` = *str_value* (required)  Filename of the input catalog.
-    * `dir` = *str_value* (default = `image_dir`)  Directory catalog is in.
+    * `dir` = *str_value* (default = `.`)  Directory catalog is in.
+    * `image_dir` = *str_value* (default = `dir`)  Directory containing the real galaxy images.
+    * `noise_dir` = *str_value* (default = `dir`)  Directory containing the noise files.
     * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.
-* `nfw_halo` defines an NFW halo to use for any NFWHaloShear or NFWHaloMag values.
+* `nfw_halo` defines an NFW halo.  Connected with `type = NFWHaloShear` and `type = NFWHaloMagnification` values described below.
     * `mass` = *float_value* (required)  The mass of the halo in units of (Msolar / h).
     * `conc` = *float_value* (required)  The concentration parameter, defined as the virial radius / scale radius.
     * `redshift` = *float_value* (required)  The redshift of the halo.
     * `halo_pos` = *pos_value* (default = 0,0)  The position of the halo in sky coordinates relative to the center of the image.
     * `omega_m` = *float_value* (default = 1-`omega_lam`)  
     * `omega_lam` = *float_value* (default = 1-`omega_m` or 0.7 if neither is specified)
-* `power_spectrum` defines a power spectrum to use for any PowerSpectrumShear values.
+* `power_spectrum` defines a lensing power spectrum.  Connected with `type = PowerSpectrumShear` and `type = PowerSpectrumMagnification` values described below.
     * `e_power_function` = *str_value* (at least one of `e_power_function` and `b_power_function` is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k`2'.  Alternatively, it may be a file name from which a tabulated power specrum is read in.
     * `b_power_function` = *str_value* (at least one of `e_power_function` and `b_power_function` is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k`2'. Alternatively, it may be a file name from which a tabulated power specrum is read in.
-    * `delta2` = *bool_value* (default = false)  Whether the function is really Delta^2(k) = k^2 P(k)/2pi rather than P(k).
+    * `delta2` = *bool_value* (default = False)  Whether the function is really Delta^2(k) = k^2 P(k)/2pi rather than P(k).
     * `units` = *str_value*  (default = 'arcsec')  The appropriate units for k^-1.  The default is to use our canonical units, arcsec, for all position variables.  However, power spectra are often more appropriately defined in terms of radians, so that can be specified here to let GalSim handle the units conversion.  Other choices are arcmin or degrees.
     * `grid_spacing` = *float_value*  (required for 'Scattered' image type, automatic for 'Tiled')  The distance between grid points on which the power spectrum shears are instantiated.  
     * `interpolant` = *str_value* (default = 'Linear')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
+
+Another feature of the `input` fields is that they may optionally be lists.  So you can have multiple input catalogs for instance; one for object parameters and one for overall image parameters perhaps.  When using them, you would specify which item in the list to use with `num`.
 
 ### <a id="output"></a> output
 
@@ -338,10 +356,18 @@ Options are:
 * A normal float value (e.g. 1.8)
 * Anything that python can convert into a float (e.g. '1.8')
 * A dict with:
-    * `type` = *str* (required). Valid options are:
-        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
+    * `type` = *str* (required)  Valid options are:
+        * 'Catalog'  Read the value from an input catalog. This requires that `input.catalog` be specified.
             * `col` = *int_value* for ASCII catalog or *str_value* for FITS catalog (required)
             * `index` = *int_value* (default = 'Sequence' from 0 to `input_cat.nobjects`-1)
+            * `num` = *int_value* (default = 0)  If `input.catalog` is a list, this indicates which number catalog to use.
+        * 'Dict'  Read the value from an input dictionary. This requires that `input.dict` be specified.
+            * `key` = *str_value* (required)  For specifying keys below the first level of the dictionary, the `key` string is split using the `input.dict.key_split` value (default = '.') into multiple keys.  e.g. if `key = galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * `num` = *int_value* (default = 0)  If `input.dict` is a list, this indicates which number dictionary to use.
+        * 'FitsHeader'  Read the value from an input FITS header. This requires that `input.fits_header` be specified.
+            * `key` = *str_value* (required)
+            * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
+        * 'Random'  Generate random values uniformly distributed within a range. This uses the following fields:
         * 'Random'  Generate random values uniformly distributed within a range. This uses the following fields:
             * `min` = *float_value* (required)
             * `max` = *float_value* (required)
@@ -356,9 +382,13 @@ Options are:
             * `x_max` = *float_value* (required unless `function` is a file name) The maximum value of x to use for the distribution.  (If `function` is a file name, the maximum value read in is taken as `x_max`.)
             * `npoints` = *int_value* (default = 256) How many points to use for the cumulative probability distribution (CDF), which is used to map from a uniform deviate to the given distribution.  More points will be more accurate, but slower.
             * `interpolant` = *str_value* (default = 'Linear')  What to use for interpolating between tabulated points in the CDF.  Options are 'Nearest', 'Linear', 'Cubic' or 'Quintic'.  (Technically, 'Sinc' and 'LanczosN' are also possible, but they do not make sense here.)
-        * 'NFWHaloMag'  Calculate a magnification from an NFW Halo mass.  This requires that `input.nfw_halo` be specified.
+        * 'PowerSpectrumMagnification'  Calculate a magnification from a given power spectrum.  This requires that `input.power_spectrum` be specified.
+            * `max_mu` = *float_value* (default = 5)  The maximum magnification to allow.  If the power spectrum returns a mu value greater than this or less than 0, then use `max_mu` instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
+            * `num` = *int_value* (default = 0)  If `input.power_spectrum` is a list, this indicates which number power spectrum to use.
+        * 'NFWHaloMagnification'  Calculate a magnification from an NFW Halo mass.  This requires that `input.nfw_halo` be specified.
             * `gal.redshift` = *float_value* (required)  Special: The `redshift` item must be in the `gal` field, not `magnification`.
-            * `max_scale` = *float_value* (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this squared (since mu is for area, rather than linear scale) or less than 0, then use max_scale instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
+            * `max_mu` = *float_value* (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this or less than 0, then use `max_mu` instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
+            * `num` = *int_value* (default = 0)  If `input.nfw_halo` is a list, this indicates which number halo to use.
         * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *float_value* (default = 0)
             * `step` = *float_value* (default = 1) The step size between items.
@@ -368,6 +398,8 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *float_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  This is especially useful if you need to use a value for some other calculation, but the value is a random variate, so you cannot just reproduce the value.  You need the actual value returned by the random number generator.
+            * `key` = *str_value* (required)  The key name of the item to use.  The nested layers in the dictionary should be separated by '.' characters.  e.g. To access the current half-light radius of the galaxy, use 'gal.half_light_radius'.  For list items, use the number in the list as a key (using the normal python 0-based counting convention).  e.g. for the half-light radius of the third item in a galaxy `List` type, use `gal.items.2.half_light_radius`.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="int"></a> int_value
@@ -376,10 +408,17 @@ Options are:
 * A normal int value (e.g. 8)
 * Anything that python can convert into an int (e.g. 8.0, '8')  Note: float values will silently drop any fractional part, so 8.7 will become 8.
 * A dict with:
-    * `type` = *str* (required). Valid options are:
-        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
+    * `type` = *str* (required)  Valid options are:
+        * 'Catalog'  Read the value from an input catalog. This requires that `input.catalog` be specified.
             * `col` = *int_value* for ASCII catalog or *str_value* for FITS catalog (required)
             * `index` = *int_value* (default = 'Sequence' from 0 to `input_cat.nobjects`-1)
+            * `num` = *int_value* (default = 0)  If `input.catalog` is a list, this indicates which number catalog to use.
+        * 'Dict'  Read the value from an input dictionary. This requires that `input.dict` be specified.
+            * `key` = *str_value* (required)  For specifying keys below the first level of the dictionary, the `key` string is split using the `input.dict.key_split` value (default = '.') into multiple keys.  e.g. if `key = galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * `num` = *int_value* (default = 0)  If `input.dict` is a list, this indicates which number dictionary to use.
+        * 'FitsHeader'  Read the value from an input FITS header. This requires that `input.fits_header` be specified.
+            * `key` = *str_value* (required)
+            * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
             * `min` = *int_value* (required)
             * `max` = *int_value* (required)  Note: the range includes both `min` and `max`.
@@ -392,6 +431,8 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *int_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="bool"></a> bool_value
@@ -401,10 +442,17 @@ Options are:
 * Anything that python can convert into a bool (e.g. 1, 0.0)
 * Some reasonable (case-insensitive) strings: 'true'/'false', 'yes'/'no', '1'/'0'
 * A dict with:
-    * `type` = *str* (required). Valid options are:
-        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
+    * `type` = *str* (required)  Valid options are:
+        * 'Catalog'  Read the value from an input catalog. This requires that `input.catalog` be specified.
             * `col` = *int_value* for ASCII catalog or *str_value* for FITS catalog (required)
             * `index` = *int_value* (default = 'Sequence' from 0 to `input_cat.nobjects`-1)
+            * `num` = *int_value* (default = 0)  If `input.catalog` is a list, this indicates which number catalog to use.
+        * 'Dict'  Read the value from an input dictionary. This requires that `input.dict` be specified.
+            * `key` = *str_value* (required)  For specifying keys below the first level of the dictionary, the `key` string is split using the `input.dict.key_split` value (default = '.') into multiple keys.  e.g. if `key = galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * `num` = *int_value* (default = 0)  If `input.dict` is a list, this indicates which number dictionary to use.
+        * 'FitsHeader'  Read the value from an input FITS header. This requires that `input.fits_header` be specified.
+            * `key` = *str_value* (required)
+            * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value. 
         * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *bool_value* (default = 0)  For bool, the only two values in the sequence are 0 and 1, so step and last are not needed.
@@ -412,6 +460,8 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *bool_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="str"></a> str_value
@@ -419,10 +469,17 @@ Options are:
 Options are:
 * A normal str value (e.g. 'out.fits')
 * A dict with:
-    * `type` = *str* (required). Valid options are:
-        * 'InputCatalog'  Read the value from an input catalog. This uses the following fields:
+    * `type` = *str* (required)  Valid options are:
+        * 'Catalog'  Read the value from an input catalog. This requires that `input.catalog` be specified.
             * `col` = *int_value* for ASCII catalog or *str_value* for FITS catalog (required)
             * `index` = *int_value* (default = 'Sequence' from 0 to `input_cat.nobjects`-1)
+            * `num` = *int_value* (default = 0)  If `input.catalog` is a list, this indicates which number catalog to use.
+        * 'Dict'  Read the value from an input dictionary. This requires that `input.dict` be specified.
+            * `key` = *str_value* (required)  For specifying keys below the first level of the dictionary, the `key` string is split using the `input.dict.key_split` value (default = '.') into multiple keys.  e.g. if `key = galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * `num` = *int_value* (default = 0)  If `input.dict` is a list, this indicates which number dictionary to use.
+        * 'FitsHeader'  Read the value from an input FITS header. This requires that `input.fits_header` be specified.
+            * `key` = *str_value* (required)
+            * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'NumberedFile'  Build a string that includes a number portion: rootNNNNext.  e.g. file0001.fits, file0002.fits, etc.
             * `root` = *str_value* (required)  The part of the string that comes before the number.
             * `num` = *int_value* (default = 'Sequence' starting with 0)  The number to use in the string.
@@ -434,6 +491,8 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *str_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="angle"></a> angle_value
@@ -441,7 +500,7 @@ Options are:
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
 * A dict with:
-    * `type` = *str* (required). Valid options are:
+    * `type` = *str* (required)  Valid options are:
         * 'Radians' or 'Rad'  Use a *float_value* as an angle in radians. This uses the following field: 
             * `theta` = *float_value* (required)
         * 'Degrees' or 'Deg'  Use a *float_value* as an angle in degrees. This uses the following field:
@@ -450,13 +509,15 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *angle_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="shear"></a> shear_value
 
 Options are:
 * A dict with:
-    * `type` = *str* (required). Valid options are:
+    * `type` = *str* (required)  Valid options are:
         * 'E1E2' Specify as a distortion in cartesian coordinates. This uses the following fields:
             * `e1` = *float_value* (required)
             * `e2` = *float_value* (required)
@@ -479,11 +540,15 @@ Options are:
             * `q` = *float_value* (required)
             * `beta` = *angle_value* (required)
         * 'PowerSpectrumShear'  Calculate a shear from a given power spectrum.  This requires that `input.power_spectrum` be specified.
+            * `num` = *int_value* (default = 0)  If `input.power_spectrum` is a list, this indicates which number power spectrum to use.
         * 'NFWHaloShear'  Calculate a shear from an NFW Halo mass.  This requires that `input.nfw_halo` be specified.
             * `gal.redshift` = *float_value* (required)  Special: The `redshift` item must be in the `gal` field, not `shear`.
+            * `num` = *int_value* (default = 0)  If `input.nfw_halo` is a list, this indicates which number halo to use.
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = `list` (required)  A list of *shear_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ### <a id="pos"></a> pos_value
@@ -491,7 +556,7 @@ Options are:
 Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
 * A dict with:
-    * `type` = *str* (required). Valid options are:
+    * `type` = *str* (required)  Valid options are:
         * 'XY' Specify x and y separately. This uses the following fields:
             * `x` = *float_value* (required)
             * `y` = *float_value* (required)
@@ -505,6 +570,8 @@ Options are:
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *pos_value* items.
             * `index` = *int_value* (default = 'Sequence' from 0 to len(items)-1)
+        * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.
+            * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
 ## <a id="eval"></a> The 'Eval' type
@@ -538,18 +605,21 @@ Variables that GalSim will provide for you to use:
 * `rng` = the random number generator being used for this object.
     * A `galsim.BaseDeviate` instance
     * You can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
-* `catalog` = the current input catalog
+* `catalog` = the current input catalog(s).
     * Only available if input has a `catalog` field.
-    * a `galsim.InputCatalog` instance
-* `real_catalog` = the current real galaxy catalog
+    * a list of `galsim.Catalog` instances
+* `dict` = the current input dictionary(ies).
+    * Only available if input has a `dict` field.
+    * a list of `galsim.Dict` instances
+* `real_catalog` = the current real galaxy catalog(s).
     * Only available if input has a `real_catalog` field.
-    * a `galsim.RealGalaxyCatalog` instance
-* `nfw_halo` = the current NFW halo object.
+    * a list of `galsim.RealGalaxyCatalog` instances
+* `nfw_halo` = the current NFW halo object(s).
     * Only available if input has an `nfw_halo` field.
-    * A `galsim.NFWHalo` instance
-* `power_spectrum` = the current power spectrum realization.
+    * A list of `galsim.NFWHalo` instances
+* `power_spectrum` = the current power spectrum realization(s).
     * Only available if input has an `power_spectrum` field.
-    * A `galsim.PowerSpectrum` instance
+    * A list of `galsim.PowerSpectrum` instances
     * The gridded version of `getShear` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
