@@ -645,11 +645,11 @@ flux :
 The `f` at the start of `fnormal` indicates that the variable `normal` should be 
 evaluated as a *float_value*.  In this case using `type` = 'RandomGaussian'.  
 
-Another example appears in demo10.yaml.  There, we define the ellipticity as:
+Another example appears in demo10.yaml.  There, we define the magnitude of the ellipticity as:
 ```yaml
-ellip :
+e:
     type : Eval
-    fr : { type : Eval , str : '(pos.x**2 + pos.y**2)**0.5' }
+    fr : { type : Eval , str : '(sky_pos.x**2 + sky_pos.y**2)**0.5' }
     str : '0.4 * (r/100)**1.5'
 ```
 So this declares a float variable `r` that evaluates as the radial distance from the center.  Then the ellipticity is defined in terms of `r` directly rather than via `pos`.
@@ -665,7 +665,7 @@ Initial letters of user-defined variables for 'Eval':
 
 Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called `eval_variables`.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
 
-This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an '&' before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo9.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
+This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an `&` before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo9.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
 
 It can be convenient to combine the YAML naming scheme with our `eval_variables` setup in the following way:
 ```yaml
@@ -688,17 +688,8 @@ shift :
     theta : { type : Random }
 ```
 
-
-There are some obvious extensions to the 'Eval' functionality such as the ability to access the value
-of other fields that have already been calculated.  E.g. if you want to calculate the 
-resolution differently from how we calculate it, it would be nice to have access to the 
-current psf size parameter when building the galaxy.  If you have a particular use case
-that you think would benefit from expanding the functionality of 'Eval', let us know.
-It is always easier to design new functionality when there is a concrete use case to 
-focus the effort.
-
 ## <a id="todo"></a> TODO list:
-There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.
+There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.  Or comment on an existing issue if there is one that already deals with the topic of your feature request.
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.  (Issue #301)
 
