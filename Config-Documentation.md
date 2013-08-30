@@ -277,7 +277,7 @@ Valid `image` fields are:
 The `input` field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
 Valid `input` fields are:
-* `catalog` defines an input catalog that has values for each object.  Connected with `type = Catalog` values described below.  This uses the following fields:
+* `catalog` defines an input catalog that has values for each object.  Connected with `Catalog` value type described below.  This uses the following fields:
     * `file_name` = *str_value* (required)  Filename of the input catalog.
     * `dir` = *str_value* (default = '.')  Directory catalog is in.
     * `file_type` = *str_value* (default = automatically determined from extension of `file_name`) Valid options are:
@@ -285,7 +285,7 @@ Valid `input` fields are:
             * `comments` = *str_value* (default = '#') The character used to indicate the start of a comment in an ASCII catalog.
         * 'fits' Read from a FITS binary table.  This uses the following field:
             * `hdu` = *int_value* (default = 1) Which hdu to use within the FITS file.
-* `dict` defines an input dictionary, such as a YAML or JSON file.  Connected with `type = Dict` values described below.  This uses the following fields:
+* `dict` defines an input dictionary, such as a YAML or JSON file.  Connected with `Dict` value type described below.  This uses the following fields:
     * `file_name` = *str_value* (required)  Name of the dictionary file.
     * `dir` = *str_value* (default = '.')  Directory file is in.
     * `file_type` = *str_value* (default = automatically determined from extension of `file_name`) Valid options are:
@@ -293,23 +293,23 @@ Valid `input` fields are:
         * 'json' Read from a JSON file.
         * 'pickle' Read from a python pickle file.
     * `key_split` = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If `key_split = '.'` (the default) then `key = galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
-* `fits_header` lets you read from the header section of a FITS file.  Connected with `type = FitsHeader` values described below.  This uses the following fields:
+* `fits_header` lets you read from the header section of a FITS file.  Connected with `FitsHeader` value type described below.  This uses the following fields:
     * `file_name` = *str_value* (required)  Name of the FITS file.
     * `dir` = *str_value* (default = '.')  Directory the file is in.
-* `real_catalog` defines a catalog of real galaxy images.  Connected with `type = RealGalaxy` profiles described above.  This uses the following fields:
+* `real_catalog` defines a catalog of real galaxy images.  Connected with `RealGalaxy` profile described above.  This uses the following fields:
     * `file_name` = *str_value* (required)  Filename of the input catalog.
     * `dir` = *str_value* (default = `.`)  Directory catalog is in.
     * `image_dir` = *str_value* (default = `dir`)  Directory containing the real galaxy images.
     * `noise_dir` = *str_value* (default = `dir`)  Directory containing the noise files.
     * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.
-* `nfw_halo` defines an NFW halo.  Connected with `type = NFWHaloShear` and `type = NFWHaloMagnification` values described below.  This uses the following fields:
+* `nfw_halo` defines an NFW halo.  Connected with `NFWHaloShear` and `NFWHaloMagnification` value types described below.  This uses the following fields:
     * `mass` = *float_value* (required)  The mass of the halo in units of (Msolar / h).
     * `conc` = *float_value* (required)  The concentration parameter, defined as the virial radius / scale radius.
     * `redshift` = *float_value* (required)  The redshift of the halo.
     * `halo_pos` = *pos_value* (default = 0,0)  The position of the halo in sky coordinates relative to the center of the image.
     * `omega_m` = *float_value* (default = 1-`omega_lam`)  
     * `omega_lam` = *float_value* (default = 1-`omega_m` or 0.7 if neither is specified)
-* `power_spectrum` defines a lensing power spectrum.  Connected with `type = PowerSpectrumShear` and `type = PowerSpectrumMagnification` values described below.  This uses the following fields:
+* `power_spectrum` defines a lensing power spectrum.  Connected with `PowerSpectrumShear` and `PowerSpectrumMagnification` value types described below.  This uses the following fields:
     * `e_power_function` = *str_value* (at least one of `e_power_function` and `b_power_function` is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k`2'.  Alternatively, it may be a file name from which a tabulated power specrum is read in.
     * `b_power_function` = *str_value* (at least one of `e_power_function` and `b_power_function` is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k`2'. Alternatively, it may be a file name from which a tabulated power specrum is read in.
     * `delta2` = *bool_value* (default = False)  Whether the function is really Delta^2(k) = k^2 P(k)/2pi rather than P(k).
