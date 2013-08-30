@@ -145,7 +145,7 @@ Valid `gal` fields are:
         * `trunc` = *float_value* (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
         * `flux_untruncated` = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when `trunc` > 0; ignored otherwise.
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that `input.real_catalog` be specified and uses the following fields:
-        * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1; only one of `id` or `index` may be specified)  Which item in the catalog to use. Special: If index is either a Sequence or Random and last or max (respectively) is not specified, then it is automatically set to real_catalog.nobjects-1. (Even more special: If index is a Sequence with step < 0 and first is not specified, then first is set to this and last is set to 0.)
+        * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1; only one of `id` or `index` may be specified)  Which item in the catalog to use. Special: If `index` is either a 'Sequence' or 'Random' and `last` or `max` (respectively) is not specified, then it is automatically set to `real_catalog.nobjects-1`. (Even more special: If `index` is a 'Sequence' with `step` < 0 and `first` is not specified, then `first` is set to this and `last` is set to 0.)
         * `id` = *str_value* (only one of `id` or `index` may be specified)  The ID in the catalog of the object to use.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
         * `k_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers in Fourier space, for convolution.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.  See docstring for this class for caveats about changing this parameter.
@@ -376,7 +376,7 @@ Options are:
             * `min` = *float_value* (default = None)
             * `max` = *float_value* (default = None)
         * 'RandomDistribution'  Generate random values from a given probability distribution.  This uses the following fields:
-            * `function` = *str_value* (required) A string describing the function of x to use for the probability distribution.  e.g. 'x`-3'.  Alternatively, it may be a file name from which a tabulated function (with columns of x, p(x)) is read in.
+            * `function` = *str_value* (required) A string describing the function of x to use for the probability distribution.  e.g. 'x**2.3'.  Alternatively, it may be a file name from which a tabulated function (with columns of x, p(x)) is read in.
             * `x_min` = *float_value* (required unless `function` is a file name) The minimum value of x to use for the distribution.  (If `function` is a file name, the minimum value read in is taken as `x_min`.)
             * `x_max` = *float_value* (required unless `function` is a file name) The maximum value of x to use for the distribution.  (If `function` is a file name, the maximum value read in is taken as `x_max`.)
             * `npoints` = *int_value* (default = 256) How many points to use for the cumulative probability distribution (CDF), which is used to map from a uniform deviate to the given distribution.  More points will be more accurate, but slower.
@@ -392,7 +392,7 @@ Options are:
             * `first` = *float_value* (default = 0)
             * `step` = *float_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
-            * `last` = *float_value* (default = None; at most one of `last` and `nitems` is allowed)  Note: if last is provided, once a value passes last, the sequence will repeat starting with first again.
+            * `last` = *float_value* (default = None; at most one of `last` and `nitems` is allowed)  Note: if `last` is provided, once a value passes `last`, the sequence will repeat starting with `first` again.
             * `nitems` = *int_value* (default = None; at most one of `last` and `nitems` is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *float_value* items.
@@ -425,7 +425,7 @@ Options are:
             * `first` = *int_value* (default = 0)
             * `step` = *int_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
-            * `last` = *int_value* (default = None; at most one of `last` and `nitems` is allowed)  Note: if last is provided, the sequence includes last (assuming the step value lets it be included). After this value, the sequence will repeat starting with first again.
+            * `last` = *int_value* (default = None; at most one of `last` and `nitems` is allowed)  Note: if `last` is provided, the sequence includes `last` (assuming the `step` value lets it be included). After this value, the sequence will repeat starting with `first` again.
             * `nitems` = *int_value* (default = None; at most one of `last` and `nitems` is allowed)  The number of items in the sequence.
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *int_value* items.
@@ -454,7 +454,7 @@ Options are:
             * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value. 
         * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
-            * `first` = *bool_value* (default = 0)  For bool, the only two values in the sequence are 0 and 1, so step and last are not needed.
+            * `first` = *bool_value* (default = 0)  For bool, the only two values in the sequence are 0 and 1, so `step` and `last` are not needed.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list. This uses the following fields:
             * `items` = *list* (required)  A list of *bool_value* items.
@@ -591,7 +591,7 @@ The 'Eval' type gets even more powerful when you use variables.  The file demo10
 examples that use the `pos` variable, the position of the galaxy relative to the center of the 
 image, which GalSim will make available for you for any 
 'Tiled' or 'Scattered' image.  The PSF `fwhm` is given as 
-`'0.9 + 0.5 * (pos.x**2 + pos.y**2) / 100**2'`, which calculates the PSF size as a function of
+`'0.9 + 0.5 * (sky_pos.x**2 + sky_pos.y**2) / 100**2'`, which calculates the PSF size as a function of
 position on the image.
 
 Variables that GalSim will provide for you to use:
@@ -664,7 +664,7 @@ Initial letters of user-defined variables for 'Eval':
 
 Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called `eval_variables`.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
 
-This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an `&` before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo9.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
+This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an `&` before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo10.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
 
 It can be convenient to combine the YAML naming scheme with our `eval_variables` setup in the following way:
 ```yaml
