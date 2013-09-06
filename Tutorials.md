@@ -4,6 +4,6 @@ To learn how to use GalSim in python, you should read through the files demo*.py
 
 To learn how to use GalSim using config files (probably the easier path for those who don't know python, but useful even for pythonistas), you should read through the files demo*.yaml.  Each yaml configuration file does the same thing as the corresponding .py script.  So once you understand the .yaml file, you can see how the same thing can be done in python by looking at the corresponding .py file (or vice versa).
 
-The executable that will parse the yaml file is bin/galsim_yaml.  Doing scons install will install this executable in /usr/local/bin or $PREFIX/bin (if you specify a different PREFIX).  So you should just be able to type `galsim_yaml demo1.yaml` in the examples directory to use this file (assuming $PREFIX/bin is in your path).
+The executable that will parse the yaml file is bin/galsim.  Doing scons install will install this executable in /usr/local/bin or $PREFIX/bin (if you specify a different PREFIX).  So you should just be able to type `galsim demo1.yaml` in the examples directory to use this file (assuming $PREFIX/bin is in your path).
 
-If you don't have PyYAML installed on your system, you can use the JSON config format instead.  The examples/json directory has demo*.json files that do the same thing as the corresponding .yaml files.  The executable to parse these is bin/galsim_json.
+If you don't have PyYAML installed on your system, you can use the JSON config format instead.  The examples/json directory has demo*.json files that do the same thing as the corresponding .yaml files.  The executable to parse these is the same.  It automatically determines the format according to the file extension.
