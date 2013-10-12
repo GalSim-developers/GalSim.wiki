@@ -144,7 +144,7 @@ Valid `gal` fields are:
         * `scale_radius` = *float_value* (exactly one of `half_light_radius` or `scale_radius` is required)
         * `trunc` = *float_value* (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
         * `flux_untruncated` = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when `trunc` > 0; ignored otherwise.
-    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that `input.real_catalog` be specified and uses the following fields:
+    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image, deconvolved by the original PSF.  Note that the deconvolution implies that this cannot be draw with photon shooting (`image.draw_method = 'phot'`). This requires that `input.real_catalog` be specified and uses the following fields:
         * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1; only one of `id` or `index` may be specified)  Which item in the catalog to use. Special: If `index` is either a 'Sequence' or 'Random' and `last` or `max` (respectively) is not specified, then it is automatically set to `real_catalog.nobjects-1`. (Even more special: If `index` is a 'Sequence' with `step` < 0 and `first` is not specified, then `first` is set to this and `last` is set to 0.)
         * `id` = *str_value* (only one of `id` or `index` may be specified)  The ID in the catalog of the object to use.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
@@ -154,6 +154,7 @@ Valid `gal` fields are:
         * `whiten` = *bool_value* (default = False) Whether or not a noise-whitening procedure should be done on the image after it is drawn to make the noise uncorrelated (white noise).  Note: After the whitening process, there is white Gaussian noise in the image.  We subtract this much noise from the variance of whatever is given in the `image.noise` field.  However, unless this is `type = Gaussian`, the final noise field will not precisely match what you request.  e.g. Poisson noise would have a portion of the variance be Gaussian rather than Poisson.  This probably doesn't matter in most cases, but if you are whitening, the most coherent noise profile is Gaussian, since that works seamlessly.
         * `noise_pad_size` = *float* (default = 0) If non-zero, then the original image is padded to a larger image of this size using the noise profile of the original image.  This is important if you are using `whiten=True`.  You want to make sure the image has the original noise all the way to the edge of the postage stamp.  Otherwise, the edges will have the wrong noise profile.
         * `num` = *int_value* (default = 0)  If `input.real_catalog` is a list, this indicates which number catalog to use.
+    * 'RealGalaxyOriginal'  This is the same as `RealGalaxy` except that the profile is _not_ deconvolved by the original PSF.  So this is the galaxy _as observed_ in the original image. This requires that `input.real_catalog` be specified and uses the same fields as `RealGalaxy`.  This may be more useful than the deconvolved version.  For example, unlike `RealGalaxy`, it can be drawn with photon shooting (`image.draw_method = 'phot'`).
     * 'InterpolatedImage'  A profile described simply by a provided image (given in a fits file).  This uses the following fields:
         * `image` = *str_value* (required)  The file name from which to read the image.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
@@ -185,7 +186,7 @@ Valid `gal` fields are:
 * `shear` = *shear_value* (default = None)  Shear the profile by a given shear.
 * `shift` = *pos_value* (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * `resolution` = *float_value* (default = None)  Special: if the base profile allows a `half_light_radius` parameter, and the psf is able to calculate a `half_light_radius`, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the `half_light_radius` of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
-* `signal_to_noise` = *float_value* (default = None)  You may specify a signal-to-noise value rather than a `flux`. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires draw_method = fft.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
+* `signal_to_noise` = *float_value* (default = None)  You may specify a signal-to-noise value rather than a `flux`. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires `draw_method = 'fft'`.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
 * `redshift` = *float_value* (default = None)  The redshift of the galaxy.  This is required when using `NFWHaloShear` or `NFWHaloMagnification`.
 
 Note: The modification items, `flux` through `shift`, are done in the above order. Some of these operations do not commute with each other, so the order is important. The first few, `flux`, `dilate`, `ellip`, and `rotate`, are typically used to define the intrinsic profile of the galaxy. The next two, `magnify` and `shear`, are typically used to define how the profile is modified by lensing. The last one, `shift`, is used to provide variations in the sub-pixel position of the galaxy on the image.
@@ -696,7 +697,7 @@ There are a number of features that we are planning to add that are not currentl
 
 * Add *shear_type* = 'Sum' to add two shears correctly.  (Issue #457)
 
-* Implement psf.signal_to_noise when no galaxy is present.  (Issue #459)
+* Implement `psf.signal_to_noise` when no galaxy is present.  (Issue #459)
 
-* Implement gal.signal_to_noise for draw_method=phot.  (No issue yet.)
+* Implement `gal.signal_to_noise` for `draw_method = 'phot'`.  (No issue yet.)
 
