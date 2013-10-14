@@ -348,6 +348,9 @@ Valid `output` fields are:
     * `hdu` = *int_value* (either `file_name` or `hdu` is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if `type` == 'Fits')
     * `dir` = *str_value* (default = `output.dir` if provided, else None)  (Only relevant if `file_name` is provided.)
 * `nproc` = *int_value*  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what `image.nproc` means).
+* `skip` = *bool_value* (default = False) Specify files to skip.  This would normally be an evaluated boolean rather than either True or False of course.  e.g. To only do the first file, you could use `skip : { type : Eval, str : f
+'file_num > 0' }`.  This may be easier to add during debugging than to change other parts of the config file.
+* `noclobber` = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use `nproc > 1` for a first run using multiprocessing, and then run again with `nproc = 1` and `noclobber = True` to clean up any files that failed from insufficient memory during the multiprocessing run.
 
 ## <a id="setting"></a> Setting values
 
@@ -602,6 +605,11 @@ Variables that GalSim will provide for you to use:
 * `image_pos` = the position of the object on the image in pixels.
     * Only available if image `type` is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
+* `file_num` = the number of the file currently being worked on.
+* `image_num` = the number of the image currently being worked on.
+    * If parsing a value in `input` or `output`, this may not be available, or it may be set to the last image number from the previous file (if any).
+* `obj_num` = the number of the object currently being worked on.
+    * If parsing a value in `input`, `output`, or `image`, this may not be available, or it may be set to the last object number from the previous image (if any).
 * `rng` = the random number generator being used for this object.
     * A `galsim.BaseDeviate` instance
     * You can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
