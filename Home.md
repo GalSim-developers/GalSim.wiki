@@ -12,9 +12,9 @@ Welcome to the GalSim Wiki!
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
 #### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation)
 
-##### Finally, please feel free to ask questions at [Stack Overflow](http://stackoverflow.com/).  Use the `galsim` tag, and Mike or someone else should notice and be able to answer your question.
+Finally, please feel free to ask questions at [Stack Overflow](http://stackoverflow.com/).  Use the `galsim` tag, and Mike or someone else should notice and be able to answer your question.
 
-##### Some relevant files from the repository:
+Some relevant files from the repository:
 
 * [README](https://github.com/GalSim-developers/GalSim/blob/master/README.md)
 * [INSTALL](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md)
