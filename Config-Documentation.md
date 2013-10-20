@@ -302,7 +302,7 @@ Valid `input` fields are:
     * `dir` = *str_value* (default = `.`)  Directory catalog is in.
     * `image_dir` = *str_value* (default = `dir`)  Directory containing the real galaxy images.
     * `noise_dir` = *str_value* (default = `dir`)  Directory containing the noise files.
-    * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.
+    * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start.  If `preload=True`, the bulk of the I/O time happens at the start of the processing.  If `preload=False`, there is approximately the same total I/O time (assuming you eventually use most of the image files referenced in the catalog), but it is spread over the various RealGalaxy objects that get built.
 * `nfw_halo` defines an NFW halo.  Connected with `NFWHaloShear` and `NFWHaloMagnification` value types described below.  This uses the following fields:
     * `mass` = *float_value* (required)  The mass of the halo in units of (Msolar / h).
     * `conc` = *float_value* (required)  The concentration parameter, defined as the virial radius / scale radius.
