@@ -392,7 +392,7 @@ Options are:
             * `gal.redshift` = *float_value* (required)  Special: The `redshift` item must be in the `gal` field, not `magnification`.
             * `max_mu` = *float_value* (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this or less than 0, then use `max_mu` instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
             * `num` = *int_value* (default = 0)  If `input.nfw_halo` is a list, this indicates which number halo to use.
-        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num* with the exception of `random_seed`, `, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *float_value* (default = 0)
             * `step` = *float_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
@@ -425,7 +425,7 @@ Options are:
         * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
             * `min` = *int_value* (required)
             * `max` = *int_value* (required)  Note: the range includes both `min` and `max`.
-        * 'Sequence'  Generate a sequence of values.  Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values.  Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *int_value* (default = 0)
             * `step` = *int_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
@@ -457,7 +457,7 @@ Options are:
             * `key` = *str_value* (required)
             * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value. 
-        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *bool_value* (default = 0)  For bool, the only two values in the sequence are 0 and 1, so `step` and `last` are not needed.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list. This uses the following fields:
@@ -600,11 +600,18 @@ position on the image.
 
 Variables that GalSim will provide for you to use:
 * `sky_pos` = the position of the object in sky coordinates relative to the center of the image.
-    * Only available if image `type` is 'Tiled' or 'Scattered'.
+    * Always available if image `type` is 'Tiled' or 'Scattered'.
+    * Available for `type = Fits` only if explicitly provided in the config file.
     * A `galsim.PositionD` instance
 * `image_pos` = the position of the object on the image in pixels.
     * Only available if image `type` is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
+* `image_center` = the center of the image in pixels.  This is the position on the image that corresponds to `sky_pos = (0,0)`.
+    * Only available if image `type` is 'Tiled' or 'Scattered'.
+    * A `galsim.PositionD` instance
+* `image_xsize`, `image_ysize` = the size of the image in pixels.
+* `stamp_xsize`, `stamp_ysize` = the size of the postage stamp in pixels if available.
+    * Not always available, since the postage stamp is allowed to be automatically sized based on the final object's profile.
 * `file_num` = the number of the file currently being worked on.
 * `image_num` = the number of the image currently being worked on.
     * If parsing a value in `input` or `output`, this may not be available, or it may be set to the last image number from the previous file (if any).
@@ -628,7 +635,7 @@ Variables that GalSim will provide for you to use:
 * `power_spectrum` = the current power spectrum realization(s).
     * Only available if input has an `power_spectrum` field.
     * A list of `galsim.PowerSpectrum` instances
-    * The gridded version of `getShear` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
+    * The method `buildGrid` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
 * 'math'
