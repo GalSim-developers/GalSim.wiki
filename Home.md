@@ -4,7 +4,7 @@ Welcome to the GalSim Wiki!
 
 #### [Installation Instructions](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md)
 #### [Installation FAQ](https://github.com/GalSim-developers/GalSim/wiki/Installation%20FAQ)
-#### [RealGalaxy Data Download Page](https://github.com/GalSim-developers/GalSim/wiki/RealGalaxy%20Data%20Download%20Page)
+#### [RealGalaxy Data Download Page](https://github.com/GalSim-developers/GalSim/wiki/RealGalaxy%20Data)
 
 ## GalSim Documentation and User Guides
 
