@@ -25,7 +25,7 @@
 
 The basic configuration method is to use a dictionary which can be parsed in python. Within that structure, each field can either be a value, another dictionary which is then further parsed, or occasionally a list of items (which can be either values or dictionaries). The hierarchy can go as deep as necessary. 
 
-Our example config files are all yaml files, which get read using the executable `galsim`.  This is a nice format for config files, but it is not required. Anything that can represent a dictionary will do. For example, the executable `galsim` also reads in and processes json-style config files.  (Use the flags `galsim -f yaml` or `galsim -f json` to explicitly specify which format you would like to use).
+Our example config files are all yaml files, which get read using the executable `galsim`.  This is a nice format for config files, but it is not required. Anything that can represent a dictionary will do. For example, the executable `galsim` also reads in and processes json-style config files if you prefer.
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there are a series of demo config files in the GalSim `examples` directory. See [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information. This documentation is meant to be more of a reference once you already have the basic idea of how the config files generally work.
 
@@ -144,16 +144,17 @@ Valid `gal` fields are:
         * `scale_radius` = *float_value* (exactly one of `half_light_radius` or `scale_radius` is required)
         * `trunc` = *float_value* (default = 0)  The profile can be truncated to 0 at some radius if desired. The default = 0 means no truncation.
         * `flux_untruncated` = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when `trunc` > 0; ignored otherwise.
-    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image. This requires that `input.real_catalog` be specified and uses the following fields:
+    * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image, deconvolved by the original PSF.  Note that the deconvolution implies that this cannot be draw with photon shooting (`image.draw_method = 'phot'`). This requires that `input.real_catalog` be specified and uses the following fields:
         * `index` = *int_value* (default = 'Sequence' from 0 to `real_catalog.nobjects`-1; only one of `id` or `index` may be specified)  Which item in the catalog to use. Special: If `index` is either a 'Sequence' or 'Random' and `last` or `max` (respectively) is not specified, then it is automatically set to `real_catalog.nobjects-1`. (Even more special: If `index` is a 'Sequence' with `step` < 0 and `first` is not specified, then `first` is set to this and `last` is set to 0.)
         * `id` = *str_value* (only one of `id` or `index` may be specified)  The ID in the catalog of the object to use.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
         * `k_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers in Fourier space, for convolution.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.  See docstring for this class for caveats about changing this parameter.
         * `flux` = *float_value* (default = 0) If set, this works as described below.  However, `RealGalaxy` has a different default.  If `flux` is omitted, the flux of the actual galaxy in the catalog is used.
         * `pad_factor` = *float_value* (default = 4) Amount of zero-padding to use around the image when creating the InterpolatedImage.  See docstring for this class for caveats about changing this parameter.
-        * `whiten` = *bool_value* (default = False) Whether or not a noise-whitening procedure should be done on the image after it is drawn to make the noise uncorrelated (white noise).
+        * `whiten` = *bool_value* (default = False) Whether or not a noise-whitening procedure should be done on the image after it is drawn to make the noise uncorrelated (white noise).  Note: After the whitening process, there is white Gaussian noise in the image.  We subtract this much noise from the variance of whatever is given in the `image.noise` field.  However, unless this is `type = Gaussian`, the final noise field will not precisely match what you request.  e.g. Poisson noise would have a portion of the variance be Gaussian rather than Poisson.  This probably doesn't matter in most cases, but if you are whitening, the most coherent noise profile is Gaussian, since that works seamlessly.
         * `noise_pad_size` = *float* (default = 0) If non-zero, then the original image is padded to a larger image of this size using the noise profile of the original image.  This is important if you are using `whiten=True`.  You want to make sure the image has the original noise all the way to the edge of the postage stamp.  Otherwise, the edges will have the wrong noise profile.
         * `num` = *int_value* (default = 0)  If `input.real_catalog` is a list, this indicates which number catalog to use.
+    * 'RealGalaxyOriginal'  This is the same as `RealGalaxy` except that the profile is _not_ deconvolved by the original PSF.  So this is the galaxy _as observed_ in the original image. This requires that `input.real_catalog` be specified and uses the same fields as `RealGalaxy`.  This may be more useful than the deconvolved version.  For example, unlike `RealGalaxy`, it can be drawn with photon shooting (`image.draw_method = 'phot'`).
     * 'InterpolatedImage'  A profile described simply by a provided image (given in a fits file).  This uses the following fields:
         * `image` = *str_value* (required)  The file name from which to read the image.
         * `x_interpolant` = *str_value* (default = 'Quintic')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
@@ -185,7 +186,7 @@ Valid `gal` fields are:
 * `shear` = *shear_value* (default = None)  Shear the profile by a given shear.
 * `shift` = *pos_value* (default = None)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
 * `resolution` = *float_value* (default = None)  Special: if the base profile allows a `half_light_radius` parameter, and the psf is able to calculate a `half_light_radius`, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the `half_light_radius` of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
-* `signal_to_noise` = *float_value* (default = None)  You may specify a signal-to-noise value rather than a `flux`. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires draw_method = fft.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
+* `signal_to_noise` = *float_value* (default = None)  You may specify a signal-to-noise value rather than a `flux`. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires `draw_method = 'fft'`.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
 * `redshift` = *float_value* (default = None)  The redshift of the galaxy.  This is required when using `NFWHaloShear` or `NFWHaloMagnification`.
 
 Note: The modification items, `flux` through `shift`, are done in the above order. Some of these operations do not commute with each other, so the order is important. The first few, `flux`, `dilate`, `ellip`, and `rotate`, are typically used to define the intrinsic profile of the galaxy. The next two, `magnify` and `shear`, are typically used to define how the profile is modified by lensing. The last one, `shift`, is used to provide variations in the sub-pixel position of the galaxy on the image.
@@ -301,7 +302,7 @@ Valid `input` fields are:
     * `dir` = *str_value* (default = `.`)  Directory catalog is in.
     * `image_dir` = *str_value* (default = `dir`)  Directory containing the real galaxy images.
     * `noise_dir` = *str_value* (default = `dir`)  Directory containing the noise files.
-    * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start rather than reopen the fits file each time a galaxy is requested.
+    * `preload` = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start.  If `preload=True`, the bulk of the I/O time happens at the start of the processing.  If `preload=False`, there is approximately the same total I/O time (assuming you eventually use most of the image files referenced in the catalog), but it is spread over the various RealGalaxy objects that get built.
 * `nfw_halo` defines an NFW halo.  Connected with `NFWHaloShear` and `NFWHaloMagnification` value types described below.  This uses the following fields:
     * `mass` = *float_value* (required)  The mass of the halo in units of (Msolar / h).
     * `conc` = *float_value* (required)  The concentration parameter, defined as the virial radius / scale radius.
@@ -347,6 +348,9 @@ Valid `output` fields are:
     * `hdu` = *int_value* (either `file_name` or `hdu` is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if `type` == 'Fits')
     * `dir` = *str_value* (default = `output.dir` if provided, else None)  (Only relevant if `file_name` is provided.)
 * `nproc` = *int_value*  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what `image.nproc` means).
+* `skip` = *bool_value* (default = False) Specify files to skip.  This would normally be an evaluated boolean rather than either True or False of course.  e.g. To only do the first file, you could use `skip : { type : Eval, str : f
+'file_num > 0' }`.  This may be easier to add during debugging than to change other parts of the config file.
+* `noclobber` = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use `nproc > 1` for a first run using multiprocessing, and then run again with `nproc = 1` and `noclobber = True` to clean up any files that failed from insufficient memory during the multiprocessing run.
 
 ## <a id="setting"></a> Setting values
 
@@ -388,7 +392,7 @@ Options are:
             * `gal.redshift` = *float_value* (required)  Special: The `redshift` item must be in the `gal` field, not `magnification`.
             * `max_mu` = *float_value* (default = 5)  The maximum magnification to allow.  If NFWHalo returns a mu value greater than this or less than 0, then use `max_mu` instead.  This is a sign of strong lensing, and other approximations are probably breaking down at this point anyway, so this keeps the object profile from going crazy.
             * `num` = *int_value* (default = 0)  If `input.nfw_halo` is a list, this indicates which number halo to use.
-        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num* with the exception of `random_seed`, `, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *float_value* (default = 0)
             * `step` = *float_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
@@ -421,7 +425,7 @@ Options are:
         * 'Random'  Generate a random value uniformly distributed within a range. This uses the following fields:
             * `min` = *int_value* (required)
             * `max` = *int_value* (required)  Note: the range includes both `min` and `max`.
-        * 'Sequence'  Generate a sequence of values.  Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values.  Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *int_value* (default = 0)
             * `step` = *int_value* (default = 1) The step size between items.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
@@ -453,7 +457,7 @@ Options are:
             * `key` = *str_value* (required)
             * `num` = *int_value* (default = 0)  If `input.fits_header` is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value. 
-        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` field by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
+        * 'Sequence'  Generate a sequence of values. Note: Sequence items in the `input` and `output` fields are indexed by the *file_num*, in the `image` fields that apply to the full image (i.e. not including `stamp_size`, `sky_pos`, `offset`, etc.)  by the *image_num*, and otherwise by the *obj_num*.  This uses the following fields:
             * `first` = *bool_value* (default = 0)  For bool, the only two values in the sequence are 0 and 1, so `step` and `last` are not needed.
             * `repeat` = *int_value* (default = 1) How many times to repeat the same value before moving on.
         * 'List'  Select items from a list. This uses the following fields:
@@ -596,11 +600,23 @@ position on the image.
 
 Variables that GalSim will provide for you to use:
 * `sky_pos` = the position of the object in sky coordinates relative to the center of the image.
-    * Only available if image `type` is 'Tiled' or 'Scattered'.
+    * Always available if image `type` is 'Tiled' or 'Scattered'.
+    * Available for `type = Fits` only if explicitly provided in the config file.
     * A `galsim.PositionD` instance
 * `image_pos` = the position of the object on the image in pixels.
     * Only available if image `type` is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
+* `image_center` = the center of the image in pixels.  This is the position on the image that corresponds to `sky_pos = (0,0)`.
+    * Only available if image `type` is 'Tiled' or 'Scattered'.
+    * A `galsim.PositionD` instance
+* `image_xsize`, `image_ysize` = the size of the image in pixels.
+* `stamp_xsize`, `stamp_ysize` = the size of the postage stamp in pixels if available.
+    * Not always available, since the postage stamp is allowed to be automatically sized based on the final object's profile.
+* `file_num` = the number of the file currently being worked on.
+* `image_num` = the number of the image currently being worked on.
+    * If parsing a value in `input` or `output`, this may not be available, or it may be set to the last image number from the previous file (if any).
+* `obj_num` = the number of the object currently being worked on.
+    * If parsing a value in `input`, `output`, or `image`, this may not be available, or it may be set to the last object number from the previous image (if any).
 * `rng` = the random number generator being used for this object.
     * A `galsim.BaseDeviate` instance
     * You can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
@@ -619,7 +635,7 @@ Variables that GalSim will provide for you to use:
 * `power_spectrum` = the current power spectrum realization(s).
     * Only available if input has an `power_spectrum` field.
     * A list of `galsim.PowerSpectrum` instances
-    * The gridded version of `getShear` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
+    * The method `buildGrid` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
 * 'math'
@@ -696,7 +712,7 @@ There are a number of features that we are planning to add that are not currentl
 
 * Add *shear_type* = 'Sum' to add two shears correctly.  (Issue #457)
 
-* Implement psf.signal_to_noise when no galaxy is present.  (Issue #459)
+* Implement `psf.signal_to_noise` when no galaxy is present.  (Issue #459)
 
-* Implement gal.signal_to_noise for draw_method=phot.  (No issue yet.)
+* Implement `gal.signal_to_noise` for `draw_method = 'phot'`.  (No issue yet.)
 
