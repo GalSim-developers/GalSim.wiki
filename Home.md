@@ -19,7 +19,7 @@ Some relevant files from the repository:
 * [CHANGELOG](https://github.com/GalSim-developers/GalSim/blob/master/CHANGELOG.md)
 * [HISTORY](https://github.com/GalSim-developers/GalSim/blob/master/HISTORY.md)
 
-Finally, please feel free to ask questions at [Stack Overflow](http://stackoverflow.com/).  Use the `galsim` tag, and Mike or someone else should notice and be able to answer your question.
+Finally, please feel free to ask questions at [Stack Overflow](http://stackoverflow.com/).  Use the `galsim` tag, and one of the GalSim developers should notice and be able to answer your question.
 
 ## Pages for GalSim developers
 
