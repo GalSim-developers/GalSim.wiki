@@ -21,6 +21,8 @@ Some relevant files from the repository:
 
 Finally, please feel free to ask questions at [Stack Overflow](http://stackoverflow.com/).  Use the `galsim` tag, and one of the GalSim developers should notice and be able to answer your question.
 
+#### NOTE: This isn't working yet.  We're waiting on the moderators to (hopefully) add the galsim tag for us. 
+
 ## Pages for GalSim developers
 
 #### [Developer Information](https://github.com/GalSim-developers/GalSim/wiki/Developer-Information)
