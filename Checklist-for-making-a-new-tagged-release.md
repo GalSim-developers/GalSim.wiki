@@ -3,6 +3,11 @@ Before tagging:
 * Increase the version number in base.py
 * Update README, INSTALL, wiki, Doxyfile, macports Portfiles, and quick reference regarding version number and outdated references in general
 
+Tagging:
+
+* `tag -a TAGNAME -m MESSAGE`
+* `git push --tags`
+
 After tagging:
 * Get it onto fink [for selected releases], homebrew
 * E-mail galsim-announce list about new tagged version
