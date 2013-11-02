@@ -5,8 +5,13 @@ Before tagging:
 
 Tagging:
 
-* `tag -a TAGNAME -m MESSAGE`
-* `git push --tags`
+```
+tag -a vM.m.r -m MESSAGE
+git push --tags
+git checkout -b releases/M.m
+git push -u origin releases/M.m
+```
+Where M,m are major/minor version numbers, and r is the revision.  So, the tag is something like v1.0.0, and the branch is releases/1.0.  The last two (making the new releases branch) only have to be done for the first revision, r=0.
 
 After tagging:
 * Get it onto fink [for selected releases], homebrew
