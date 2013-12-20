@@ -6,6 +6,7 @@
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
+    - [Why am I getting strange warnings about undefined symbols for this architecture when compiling GalSim and/or TMV after upgrading to Mac OSX 10.9?](#newosx)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#osupgrade)
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
@@ -93,6 +94,10 @@ even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8),
 
 ===
 ## SCons fails to build
+
+### <a id="newosx"></a>Why am I getting strange warnings about undefined symbols for this architecture when compiling GalSim and/or TMV after upgrading to Mac OSX 10.9?
+
+For more details, see [this issue](https://github.com/GalSim-developers/GalSim/issues/493).  In short, in OSX 10.9, Apple moved to clang as the default compiler, but calls it ```g++```.  So, TMV starts trying to use various things like ```OpenMP``` which is supported by ```g++``` but not clang.  To address this for now, explicitly tell scons that you are using clang when compiling TMV and GalSim, i.e., use the ```CXX=clang++``` option.
 
 ### <a id="osupgrade"></a>Why can't SCons find "TMV.h", even though I give it the correct directory as TMV_DIR?
 
