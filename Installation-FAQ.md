@@ -17,6 +17,7 @@
     - [Why is SCons using the fftw library from a different directory than the one in FFTW_DIR?](#fftw_dir)
     - [What should I do for a warning about "ld: warning: could not create compact unwind for..."?](#unwind)
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#iomanip)
+    - [What should I do about "Undefined symbols for architecture x86_64:" errors?](#stdlib)
     - [What should I do about "no newline at end of file" errors?](#newline)
 3. Runtime and testing errors
     - [What should I do if "scons tests" crashes without finishing?](#nose_crash)
@@ -314,6 +315,26 @@ You can add that flag to GalSim's compilation with:
 ```
 scons EXTRA_FLAGS=-std=c++0x
 ```
+
+---
+### <a id="stdlib"></a>What should I do about "Undefined symbols for architecture x86_64:" errors?
+
+##### Is your machine using Mac 10.9 (Mavericks)?
+
+(c.f. Issue #483) This seems to happen when two libraries (i.e. GalSim and something else like boost) are trying to use different c libraries.  With 10.9, Mac decided to have two different incompatible C standard libraries.  If a library is installed with one of them, and one tries to link it into a program or library that uses the other one, you get this not-terribly-helpful error message.  
+
+Here are some sites that discuss this issue in more detail:
+
+http://stackoverflow.com/questions/20134223/building-a-boost-python-application-on-macos-10-9-mavericks
+http://stackoverflow.com/questions/18389799/boost-python-undefined-symbols-error-even-though-the-lib-files-are-linked
+http://stackoverflow.com/questions/18139710/using-c11-in-macos-x-and-compiled-boost-libraries-conundrum
+
+The last one recommends installing boost via:
+
+    ./bootstrap.sh
+    ./b2 toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++" install
+
+which seems to work.  Eventually, we will try to automatically detect this and either give a helpful error message or add some flags to the GalSim installation to make this work seamlessly.  But we have not done so yet.
 
 ---
 ### <a id="newline"></a>What should I do about "no newline at end of file" errors?
