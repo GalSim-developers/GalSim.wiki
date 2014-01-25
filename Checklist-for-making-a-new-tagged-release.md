@@ -6,7 +6,7 @@ Before tagging:
 Tagging:
 
 ```
-tag -a vM.m.r -m MESSAGE
+git tag -a vM.m.r -m MESSAGE
 git push --tags
 git checkout -b releases/M.m
 git push -u origin releases/M.m
