@@ -328,7 +328,7 @@ scons EXTRA_FLAGS=-std=c++0x
 
 ##### Is your machine using Mac 10.9 (Mavericks)?
 
-First, you should read about the problem with `clang++` masquerading as `g++` [#newosx](here).  However, there may still be problems even after explicitly using `CXX=clang++`.  If so, keep reading...
+First, you should read about the problem with `clang++` masquerading as `g++` [here](#newosx).  However, there may still be problems even after explicitly using `CXX=clang++`.  If so, keep reading...
 
 (c.f. [Issue #493](https://github.com/GalSim-developers/GalSim/issues/493))
 This seems to happen when two libraries (i.e. GalSim and something else like boost) are trying to use different c libraries.  With 10.9, Mac decided to have two different incompatible C standard libraries.  If a library is installed with one of them, and one tries to link it into a program or library that uses the other one, you get this not-terribly-helpful error message.  
