@@ -6,7 +6,7 @@
     - [How do I get SCons to forget options I previously set?](#retain)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#fink)
 2. SCons fails to build
-    - [Why am I getting strange warnings about undefined symbols for this architecture when compiling GalSim and/or TMV after upgrading to Mac OSX 10.9?](#newosx)
+    - [What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?](#newosx)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#osupgrade)
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#tmv_link)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#module)
@@ -81,7 +81,8 @@ Yes, except for TMV installation with `port`.  Please refer to the file INSTALL.
 
 ##### After apparently successfully installing GalSim with fink, do you get a segmentation fault when doing `import galsim`?
 
-This happened with OSX 10.8, reported in Issue #348.  We didn't figure out what caused this, but the workaround was to reinstall all the fink packages from scratch.  You can do this with `fink rebuild foo`.  Probably you need to do this for all the GalSim prerequisites: python27, python27-shlibs, numpy-py27, pyfits-py27, yaml-py27, and boost1.35.python27-shlibs.  However, the user who reported issue #348 actually started over with a completely new fink installation, so we didn't confirm this solution.
+(c.f. [Issues #348](https://github.com/GalSim-developers/GalSim/issues/348))
+This happened with OSX 10.8.  We didn't figure out what caused this, but the workaround was to reinstall all the fink packages from scratch.  You can do this with `fink rebuild foo`.  Probably you need to do this for all the GalSim prerequisites: python27, python27-shlibs, numpy-py27, pyfits-py27, yaml-py27, and boost1.35.python27-shlibs.  However, the user who reported issue #348 actually started over with a completely new fink installation, so we didn't confirm this solution.
 
 ##### Are you having trouble with an xcode dependency?
 
@@ -96,9 +97,11 @@ even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8),
 ===
 ## SCons fails to build
 
-### <a id="newosx"></a>Why am I getting strange warnings about undefined symbols for this architecture when compiling GalSim and/or TMV after upgrading to Mac OSX 10.9?
 
-For more details, see [this issue](https://github.com/GalSim-developers/GalSim/issues/493).  In short, in OSX 10.9, Apple moved to clang as the default compiler, but calls it ```g++```.  So, TMV starts trying to use various things like ```OpenMP``` which is supported by ```g++``` but not clang.  To address this for now, explicitly tell scons that you are using clang when compiling TMV and GalSim, i.e., use the ```CXX=clang++``` option.
+### <a id="newosx"></a>What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?
+
+(c.f. [Issues #493](https://github.com/GalSim-developers/GalSim/issues/493))
+In short, in OSX 10.9, Apple moved to `clang++` as the default compiler, but calls it `g++`.  So, TMV starts trying to use OpenMP which is supported by `g++` but not `clang++`.  To address this for now, explicitly tell scons that you are using `clang++` when compiling TMV and GalSim, i.e., use the `CXX=clang++` option.
 
 ### <a id="osupgrade"></a>Why can't SCons find "TMV.h", even though I give it the correct directory as TMV_DIR?
 
@@ -124,7 +127,8 @@ Note: You probably need to rebuild TMV as well using the same fix.
 
 ##### If you look in the config.log file, are you linker warnings about the architecture being wrong?
 
-Issue #203 is an example of this.  Some of the lines in the config.log file were:
+(c.f. [Issues #203](https://github.com/GalSim-developers/GalSim/issues/203))
+Some of the lines in the config.log file reported in issue #203 were:
 ```
 ld: warning: in /sw/lib/libtmv_symband.dylib, file was built for i386 which is not the architecture 
 being linked (x86_64)
@@ -142,7 +146,8 @@ If you are seeing this kind of error and you're not using fink, you just need to
 
 ##### Does TMV use MKL, and your compiler is g++?
 
-Issue #314 is an example of this.  The TMV library has been built linking to the Intel Math Kernel Library (MKL) optimised implementations of the Basic Linear Algebra Subprograms (BLAS).  However, when linking to TMV built in this way gives errors such as:
+(c.f. [Issues #314](https://github.com/GalSim-developers/GalSim/issues/314))
+The TMV library has been built linking to the Intel Math Kernel Library (MKL) optimised implementations of the Basic Linear Algebra Subprograms (BLAS).  However, when linking to TMV built in this way gives errors such as:
 ```
 Output of the command .sconf_temp/conftest_6 is:
 .sconf_temp/conftest_6: error while loading shared libraries: libmkl_intel_lp64.so: cannot open shared object file: No such file or directory
@@ -249,7 +254,8 @@ Cannot run program built with Boost.Python.
 ---
 ### <a id="numpy"></a>Why is SCons unable to compile a file with numpy?
 
-Look at the end of the config.log file that SCons creates.  Do you see things about using a deprecated numpy API?  (c.f. discussion on issues #298 and #373)  
+Look at the end of the config.log file that SCons creates.  Do you see things about using a deprecated numpy API?  
+(c.f. [Issues #298](https://github.com/GalSim-developers/GalSim/issues/298) and [#373](https://github.com/GalSim-developers/GalSim/issues/373))
 
 This is caused by using NumPy version newer than 1.7, currently the latest one we support.  They changed the API pretty significantly with this version and deprecated much of the old API.  We fixed our code to work with the new API as of version 1.7.  But the development branch (to become version 1.8) doesn't work with our code as of this writing.  So if you have a development branch version of numpy, you should downgrade to version 1.7.  
 
@@ -296,7 +302,8 @@ It is advisable to remove these flags if you no longer wish to compile with gcc 
 ---
 ### <a id="iomanip"></a>What should I do for an error "iomanip(64): error: expected an expression"?
 
-Issue #314 reported the following error during compilation:
+(c.f. [Issues #314](https://github.com/GalSim-developers/GalSim/issues/314))
+The error may look like this:
 ```
 icpc -o src/.obj/Laguerre.os -c -O2 -vec-report0 -fPIC -Iinclude/galsim -Iinclude -I/home/browe/local/64/include src/Laguerre.cpp
 /usr/local/include/c++/4.5.0/iomanip(64): error: expected an expression
@@ -321,7 +328,10 @@ scons EXTRA_FLAGS=-std=c++0x
 
 ##### Is your machine using Mac 10.9 (Mavericks)?
 
-(c.f. Issue #483) This seems to happen when two libraries (i.e. GalSim and something else like boost) are trying to use different c libraries.  With 10.9, Mac decided to have two different incompatible C standard libraries.  If a library is installed with one of them, and one tries to link it into a program or library that uses the other one, you get this not-terribly-helpful error message.  
+First, you should read about the problem with `clang++` masquerading as `g++` [#newosx](here).  However, there may still be problems even after explicitly using `CXX=clang++`.  If so, keep reading...
+
+(c.f. [Issue #493](https://github.com/GalSim-developers/GalSim/issues/493))
+This seems to happen when two libraries (i.e. GalSim and something else like boost) are trying to use different c libraries.  With 10.9, Mac decided to have two different incompatible C standard libraries.  If a library is installed with one of them, and one tries to link it into a program or library that uses the other one, you get this not-terribly-helpful error message.  
 
 Here are some sites that discuss this issue in more detail:
 
@@ -420,14 +430,16 @@ to force it to build 64-bit libraries.  Note: all the other libraries you will b
 ---
 ### <a id="intfailure"></a>What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"
 
-(c.f. Issue #290)  This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
+(c.f. [Issue #290](https://github.com/GalSim-developers/GalSim/issues/290))
+This was found to happen when using MacPorts' g++ 4.7 ("mp-gcc47") to install GalSim when some of the other MacPorts modules were compiled and installed with the system g++ 4.0 ("gcc40").  There were two versions of libgcc_s listed when doing `otool -L lib/libgalsim.dylib`, which is suspected to be the problem.  
 
 The solution in that case was to switch to using the system g++ (v4.0 or v4.2) for installing GalSim.  (This problem seems to manifest itself only on Mac OS X 10.5.8, but not on 10.7.4.)
 
 ---
 ### <a id="mkl_mc"></a>What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?
 
-(c.f. Issue #261)  This issue should be fixed now, but it can still show up if you change your SCons parameters after a successful build, since SCons may not realize that it needs to redo certain tests.  So the first thing to try is `/bin/rm .scon*` and then rebuild.  
+(c.f. [Issue #261](https://github.com/GalSim-developers/GalSim/issues/261))
+This issue should be fixed now, but it can still show up if you change your SCons parameters after a successful build, since SCons may not realize that it needs to redo certain tests.  So the first thing to try is `/bin/rm .scon*` and then rebuild.  
 
 If this doesn't work, the basic problem is that certain extra libraries need to be linked for modules that use MKL that aren't necessary for executables.  So the TMV installation didn't include them in the list of required libraries.  If SCons isn't figuring this out correctly, you can try adding them yourself with one of the following (or perhaps a different library -- look in the MKL lib directory on your system to see what might be a good library name to try for your version of MKL).
 
