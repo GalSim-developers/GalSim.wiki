@@ -101,7 +101,7 @@ even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8),
 ### <a id="newosx"></a>What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?
 
 (c.f. [Issues #493](https://github.com/GalSim-developers/GalSim/issues/493))
-In short, in OSX 10.9, Apple moved to `clang++` as the default compiler, but calls it `g++`.  So, TMV starts trying to use OpenMP which is supported by `g++` but not `clang++`.  To address this for now, explicitly tell scons that you are using `clang++` when compiling TMV and GalSim, i.e., use the `CXX=clang++` option.
+In short, in OSX 10.9, Apple moved to `clang++` as the default compiler, but calls it `g++`.  So, TMV tries to use OpenMP which is supported by `g++` but not `clang++`.  To address this for now, explicitly tell scons that you are using `clang++` when compiling TMV and GalSim, i.e., use the `CXX=clang++` option.  The next release of TMV will probably fix this problem.
 
 ### <a id="osupgrade"></a>Why can't SCons find "TMV.h", even though I give it the correct directory as TMV_DIR?
 
