@@ -490,7 +490,7 @@ If you don't want to modify your personal Canopy tree, you could instead add the
 
     using darwin : : : <compileflags>-I/Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7/ ;
 
-In @dkirky's case the Canopy `<version_number>` was again `1.3.0.1715`, but this should be modified to the value describing the Canopy version you wish to link to.
+In @dkirkby's case the Canopy `<version_number>` was again `1.3.0.1715`, but this should be modified to the value describing the Canopy version you wish to link to.
 
 With either approach, you can then build with:
 
@@ -498,7 +498,7 @@ With either approach, you can then build with:
     ./b2 -a link=shared
     sudo ./b2 link=shared install
 
-Note that the resulting `libboost_python.dylib` library uses the @rpath mechanism to find the Enthought distribution's link library at runtime (which, for some reason, wasn't the case if `Boost.Python` built against a python distribution under `/System/Library/Frameworks/Python.framework/`):
+Note that the resulting `libboost_python.dylib` library uses the @rpath mechanism to find the Enthought distribution's link library at runtime (which, for some reason, wasn't the case for @dkikby if `Boost.Python` built against a python distribution under `/System/Library/Frameworks/Python.framework/`):
 
     otool -L /usr/local/lib/libboost_python.dylib
     /usr/local/lib/libboost_python.dylib:
