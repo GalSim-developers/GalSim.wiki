@@ -27,6 +27,7 @@
     - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#mkl_gcc)
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#anonymous)
+    - [In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?](#canopy)
 
 ## General questions, and basic scons usage
 
@@ -473,3 +474,35 @@ ld: warning: can't add line info to anonymous symbol tmv::DiagMatrixView<std::co
 ld: warning: can't add line info to anonymous symbol cstring=HSM Error:  from src/hsm/.obj/PSFCorr.os
 ```
 You can ignore these.  [Apparently](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=45196), it is a bug in the XCode 3.x linker that usually shows up for i386 systems, but not x86_64 systems.  The warning was removed in XCode 4.0.  These warnings should not prevent GalSim from building correctly.
+
+### <a id="canopy"></a> In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?
+
+Enthought "Canopy" seems to be the future of the Enthought Python Distribution, but it has thrown up some issues when building the Boost.Python library.  @dkirkby has very kindly documented <a href="https://github.com/GalSim-developers/GalSim/issues/506#issuecomment-34663695">here</a> the steps necessary to build Boost.Python with Canopy 1.3. 
+
+The reason that building Boost.Python fails is that `b2` cannot find the standard python distribution headers (`pyconfig.h`, etc.) under `<base>/include/python2.7/`. The simplest fix is to just add a soft-link in your personal Canopy tree.  In @dkirkby's case for `canopy-1.3.0.1715`, this was:
+
+    cd ~/canopy/include
+    ln -s /Applications/Canopy.app/appdata/canopy-1.3.0.1715.macosx-x86_64/Canopy.app/Contents/include/python2.7
+
+When using a different Canopy version number, the line above should of course be modified to point to the installed version you wish to link, e.g. `ln -s /Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7`.
+
+If you don't want to modify your personal Canopy tree, you could instead add the necessary include path to the boost build config. This involves adding the following line to `<BOOST>/tools/build/v2/user-config.jam` (note that spaces are important here):
+
+    using darwin : : : <compileflags>-I/Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7/ ;
+
+In @dkirky's case the Canopy `<version_number>` was again `1.3.0.1715`, but this should be modified to the value describing the Canopy version you wish to link to.
+
+With either approach, you can then build with:
+
+    ./bootstrap.sh --with-libraries=python,math
+    ./b2 -a link=shared
+    sudo ./b2 link=shared install
+
+Note that the resulting `libboost_python.dylib` library uses the @rpath mechanism to find the Enthought distribution's link library at runtime (which, for some reason, wasn't the case if `Boost.Python` built against a python distribution under `/System/Library/Frameworks/Python.framework/`):
+
+    otool -L /usr/local/lib/libboost_python.dylib
+    /usr/local/lib/libboost_python.dylib:
+        libboost_python.dylib (compatibility version 0.0.0, current version 0.0.0)
+        @rpath/Python (compatibility version 2.7.0, current version 2.7.0)
+        /usr/lib/libstdc++.6.dylib (compatibility version 7.0.0, current version 56.0.0)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 169.3.0)
