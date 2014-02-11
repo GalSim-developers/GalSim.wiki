@@ -477,7 +477,7 @@ You can ignore these.  [Apparently](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=
 
 ### <a id="canopy"></a> In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?
 
-Enthought "Canopy" seems to be the future of the Enthought Python Distribution, but it has thrown up some issues when building the Boost.Python library.  @dkirkby has very kindly documented <a href="https://github.com/GalSim-developers/GalSim/issues/506#issuecomment-34663695">here</a> the steps necessary to build Boost.Python with Canopy 1.3. 
+Enthought "Canopy" seems to be the future of the Enthought Python Distribution, but it has thrown up some issues when building the Boost.Python library.  @dkirkby has very kindly documented [here](https://github.com/GalSim-developers/GalSim/issues/506#issuecomment-34663695) the steps necessary to build Boost.Python with Canopy 1.3. 
 
 The reason that building Boost.Python fails is that `b2` cannot find the standard python distribution headers (`pyconfig.h`, etc.) under `<base>/include/python2.7/`. The simplest fix is to just add a soft-link in your personal Canopy tree.  In @dkirkby's case for `canopy-1.3.0.1715`, this was:
 
