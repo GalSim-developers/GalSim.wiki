@@ -25,6 +25,7 @@
     - [What should I do if "scons tests" fails with "terminate called after throwing an instance of 'galsim::integ::IntFailure'"?](#intfailure)
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#mkl_mc)
     - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#mkl_gcc)
+    - [Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?](#numpy_hang)
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#anonymous)
     - [In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?](#canopy)
@@ -459,6 +460,23 @@ This happens to me on one system where I regularly test GalSim with both icpc an
 ntel_thread.so: undefined symbol: omp_get_num_procs
 Nosetests returned error code  127
 ```
+
+### <a id="numpy_hang"></a>Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?
+
+Probably.  This may be a problem with the numpy module having adverse interactions with pyfits.  Here is a test you can do to see if this might be a problem on your system:
+```
+cd tests
+nosetests --processes=1 -s test_wcs.py
+```
+You should see a number of progress messages.  If it stops at 
+```
+Start image tests for WCS GSFitsWCS_TAN
+```
+and then just hangs, then this is a problem.  This happened to me on a MacOS 10.9 machine using both the system python and fink python.  I narrowed the problem down to a call to `numpy.dot`.  When I started stripping away code to make a self-contained bug report, I discovered that the bug went away when I stopped including pyfits.  
+
+I don't exactly know what is going on, but I suspect it has something to do with Apple's POS BLAS library.  It's been buggy forever, and they still haven't fixed it -- hanging when in multithreaded mode being one of its bugs.  I think numpy normally uses an atlas library for its BLAS stuff, but pyfits might use Apple's BLAS library, so if that gets imported, the BLAS commands get dispatched to Apple's BLAS library instead, which then hangs forever.  This is just a guess really, but I think it seems plausible given the behavior I've been seeing.
+
+The solution for me was to install astropy and scipy.  (The latter is mostly because astropy.wcs requires scipy.)  Once I did that, GalSim finds astropy.io.fits and prefers that to pyfits, so we don't end up importing pyfits, and the hang up doesn't happen anymore.
 
 ===
 ## Miscellaneous
