@@ -472,11 +472,13 @@ You should see a number of progress messages.  If it stops at
 ```
 Start image tests for WCS GSFitsWCS_TAN
 ```
-and then just hangs, then this is a problem.  This happened to me on a MacOS 10.9 machine using both the system python and fink python.  I narrowed the problem down to a call to `numpy.dot`.  When I started stripping away code to make a self-contained bug report, I discovered that the bug went away when I stopped including pyfits.  
+and then just hangs, then this is a problem.  (When you run `scons tests` there is a timeout limit, so it doesn't hang forever.  I thought it was supposed to raise a TimedOutException when a thread times out, but on my system it didn't do that for some reason.)
+
+This happened to me on a MacOS 10.9 machine using both the system python and fink python.  I narrowed the problem down to a call to `numpy.dot`.  When I started stripping away code to make a self-contained bug report, I discovered that the bug went away when I stopped importing pyfits.  
 
 I don't exactly know what is going on, but I suspect it has something to do with Apple's POS BLAS library.  It's been buggy forever, and they still haven't fixed it -- hanging when in multithreaded mode being one of its bugs.  I think numpy normally uses an atlas library for its BLAS stuff, but pyfits might use Apple's BLAS library, so if that gets imported, the BLAS commands get dispatched to Apple's BLAS library instead, which then hangs forever.  This is just a guess really, but I think it seems plausible given the behavior I've been seeing.
 
-The solution for me was to install astropy and scipy.  (The latter is mostly because astropy.wcs requires scipy.)  Once I did that, GalSim finds astropy.io.fits and prefers that to pyfits, so we don't end up importing pyfits, and the hang up doesn't happen anymore.
+The solution for me was to install astropy and scipy.  (The latter is mostly because astropy.wcs requires scipy, so we gain that functionality as well.)  Once I did that, GalSim finds astropy.io.fits and prefers that to pyfits, so we don't end up importing pyfits, and the hang up doesn't happen anymore.
 
 ===
 ## Miscellaneous
