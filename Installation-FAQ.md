@@ -470,7 +470,7 @@ Nosetests returned error code  127
 
 ### <a id="numpy_hang"></a>Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?
 
-Probably.  This may be a problem with the numpy module having adverse interactions with pyfits.  Here is a test you can do to see if this might be a problem on your system:
+Probably.  This may be a problem with the numpy module having adverse interactions with pyfits.  Here is a test you can do to see if this is a problem on your system:
 ```
 cd tests
 nosetests --processes=1 -s test_wcs.py
