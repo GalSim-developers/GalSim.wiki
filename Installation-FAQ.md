@@ -211,6 +211,13 @@ The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37). 
 ---
 ### <a id="boost_run"></a>Why is SCons unable to run a program built with Boost.Python?
 
+##### Are you trying to install on a Mavericks (OSX 10.9) system?
+
+Read the answer to [this question](https://github.com/GalSim-developers/GalSim/wiki/Installation%20FAQ#wiki-stdlib), since that answer is probably relevant here.  In particular, you probably want to install boost with
+
+    ./bootstrap.sh
+    ./b2 toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++" install
+
 ##### Was Boost.Python built against the "wrong" version of Python?
 
 [Apparently](http://stackoverflow.com/questions/8608830/how-to-tell-what-python-version-libboost-python-so-is-using), there is no 100% reliable way to determine which python version a boost library uses.  However, you may be able to figure it out by typing one of the following:
