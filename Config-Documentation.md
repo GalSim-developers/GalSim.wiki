@@ -1,4 +1,4 @@
-This documentation is for version 1.1.  For the v1.0 documenation, see [Config-Documenation-v1.0].
+This documentation is for version 1.1.  For the v1.0 documenation, see [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation).
 
 1. [Overview](#Overview)
 2. [Top level fields](#top)
