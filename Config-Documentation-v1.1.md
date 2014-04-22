@@ -316,7 +316,7 @@ Valid **input** fields are:
         * 'yaml' Read from a YAML file.  
         * 'json' Read from a JSON file.
         * 'pickle' Read from a python pickle file.
-    * **key_split** = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If **key_split** = '.' (the default) then **key** = `galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
+    * **key_split** = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If **key_split** = '.' (the default) then `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
 * **fits_header** lets you read from the header section of a FITS file.  Connected with 'FitsHeader' value type described below.
     * **file_name** = *str_value* (required)  The name of the FITS file.
     * **dir** = *str_value* (default = '.')  The directory the file is in.
@@ -390,7 +390,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -448,7 +448,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -486,7 +486,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -514,7 +514,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
