@@ -1,24 +1,24 @@
 This documentation is for GalSim version 1.0.
 
 
-1. [Overview](#Overview)
-2. [Top level fields](#top)
+1. [Overview](#overview)
+2. [Top level fields](#top-level-fields)
   - [psf](#psf)
   - [gal](#gal)
   - [pix](#pix)
   - [image](#image)
   - [input](#input)
   - [output](#output)
-3. [Setting values](#setting)
-  - [float_value](#float)
-  - [int_value](#int)
-  - [bool_value](#bool)
-  - [str_value](#str)
-  - [angle_value](#angle)
-  - [shear_value](#shear)
-  - [pos_value](#pos)
-4. [The Eval type](#eval)
-5. [TODO list](#todo)
+3. [Setting values](#setting-values)
+  - [float_value](#float_value)
+  - [int_value](#int_value)
+  - [bool_value](#bool_value)
+  - [str_value](#str_value)
+  - [angle_value](#angle_value)
+  - [shear_value](#shear_value)
+  - [pos_value](#pos_value)
+4. [The Eval type](#the-eval-type)
+5. [TODO list](#todo-list)
 
 ## Overview
 
@@ -50,7 +50,7 @@ output :
     file_name : demo1.fits
 ```
 
-## <a id="top"></a>The top level fields
+## The top level fields
 
 At the top level, there are 6 basic fields:
 * `psf` defines what kind of PSF profile to use.
@@ -66,7 +66,7 @@ We will go through each one in turn. As we do, some values will be called *float
 
 In addition each value will have either (required) or (default = _something_) to indicate whether the item is required or if there is some sensible default value. Occasionally, the default will be None which usually means that the action in question will not be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-### <a id="psf"></a> psf
+### psf
 
 The `psf` field defines the profile of the PSF. Technically, any profile can be used for either `psf` or `gal` (or even `pix`). Internally, we do not restrict which profiles are valid for `psf` and which are valid for `gal`. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a PSF, and the others will be described in the `gal` section.
 
@@ -119,7 +119,7 @@ Valid `psf` fields are:
 
 Note: There are more ways to modify a profile than the two I listed above, `dilate` and `ellip`. Most of the other ways do not really apply to a PSF, but technically all the modifications described for `gal` below are also valid here. 
 
-### <a id="gal"></a> gal
+### gal
 
 The `gal` field defines the profile of the galaxy. As described above for `psf`, any profile can be used for either psf or `gal`. Here we describe the types that are more likely to be used as a galaxy profile.
 
@@ -192,7 +192,7 @@ Note: The modification items, `flux` through `shift`, are done in the above orde
 
 Also, `resolution` and `signal_to_noise` are only valid for the top level `gal` -- not for objects that are part of a 'Sum', 'Convolution', 'List' or 'Ring' and not for `psf` or `pix`.
 
-### <a id="pix"></a> pix
+### pix
 
 The `pix` field defines the profile of the pixel. However, you will almost never need to specify this one. The default is to use the same pixel shape as the image uses, namely a square pixel whose size is `image.pixel_scale`. However, if you want to model something a bit unusual like a slightly non-square pixel, or a non-uniform response across the pixel or something, then you might want to use this. Of course, any profile type that is valid for `psf` or `gal` is technically allowed here as well. But there is really only one that probably makes sense to use.
 
@@ -205,7 +205,7 @@ Valid `pix` fields are:
 
 All of the modifiers like `flux`, `ellip`, etc. that gal has are also valid here.
 
-### <a id="image"></a> image
+### image
 
 The `image` field defines some extra information about how to draw the images. 
 
@@ -272,7 +272,7 @@ Valid `image` fields are:
             * `shear` = *shear_value* (required)  The shear to apply.
 * `nproc` = *int_value*  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
-### <a id="input"></a> input
+### input
 
 The `input` field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
@@ -319,7 +319,7 @@ Valid `input` fields are:
 
 Another feature of the `input` fields is that they may optionally be lists.  So you can have multiple input catalogs for instance; one for object parameters and one for overall image parameters perhaps.  When using them, you would specify which item in the list to use with `num`.
 
-### <a id="output"></a> output
+### output
 
 The `output` field indicates where to write the output files and what kind of output format they should be.
 
@@ -351,9 +351,9 @@ Valid `output` fields are:
 'file_num > 0' }`.  This may be easier to add during debugging than to change other parts of the config file.
 * `noclobber` = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use `nproc > 1` for a first run using multiprocessing, and then run again with `nproc = 1` and `noclobber = True` to clean up any files that failed from insufficient memory during the multiprocessing run.
 
-## <a id="setting"></a> Setting values
+## Setting values
 
-### <a id="float"></a> float_value
+### float_value
 
 Options are:
 * A normal float value (e.g. 1.8)
@@ -404,7 +404,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.  The nested layers in the dictionary should be separated by '.' characters.  e.g. To access the current half-light radius of the galaxy, use 'gal.half_light_radius'.  For list items, use the number in the list as a key (using the normal python 0-based counting convention).  e.g. for the half-light radius of the third item in a galaxy `List` type, use 'gal.items.2.half_light_radius'.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="int"></a> int_value
+### int_value
 
 Options are:
 * A normal int value (e.g. 8)
@@ -437,7 +437,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="bool"></a> bool_value
+### bool_value
 
 Options are:
 * A normal bool value (i.e. True or False)
@@ -466,7 +466,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="str"></a> str_value
+### str_value
 
 Options are:
 * A normal str value (e.g. 'out.fits')
@@ -497,7 +497,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="angle"></a> angle_value
+### angle_value
 
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
@@ -515,7 +515,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="shear"></a> shear_value
+### shear_value
 
 Options are:
 * A dict with:
@@ -553,7 +553,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-### <a id="pos"></a> pos_value
+### pos_value
 
 Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
@@ -576,7 +576,7 @@ Options are:
             * `key` = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  See below.
 
-## <a id="eval"></a> The 'Eval' type
+## The 'Eval' type
 
 Every kind of value has 'Eval' as one of its allowed types.  This works a little bit differently
 than the other types, so we describe it here in its own section.  
@@ -702,7 +702,7 @@ shift :
     theta : { type : Random }
 ```
 
-## <a id="todo"></a> TODO list:
+## TODO list:
 There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.  Or comment on an existing issue if there is one that already deals with the topic of your feature request.
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.  (Issue #301)

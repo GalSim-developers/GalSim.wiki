@@ -1,22 +1,22 @@
 This documentation is for GalSim version 1.1.
 
 1. [Overview](#Overview)
-2. [Top level fields](#top)
+2. [Top level fields](#Top-level-fields)
   - [psf](#psf)
   - [gal](#gal)
   - [image](#image)
   - [input](#input)
   - [output](#output)
-3. [Setting values](#setting)
-  - [float_value](#float)
-  - [int_value](#int)
-  - [bool_value](#bool)
-  - [str_value](#str)
-  - [angle_value](#angle)
-  - [shear_value](#shear)
-  - [pos_value](#pos)
-4. [The Eval type](#eval)
-5. [TODO list](#todo)
+3. [Setting values](#Setting-values)
+  - [float_value](#float_value)
+  - [int_value](#int_value)
+  - [bool_value](#bool_value)
+  - [str_value](#str_value)
+  - [angle_value](#angle_value)
+  - [shear_value](#shear_value)
+  - [pos_value](#pos_value)
+4. [The Eval type](#The-Eval-type)
+5. [TODO list](#TODO-list)
 
 ## Overview
 
@@ -61,7 +61,7 @@ galsim demo1.yaml gal.flux=4.e4 output.file_name=demo1_4e4.fits
 ```
 This lets you use shell scripting functionality in conjunction with `galsim`, which can be rather handy.  Notice that the `.` is used to separate levels within the config hierarchy.  So `gal.flux` represents `config['gal']['flux']`.
 
-## <a id="top"></a>The top level fields
+## The top level fields
 
 At the top level, there are 6 basic fields:
 * **psf** defines what kind of PSF profile to use.
@@ -78,7 +78,7 @@ In addition each value will have one of (required) or (optional) or (default = _
 
 Sometimes a particular option is only available in conjunction with a particular **type**.  e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.  But **sigma** is not avalable for other PSF types.  This is indicated by putting the **sigma** item underneath the 'Gaussian' option.  On the other hand, other things may be available for every **type**.  e.g. all PSF types can be given some ellipticity with the **ellip** option.  This is indicated by putting the **ellip** item at the same intentation level as **type**.
 
-### <a id="psf"></a> psf
+### psf
 
 The **psf** field defines the profile of the PSF. Technically, any profile can be used for either **psf** or **gal** (or even **pix**). Internally, we do not restrict which profiles are valid for **psf** and which are valid for **gal**. However, most of the profiles are really more relevant for one or the other, so here we describe the types that are more likely to be used as a PSF, and the others will be described in the **gal** section.
 
@@ -133,7 +133,7 @@ Valid **psf** fields are:
 
 Note: There are more ways to modify a profile than the two I listed above, **dilate** and **ellip**. Most of the other ways do not really apply to a PSF, but technically all the modifications described for **gal** below are also valid here. 
 
-### <a id="gal"></a> gal
+### gal
 
 The **gal** field defines the profile of the galaxy. As described above for **psf**, any profile can be used for either psf or **gal**. Here we describe the types that are more likely to be used as a galaxy profile.
 
@@ -207,7 +207,7 @@ Note: The modification items, **flux** through **shift**, are done in the above 
 
 Also, **resolution** and **signal_to_noise** are only valid for the top level **gal** -- not for objects that are part of a 'Sum', 'Convolution', 'List' or 'Ring' and not for **psf** or **pix**.
 
-### <a id="image"></a> image
+### image
 
 The **image** field defines some extra information about how to draw the images. 
 
@@ -296,7 +296,7 @@ Valid **image** fields are:
 * **wmult** = *float_value* (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using **wmult > 1**.
 * **nproc** = *int_value*  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
-### <a id="input"></a> input
+### input
 
 The **input** field indicates where to find any files that you want to use in building the images or how to set up any objects that require initialization.
 
@@ -344,7 +344,7 @@ Valid **input** fields are:
 
 Another feature of the **input** field is that it may optionally be a list.  So you can have multiple input catalogs for instance; one for object parameters and one for overall image parameters perhaps.  When using values with the type 'InputCatalog', you would specify which catalog to use with **num**.  If you only have a single item for one of the inputs, you can omit the **num** parameter when you are using it.
 
-### <a id="output"></a> output
+### output
 
 The **output** field indicates where to write the output files and what kind of output format they should be.
 
@@ -376,9 +376,9 @@ Valid **output** fields are:
 * **noclobber** = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use **nproc** > 1 for a first run using multiprocessing, and then run again with **nproc** = 1 and **noclobber** = True to clean up any files that failed from insufficient memory during the multiprocessing run.
 * **retry_io** = *int_value* (default = 0) How many times to retry the write command if there is any kind of failure.  Some systems have trouble with multiple concurrent writes to disk, so if you are doing a big parallel job, this can be helpful.  If this is > 0, then after an IOError exception on the write command, the code will wait an increasing number of seconds (starting with 1 for the first failure), and then try again up to this many times.
 
-## <a id="setting"></a> Setting values
+## Setting values
 
-### <a id="float"></a> float_value
+### float_value
 
 Options are:
 * A normal float value (e.g. 1.8)
@@ -436,7 +436,7 @@ Options are:
             * **items** = *list* (required)  A list of *float_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="int"></a> int_value
+### int_value
 
 Options are:
 * A normal int value (e.g. 8)
@@ -473,7 +473,7 @@ Options are:
             * **items** = *list* (required)  A list of *int_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="bool"></a> bool_value
+### bool_value
 
 Options are:
 * A normal bool value (i.e. True or False)
@@ -503,7 +503,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="str"></a> str_value
+### str_value
 
 Options are:
 * A normal str value (e.g. 'out.fits')
@@ -534,7 +534,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="angle"></a> angle_value
+### angle_value
 
 Options are:
 * A string consisting of a float followed by one of the following angle units: radians, degrees, hours, arcminutes, arcseconds. These may be abbreviated as rad, deg, hr, arcmin, arcsec. (e.g. '45 deg')
@@ -554,7 +554,7 @@ Options are:
             * **items** = *list* (required)  A list of *angle_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="shear"></a> shear_value
+### shear_value
 
 Options are:
 * A dict with:
@@ -594,7 +594,7 @@ Options are:
             * **items** = *list* (required)  A list of *shear_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-### <a id="pos"></a> pos_value
+### pos_value
 
 Options are:
 * A string consisting of two floats separated by a comma and possibly white space. (e.g. '1.7, 3.0')
@@ -619,7 +619,7 @@ Options are:
             * **items** = *list* (required)  A list of *pos_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval)
 
-## <a id="eval"></a> The 'Eval' type
+## The 'Eval' type
 
 Every kind of value has 'Eval' as one of its allowed types.  This works a little bit differently
 than the other types, so we describe it here in its own section.  
@@ -746,7 +746,7 @@ shift :
     theta : { type : Random }
 ```
 
-## <a id="todo"></a> TODO list:
+## TODO list:
 There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.  Or comment on an existing issue if there is one that already deals with the topic of your feature request.
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.  (Issue #301)
