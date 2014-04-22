@@ -2,7 +2,7 @@ This documentation is for GalSim version 1.0.
 
 
 1. [Overview](#overview)
-2. [Top level fields](#top-level-fields)
+2. [Top level fields](#the-top-level-fields)
   - [psf](#psf)
   - [gal](#gal)
   - [pix](#pix)
