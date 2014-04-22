@@ -7,7 +7,7 @@ This documentation is for GalSim version 1.1.
   - [image](#image)
   - [input](#input)
   - [output](#output)
-3. [Setting values](#Setting-values)
+3. [Setting values](#setting-values)
   - [float_value](#float_value)
   - [int_value](#int_value)
   - [bool_value](#bool_value)
@@ -15,8 +15,8 @@ This documentation is for GalSim version 1.1.
   - [angle_value](#angle_value)
   - [shear_value](#shear_value)
   - [pos_value](#pos_value)
-4. [The Eval type](#The-Eval-type)
-5. [TODO list](#TODO-list)
+4. ['Eval' type](#eval-type)
+5. [TODO list](#todo-list)
 
 ## Overview
 
@@ -434,7 +434,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.  The nested layers in the dictionary should be separated by '.' characters.  e.g. To access the current half-light radius of the galaxy, use 'gal.half_light_radius'.  For list items, use the number in the list as a key (using the normal python 0-based counting convention).  e.g. for the half-light radius of the third item in a galaxy **List** type, use 'gal.items.2.half_light_radius'.
         * 'Sum'  The sum of two other *float_value* items.
             * **items** = *list* (required)  A list of *float_value* items to be added together.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### int_value
 
@@ -471,7 +471,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Sum'  The sum of two other *int_value* items.
             * **items** = *list* (required)  A list of *int_value* items to be added together.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### bool_value
 
@@ -501,7 +501,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### str_value
 
@@ -532,7 +532,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### angle_value
 
@@ -552,7 +552,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Sum'  The sum of two other *angle_value* items.
             * **items** = *list* (required)  A list of *angle_value* items to be added together.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### shear_value
 
@@ -592,7 +592,7 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Sum'  The sum of two other *shear_value* items.  Note: Unlike the other kinds of values, shears addition is not commutative.  **g_a + g_b** is not the same as **g_b + g_a**.  Thus, the order of the elements in the **items** list matters.  The shear effects are applied from last to first, so the effects should be listed in order from closest to the observer to farthest along the light path.  This is a *somewhat* standard convention for what **g_a + g_b** means when applied to a galaxy.  **g_b** would be a shear that is close to the galaxy, and then **g_a** would be another shear closer to the observer (perhaps within the telescope).
             * **items** = *list* (required)  A list of *shear_value* items to be added together.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
 ### pos_value
 
@@ -617,9 +617,9 @@ Options are:
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Sum'  The sum of two other *pos_value* items.
             * **items** = *list* (required)  A list of *pos_value* items to be added together.
-        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#the-eval-type)
+        * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
 
-## The 'Eval' type
+## 'Eval' type
 
 Every kind of value has 'Eval' as one of its allowed types.  This works a little bit differently
 than the other types, so we describe it here in its own section.  
