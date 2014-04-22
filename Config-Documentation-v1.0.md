@@ -1,3 +1,5 @@
+This documentation is for GalSim version 1.0.
+
 
 1. [Overview](#Overview)
 2. [Top level fields](#top)
