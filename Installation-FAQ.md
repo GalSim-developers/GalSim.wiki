@@ -27,7 +27,7 @@
     - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#what-should-i-do-if-scons-tests-gives-an-error-about-undefined-symbol-omp_get_num_procs)
     - [Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?](#is-it-a-problem-if-scons-tests-gets-to-the-end-of-the-dots-but-then-takes-a-really-long-time-before-finishing)
 4. Miscellaneous
-    - [What should I do for warnings about "can't add line info to anonymous symbol"?](#what-should-i-do-for-warnings-about-cant-add-line-info-to-anonymous-symbols)
+    - [What should I do for warnings about "can't add line info to anonymous symbol"?](#what-should-i-do-for-warnings-about-cant-add-line-info-to-anonymous-symbol)
     - [In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?](#in-mac-osx-what-can-i-do-if-im-having-trouble-getting-boostpython-to-work-with-enthought-canopy-python)
 
 ## General questions, and basic scons usage
