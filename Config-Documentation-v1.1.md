@@ -747,11 +747,16 @@ shift :
 ```
 
 ## TODO list:
-There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want. :)  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.  Or comment on an existing issue if there is one that already deals with the topic of your feature request.
+There are a number of features that we are planning to add that are not currently implemented.  If you would really like one of these features to be added, please let us know. This will help us prioritize work. We will (probably) get to everything eventually, but we would rather work on things that users actually want.  Similarly, if there is something that you want to do that does not seem to be possible with the current configuration options, please let us know that too.  The best way to do this is to post an Issue with your desired feature.  Or comment on an existing issue if there is one that already deals with the topic of your feature request.
 
 * It would be useful to be able to output the values generated for various parameters to an output catalog.  (Issue #301)
 
 * Implement **psf.signal_to_noise** when no galaxy is present.  (Issue #459)
 
+* Implement the various chromatic objects and functions into the config structure.  (Issue #510)
+
+* Add support for degenerate objects (delta functions and 1-d lines). (Issue #533)
+
 * Implement **gal.signal_to_noise** for **draw_method** = 'phot'.  (No issue yet.)
 
+* Implement aberrations past spherical (Noll index 11) in OpticalPSF.  (No issue yet.)
