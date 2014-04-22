@@ -76,7 +76,7 @@ We will go through each one in turn. As we do, some values will be called *float
 
 In addition each value will have one of (required) or (optional) or (default = _something_) to indicate whether the item is required or if there is some sensible default value.  The (optional) tag usually means that the action in question will not be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-Sometimes a particular option is only available in conjunction with a particular **type**.  e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.  But **sigma** is not avalable for other PSF types.  This is indicated by putting the **sigma** item underneath the 'Gaussian' option.  On the other hand, other things may be available for all **type**s.  e.g. all PSF types can be given some ellipticity with the **ellip** option.  This is indicated by putting the **ellip** item at the same intentation level as **type**.
+Sometimes a particular option is only available in conjunction with a particular **type**.  e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.  But **sigma** is not avalable for other PSF types.  This is indicated by putting the **sigma** item underneath the 'Gaussian' option.  On the other hand, other things may be available for every **type**.  e.g. all PSF types can be given some ellipticity with the **ellip** option.  This is indicated by putting the **ellip** item at the same intentation level as **type**.
 
 ### <a id="psf"></a> psf
 
@@ -270,7 +270,7 @@ Valid **image** fields are:
 * **wcs** = *dict* (optional)  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **PixelScale**)
         * 'PixelScale' implements a regular square pixel grid.  If you do not specify any **wcs** item, this is what will be used, and the scale will be the **image.pixel_scale** value.
-            * **scale** = *fload_vale* (default = **image.pixel_scale**)  The scale size of the pixels.  The area is **scale * scale**.
+            * **scale** = *float_vale* (default = **image.pixel_scale**)  The scale size of the pixels.  The area is **scale * scale**.
         * 'Shear' implements a uniform shear of a regular square pixel grid.  After the shear, the pixel area will still be **scale * scale**, but they will be parallelograms (rhombi actually) rather than squares.
             * **scale** = *float_value* (required)  The pixel scale of the grid before being sheared.
             * **shear** = *shear_value* (required)  The shear to apply.
@@ -280,20 +280,20 @@ Valid **image** fields are:
             * **dvdx** = *float_value* (required) dv/dx
             * **dvdy** = *float_value* (required) dv/dy
         * 'UVFunction' implements an arbitrary transformation from image coordinates (x,y) to world coordinates (u,v) via two functions u(x,y) and v(x,y).  You can also provide the inverse functions x(u,v) and y(u,v).  They are not required, but if they are not given, then positions of objects cannot be given in world coordinates via **image.world_pos** for the 'Scattered' image type.
-            * **ufunc** = *str_value* (required) A string that can be turned into the function u(x,y) via the python command **eval('lambda x,y : ' + ufunc)**.
-            * **vfunc** = *str_value* (required) A string that can be turned into the function v(x,y) via the python command **eval('lambda x,y : ' + vfunc)**.
-            * **xfunc** = *str_value* (optional) A string that can be turned into the function x(u,v) of the inverse transformation via the python command **eval('lambda u,v : ' + xfunc)**.
-            * **yfunc** = *str_value* (optional) A string that can be turned into the function y(u,v) of the inverse transformation via the python command **eval('lambda u,v : ' + yfunc)**.
+            * **ufunc** = *str_value* (required) A string that can be turned into the function u(x,y) via the python command `eval('lambda x,y : ' + ufunc)`.
+            * **vfunc** = *str_value* (required) A string that can be turned into the function v(x,y) via the python command `eval('lambda x,y : ' + vfunc)`.
+            * **xfunc** = *str_value* (optional) A string that can be turned into the function x(u,v) of the inverse transformation via the python command `eval('lambda u,v : ' + xfunc)`.
+            * **yfunc** = *str_value* (optional) A string that can be turned into the function y(u,v) of the inverse transformation via the python command `eval('lambda u,v : ' + yfunc)`.
         * 'RaDecFunction' implements an arbitrary tranformation from image coordinates (x,y) to celestial coordinates (ra,dec) via two functions ra(x,y) and dec(x,y).  
-            * **ra_func** = *str_value* (required) A string that can be turned into the function ra(x,y) via the python command **eval('lambda x,y : ' + rafunc)**.
-            * **dec_func** = *str_value* (required) A string that can be turned into the function dec(x,y) via the python command **eval('lambda x,y : ' + decfunc)**.
+            * **ra_func** = *str_value* (required) A string that can be turned into the function ra(x,y) via the python command `eval('lambda x,y : ' + rafunc)`.
+            * **dec_func** = *str_value* (required) A string that can be turned into the function dec(x,y) via the python command `eval('lambda x,y : ' + decfunc)`.
         * 'Fits' reads a WCS from a FITS file.  Most common WCS types are implemented, but if the file uses something a bit unusual, the success of the read may depend on what other python packages you have installed.  See the documentation of **FitsWCS** for more details.
             * **file_name** = *str_value* (required) The name of the FITS file.
             * **dir** = *str_value* (default='.')
     * **origin** = *pos_value* (default = (0,0))  Optionally set the image coordinates to use as the origin position, if not (x,y) = (0,0).  Special: You can also specify **origin** to be 'center', in which case the origin is taken to be the center of the image rather than the corner.
     * **world_origin** = *pos_value* (default = (0,0))  Optionally set the world coordinates to use as the origin position, if not (u,v) = (0,0).  (Not available for the celestial WCS types, 'RaDecFunction', 'Fits', and 'Tan'.)
 * **retry_failures** = *int_value* (default = 0) How many times to retry the construction of a GSObject if there is any kind of failure.  For example, you might have a random shear value that technically may come back with |g| > 1, but it should be very rare.  So you might set it to retry once or twice in that case.  If this is > 0, then after a failure, the code will wait 1 second (in case the failure was related to memory usage on the machine), and then try again up to this many times.
-* **wmult** = *float_value* (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see **help(galsim.GSParams())**]; however, if you see strange artifacts in the image, you might try using **wmult > 1**.
+* **wmult** = *float_value* (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using **wmult > 1**.
 * **nproc** = *int_value*  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
 ### <a id="input"></a> input
@@ -316,7 +316,7 @@ Valid **input** fields are:
         * 'yaml' Read from a YAML file.  
         * 'json' Read from a JSON file.
         * 'pickle' Read from a python pickle file.
-    * **key_split** = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If **key_split** = '.' (the default) then **key = galaxy_constants.redshift** would be parsed as **dict['galaxy_constants']['redshift']**.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
+    * **key_split** = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If **key_split** = '.' (the default) then **key** = `galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
 * **fits_header** lets you read from the header section of a FITS file.  Connected with 'FitsHeader' value type described below.
     * **file_name** = *str_value* (required)  The name of the FITS file.
     * **dir** = *str_value* (default = '.')  The directory the file is in.
@@ -372,9 +372,8 @@ Valid **output** fields are:
     * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
     * **dir** = *str_value* (default = **output.dir** if that is provided, else '.')  (Only relevant if **file_name** is provided.)
 * **nproc** = *int_value*  (default = 1)  Specify the number of processors to use when building files. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that. If you are doing many files, it is more efficient to split up the processes at this level rather than when drawing the postage stamps (which is what **image.nproc** means).
-* **skip** = *bool_value* (default = False) Specify files to skip.  This would normally be an evaluated boolean rather than either True or False of course.  e.g. To only do the first file, you could use **skip : { type : Eval, str : f
-'file_num > 0' }**.  This may be easier to add during debugging than to change other parts of the config file.
-* **noclobber** = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use **nproc > 1** for a first run using multiprocessing, and then run again with **nproc = 1** and **noclobber = True** to clean up any files that failed from insufficient memory during the multiprocessing run.
+* **skip** = *bool_value* (default = False) Specify files to skip.  This would normally be an evaluated boolean rather than simply True or False of course.  e.g. To only do the fifth file, you could use `skip : { type : Eval, str : 'ffile_num != 4' }`, which may be useful during debugging if you are trying to diagnose a problem in one particular file.
+* **noclobber** = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use **nproc** > 1 for a first run using multiprocessing, and then run again with **nproc** = 1 and **noclobber** = True to clean up any files that failed from insufficient memory during the multiprocessing run.
 * **retry_io** = *int_value* (default = 0) How many times to retry the write command if there is any kind of failure.  Some systems have trouble with multiple concurrent writes to disk, so if you are doing a big parallel job, this can be helpful.  If this is > 0, then after an IOError exception on the write command, the code will wait an increasing number of seconds (starting with 1 for the first failure), and then try again up to this many times.
 
 ## <a id="setting"></a> Setting values
@@ -391,7 +390,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key = galaxy_constants.redshift**, this would be parsed as **dict['galaxy_constants']['redshift']**.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -401,7 +400,7 @@ Options are:
             * **max** = *float_value* (required)
         * 'RandomGaussian'  Generate random values from a Gaussian deviate.
             * **sigma** = *float_value* (required)
-            * **mean** = *float_value*(default = 0)
+            * **mean** = *float_value* (default = 0)
             * **min** = *float_value* (optional) Clip the distribution at some minimum.
             * **max** = *float_value* (optional) Clip the distribution at some maximum.
         * 'RandomDistribution'  Generate random values from a given probability distribution.
@@ -449,7 +448,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key = galaxy_constants.redshift**, this would be parsed as **dict['galaxy_constants']['redshift']**.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -487,7 +486,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key = galaxy_constants.redshift**, this would be parsed as **dict['galaxy_constants']['redshift']**.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -515,7 +514,7 @@ Options are:
             * **index** = *int_value* (default = 'Sequence' from 0 to **input_cat.nobjects**-1)
             * **num** = *int_value* (default = 0)  If **input.catalog** is a list, this indicates which number catalog to use.
         * 'Dict'  Read the value from an input dictionary. This requires that **input.dict** be specified and uses the following fields:
-            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key = galaxy_constants.redshift**, this would be parsed as **dict['galaxy_constants']['redshift']**.
+            * **key** = *str_value* (required)  For specifying keys below the first level of the dictionary, the **key** string is split using the **input.dict.key_split** value (default = '.') into multiple keys.  e.g. if **key** = `galaxy_constants.redshift`, this would be parsed as `dict['galaxy_constants']['redshift']`.
             * **num** = *int_value* (default = 0)  If **input.dict** is a list, this indicates which number dictionary to use.
         * 'FitsHeader'  Read the value from an input FITS header. This requires that **input.fits_header** be specified and uses the following fields:
             * **key** = *str_value* (required)
@@ -628,7 +627,7 @@ than the other types, so we describe it here in its own section.
 The only required attribute to go along with an 'Eval' is **str**, which is the string to be
 evaluated using the python `eval` function.
 
-For example **str** = '800 * 1.e-9 / 4 * 206265' will evaluate to 0.041253.  (This example is taken from demo3.yaml.)  This might either be easier than doing a calculation
+For example `str : '800 * 1.e-9 / 4 * 206265'` will evaluate to 0.041253.  (This example is taken from demo3.yaml.)  This might either be easier than doing a calculation
 yourself or perhaps be clearer as to how the number was formed.  For example, this example
 calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the result into arcsec.
 If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
@@ -682,10 +681,10 @@ Variables that GalSim will provide for you to use:
     * The method `buildGrid` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
-* 'math'
-* 'numpy'
-* 'os'
-* 'galsim' (obviously)
+* `math`
+* `numpy`
+* `os`
+* `galsim` (obviously)
 
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
@@ -726,7 +725,7 @@ Sometimes it is useful to have the same variable used by multiple Eval calculati
 
 This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an `&` before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo10.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
 
-It can be convenient to combine the YAML naming scheme with our `eval_variables` setup in the following way:
+It can be convenient to combine the YAML naming scheme with our **eval_variables** setup in the following way:
 ```yaml
 eval_variables :
     fpixel_scale : &pixel_scale 0.3
