@@ -241,12 +241,12 @@ Valid **image** fields are:
 * **sky_level** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/arcsec^2
 * **sky_level_pixel** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/pixel
 * **index_convention** = *str_value* (default = 'FITS')  The convention for what to call the lower left pixel of the image.  The standard FITS convention is to call this pixel (1,1).  However, this can be counter-intuitive to people used to C or python indexing.  So if **index_convention** is 'C' or 'python' or '0', then the image origin will be considered (0,0) instead.  (While unnecessary to specify explicitly since it is the default, the (1,1) convention may be called 'FITS', 'Fortran' or '1'.)
-* **random_seed** = *int_value* (optiona)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to pick a seed based on the system time.
+* **random_seed** = *int_value* (optional)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to pick a seed based on the system time.
 * **draw_method** = *str_value* (default = 'fft')  Valid options are:
     * 'fft'  Use fast fourier transforms to calculate the convolution of the psf, the pixel and the galaxy to draw on the image. (Technically, for some profiles, GalSim will choose to use real_space convolutions when that is expected to be faster and/or more accurate.)  
     * 'phot'  Use photon shooting instead, which may be faster for low S/N objects.
         * **max_extra_noise** = *float_value* (default = 0.01)  If the image is sky noise dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible.
-        * **n_photons** = *int_value* Specifies the total number of photons to shoot as a hard, fixed number.  If both **n_photons** and **max_extra_noise** are specified in the options, **max_extra_noise** is ignored and a warning is generated.
+        * **n_photons** = *int_value* (optional; default is to assume the object flux is given in photons and use that) Specifies the total number of photons to shoot as a hard, fixed number.  If both **n_photons** and **max_extra_noise** are specified in the options, **max_extra_noise** is ignored and a warning is generated.
     * 'real_space'  Try to use real-space convolution using Gauss-Kronrod-Patterson integration.  This is only possible if there is only a single, relatively simple profile being convolved with the pixel response.  If GalSim is unable to do the real-space convolution, this default to 'fft'.
     * 'no_pixel'  Do not convolve the object by a pixel response (how GalSim implements integrating over the size of the pixel).  This can be useful if you just want sampled values of the surface brightness profile, rather than how the object would look on a real image (where the light is of course integrated over the pixels).  Also, if the PSF already has the pixel response included (e.g. from an observed image of a PSF), then this would keep GalSim from applying an additional pixel convolution.
 * **noise** = *dict* (optional)  Specify the kind of noise you want added to the image.
@@ -422,7 +422,7 @@ Options are:
             * **repeat** = *int_value* (default = 1) How many times to repeat the same value before moving on.
             * **last** = *float_value* (optional; at most one of **last** and **nitems** is allowed)  Note: if **last** is provided, once a value passes **last**, the sequence will repeat starting with **first** again.
             * **nitems** = *int_value* (optional; at most one of **last** and **nitems** is allowed)  The number of items in the sequence before starting over again at **first**.  The default is to just keep incrementing forever.
-            * **index_key** = *str_value* (default: special; see the option descriptions below)  Which number to use for indexing in the sequence. Valid options are:
+            * **index_key** = *str_value* (optional; see the option descriptions below for which index is used by default)  Which number to use for indexing in the sequence. Valid options are:
                 * 'file_num'  Index according to the running file number being worked on.  This is the default for items in the **input** and **output** fields.
                 * 'image_num'  Index according to the running image number.  This index number does not start back at 0 with each file, but rather keeps incrementing.  This is the default for items in the **image** field that apply to the full image (i.e. not including **random_seed**, **image_pos**, **world_pos**, etc.).
                 * 'obj_num'  Index according to the running object number. This index number does not start back at 0 with each file or image, but rather keeps incrementing.  This is the default for **image.random_seed**.
@@ -462,10 +462,10 @@ Options are:
             * **repeat** = *int_value* (default = 1) How many times to repeat the same value before moving on.
             * **last** = *float_value* (optional; at most one of **last** and **nitems** is allowed)  Note: if **last** is provided, once a value passes **last**, the sequence will repeat starting with **first** again.
             * **nitems** = *int_value* (optional; at most one of **last** and **nitems** is allowed)  The number of items in the sequence before starting over again at **first**.  The default is to just keep incrementing forever.
-            * **index_key** = *str_value*  Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
+            * **index_key** = *str_value* (optional) Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
          * 'List'  Select items from a list.
             * **items** = *list* (required)  A list of *int_value* items.
-            * **index_key** = *str_value*  Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
+            * **index_key** = *str_value* (optional) Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
             * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
@@ -495,7 +495,7 @@ Options are:
         * 'Sequence'  Generate a sequence of values.
             * **first** = *bool_value* (default = False)  For bool, the only two values in the sequence are False and True, so **step** and **last** are not needed.
             * **repeat** = *int_value* (default = 1) How many times to repeat the same value before moving on.
-            * **index_key** = *str_value*  Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
+            * **index_key** = *str_value* (optional) Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
         * 'List'  Select items from a list.
             * **items** = *list* (required)  A list of *bool_value* items.
             * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)
