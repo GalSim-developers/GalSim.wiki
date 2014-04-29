@@ -365,6 +365,7 @@ Valid **output** fields are:
     * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the psf image to a different file (in the same directory as the main image).
     * **hdu** = *int_value* (either **file_name** or **hdu** is required) Write the psf image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
     * **dir** = *str_value* (default = **output.dir** if that is provided, else '.')  (Only relevant if **file_name** is provided.)
+    * **draw_method** = *str_value* (default = 'auto') The same options are available as for the **image.draw_method** item, but now applying to the rendering of the psf images.
 * **weight** = *dict* (optional)  You can optionally output the weight image (an inverse variance map of the noise properties).
     * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
@@ -468,7 +469,6 @@ Options are:
             * **index_key** = *str_value* (optional) Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
          * 'List'  Select items from a list.
             * **items** = *list* (required)  A list of *int_value* items.
-            * **index_key** = *str_value* (optional) Which number to use for indexing in the sequence. (See the description of this for *float_value* for more details.)
             * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
