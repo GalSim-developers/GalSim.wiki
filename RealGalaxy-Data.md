@@ -9,8 +9,8 @@ This modelling requires external data for the galaxy images and PSF models, whic
 
 Once you are at the Dropbox folder, download (1) the catalog file, (2) the 27 `real_galaxy_images` files, and (3) the 27 `real_galaxy_PSF_images` files.  All files in the dropbox can be downloaded at once by clicking the `Download` box at the top right corner.  (Clicking on individual files will not download the correct file.)
 
-2) For GalSim version 0.5.1 and later, a set of ~28 000 real galaxy images (a subset of galaxies for I<23.5), with original PSFs, can be downloaded from the GREAT3 server:
+2) For GalSim version 0.5.1 and later, a set of ~56 000 real galaxy images (I<23.5), with original PSFs, can be downloaded from the GREAT3 server:
 
 ### http://great3.projects.phys.ucl.ac.uk/leaderboard/data
 
-near the bottom, under "Other Data Files".  The tarball is roughly 2 GB and contains catalogs and images with a README.  Note that the file format differs somewhat based on GalSim updates.
+near the bottom, under "Other Data Files".  The tarball is roughly 4 GB and contains catalogs and images with a README.  Note that the file format differs somewhat based on GalSim updates.
