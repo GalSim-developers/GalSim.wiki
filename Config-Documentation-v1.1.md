@@ -293,6 +293,14 @@ Valid **image** fields are:
         * 'Fits' reads a WCS from a FITS file.  Most common WCS types are implemented, but if the file uses something a bit unusual, the success of the read may depend on what other python packages you have installed.  See the documentation of **FitsWCS** for more details.
             * **file_name** = *str_value* (required) The name of the FITS file.
             * **dir** = *str_value* (default='.')
+        * 'Tan' implements a tangent-plane projection of the celestial sphere around a given right ascension and declination.  There is an arbitrary Jacobian matrix relating the image coordinates to the coordinates in the tangen plane.
+            * **dudx** = *float_value* (required) dudx
+            * **dudy** = *float_value* (required) dudy
+            * **dvdx** = *float_value* (required) dvdx
+            * **dvdy** = *float_value* (required) dvdy
+            * **ra** = *angle_value* (required) the right ascension of the tangent point
+            * **dec** = *angle_value* (required) the declination of the tangent point
+            * **unit** = *str_value* (default = 'arcsec') the units to use for the intermediate (u,v) coordinates.  Options are 'arcsec', 'arcmin', 'deg', 'rad', 'hr'.
     * **origin** = *pos_value* (default = (0,0))  Optionally set the image coordinates to use as the origin position, if not (x,y) = (0,0).  Special: You can also specify **origin** to be 'center', in which case the origin is taken to be the center of the image rather than the corner.
     * **world_origin** = *pos_value* (default = (0,0))  Optionally set the world coordinates to use as the origin position, if not (u,v) = (0,0).  (Not available for the celestial WCS types, 'RaDecFunction', 'Fits', and 'Tan'.)
 * **retry_failures** = *int_value* (default = 0) How many times to retry the construction of a GSObject if there is any kind of failure.  For example, you might have a random shear value that technically may come back with |g| > 1, but it should be very rare.  So you might set it to retry once or twice in that case.  If this is > 0, then after a failure, the code will wait 1 second (in case the failure was related to memory usage on the machine), and then try again up to this many times.
