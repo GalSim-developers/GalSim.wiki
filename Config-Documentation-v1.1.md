@@ -293,7 +293,7 @@ Valid **image** fields are:
         * 'Fits' reads a WCS from a FITS file.  Most common WCS types are implemented, but if the file uses something a bit unusual, the success of the read may depend on what other python packages you have installed.  See the documentation of **FitsWCS** for more details.
             * **file_name** = *str_value* (required) The name of the FITS file.
             * **dir** = *str_value* (default='.')
-        * 'Tan' implements a tangent-plane projection of the celestial sphere around a given right ascension and declination.  There is an arbitrary Jacobian matrix relating the image coordinates to the coordinates in the tangen plane.
+        * 'Tan' implements a tangent-plane projection of the celestial sphere around a given right ascension and declination.  There is an arbitrary Jacobian matrix relating the image coordinates to the coordinates in the tangent plane.
             * **dudx** = *float_value* (required) dudx
             * **dudy** = *float_value* (required) dudy
             * **dvdx** = *float_value* (required) dvdx
