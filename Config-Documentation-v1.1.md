@@ -268,8 +268,8 @@ Valid **image** fields are:
             * **read_noise** = *float_value* (default = 0.0)  The CCD read noise in ADU.
         * 'COSMOS' provides spatially correlated noise of the sort found in the F814W HST COSMOS science images described by Leauthaud et al (2007).  The point variance (given by the zero distance correlation function value) may be normalized by the user as required, as well as the dimensions of the correlation function.
             * **file_name** = *str_value* (required) The path and filename of the FITS file containing the correlation function data used to generate the COSMOS noise field.  The relevant file 'acs_I_unrot_sci_20_cf.fits' is included in the GalSim repository in the examples/data/ directory, so **file_name** will very commonly simply need to be '/YOUR/REPO/PATH/GalSim/examples/data/acs_I_unrot_sci_20_cf.fits'.
-            * **dx_cosmos** = *float_value* (default=0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale dx_cosmos adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that dx_cosmos takes the value corresponding to 0.03 arcsec in your chosen system.
-            * **variance** = *float_value* (default=0.) Scale the point variance of the noise field to the desired value, equivalent to scaling the correlation function to have this value at zero separation distance.  Choosing the default scaling of 0. uses the variance in the original COSMOS noise fields.
+            * **dx_cosmos** = *float_value* (default = 0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale dx_cosmos adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that dx_cosmos takes the value corresponding to 0.03 arcsec in your chosen system.
+            * **variance** = *float_value* (default = 0.) Scale the point variance of the noise field to the desired value, equivalent to scaling the correlation function to have this value at zero separation distance.  Choosing the default scaling of 0. uses the variance in the original COSMOS noise fields.
 * **wcs** = *dict* (optional)  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **PixelScale**)
         * 'PixelScale' implements a regular square pixel grid.  If you do not specify any **wcs** item, this is what will be used, and the scale will be the **image.pixel_scale** value.
@@ -292,7 +292,7 @@ Valid **image** fields are:
             * **dec_func** = *str_value* (required) A string that can be turned into the function dec(x,y) via the python command `eval('lambda x,y : ' + decfunc)`.
         * 'Fits' reads a WCS from a FITS file.  Most common WCS types are implemented, but if the file uses something a bit unusual, the success of the read may depend on what other python packages you have installed.  See the documentation of **FitsWCS** for more details.
             * **file_name** = *str_value* (required) The name of the FITS file.
-            * **dir** = *str_value* (default='.')
+            * **dir** = *str_value* (default = '.')
         * 'Tan' implements a tangent-plane projection of the celestial sphere around a given right ascension and declination.  There is an arbitrary Jacobian matrix relating the image coordinates to the coordinates in the tangent plane.
             * **dudx** = *float_value* (required) du/dx
             * **dudy** = *float_value* (required) du/dy
