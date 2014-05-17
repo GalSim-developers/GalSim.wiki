@@ -294,10 +294,10 @@ Valid **image** fields are:
             * **file_name** = *str_value* (required) The name of the FITS file.
             * **dir** = *str_value* (default='.')
         * 'Tan' implements a tangent-plane projection of the celestial sphere around a given right ascension and declination.  There is an arbitrary Jacobian matrix relating the image coordinates to the coordinates in the tangent plane.
-            * **dudx** = *float_value* (required) dudx
-            * **dudy** = *float_value* (required) dudy
-            * **dvdx** = *float_value* (required) dvdx
-            * **dvdy** = *float_value* (required) dvdy
+            * **dudx** = *float_value* (required) du/dx
+            * **dudy** = *float_value* (required) du/dy
+            * **dvdx** = *float_value* (required) dv/dx
+            * **dvdy** = *float_value* (required) dv/dy
             * **ra** = *angle_value* (required) the right ascension of the tangent point
             * **dec** = *angle_value* (required) the declination of the tangent point
             * **unit** = *str_value* (default = 'arcsec') the units to use for the intermediate (u,v) coordinates.  Options are 'arcsec', 'arcmin', 'deg', 'rad', 'hr'.
