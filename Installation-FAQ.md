@@ -515,7 +515,7 @@ The reason that building Boost.Python fails is that `b2` cannot find the standar
     cd ~/canopy/include
     ln -s /Applications/Canopy.app/appdata/canopy-1.3.0.1715.macosx-x86_64/Canopy.app/Contents/include/python2.7
 
-Note: when using a different Canopy version number, the line above should of course be modified to point to the installed version you wish to link, e.g. `ln -s /Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7`.
+Note: when using a different Canopy version number, the line above should of course be modified to point to the installed version you wish to link.  The above is just an example case for version 1.3.0.1715.
 
 Also, your Canopy directory might be found instead at a directory that looks something like:
 
