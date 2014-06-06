@@ -515,7 +515,11 @@ The reason that building Boost.Python fails is that `b2` cannot find the standar
     cd ~/canopy/include
     ln -s /Applications/Canopy.app/appdata/canopy-1.3.0.1715.macosx-x86_64/Canopy.app/Contents/include/python2.7
 
-When using a different Canopy version number, the line above should of course be modified to point to the installed version you wish to link, e.g. `ln -s /Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7`.
+Note: when using a different Canopy version number, the line above should of course be modified to point to the installed version you wish to link, e.g. `ln -s /Applications/Canopy.app/appdata/canopy-<version_number>.macosx-x86_64/Canopy.app/Contents/include/python2.7`.
+
+Also, your Canopy directory might be found instead at a directory that looks something like:
+
+    ~/Library/Enthought/Canopy_64bit/System/include
 
 If you don't want to modify your personal Canopy tree, you could instead add the necessary include path to the boost build config. This involves adding the following line to `<BOOST>/tools/build/v2/user-config.jam` (note that spaces are important here):
 
