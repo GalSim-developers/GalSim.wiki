@@ -21,5 +21,4 @@ After tagging:
 * Ask Dustin to get it on homebrew.
 * Ask Rachel to update macports Portfiles.
 * E-mail galsim-announce list about new tagged version.
-* Check Jenkins and online documentation to make sure it's all properly updated
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
