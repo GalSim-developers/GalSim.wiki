@@ -16,7 +16,7 @@ git push -u origin releases/M.m
 where M,m are major/minor version numbers, and r is the revision.  So, the tag is something like v1.0.0, and the branch is releases/1.0.  The last two steps (making the new releases branch) only have to be done for the first revision, r=0.
 
 After tagging:
-* After a new major or minor version (i.e. not just a bugfix revision), update the version number in base.py to M.(m+1) (with no revision number).
+* After a new major or minor version (i.e. not just a bugfix revision), update the version number in galsim/__init__.py to M.(m+1) (with no revision number).
 * Ask Dustin to get it on homebrew.
 * Ask ?? to update macports Portfiles.
 * Ask Mike to get it on fink.
