@@ -1,7 +1,7 @@
 Before tagging:
 * Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.
 * Update the version number in base.py to the full M.m.r version number.
-* Update README, INSTALL, wiki, Doxyfile, macports Portfiles
+* Update README, INSTALL, wiki, Doxyfile
 * Ask Joe to update the online Doxygen documentation to correspond to the current master branch, and change the link name to reflect the new version number.
 * Finally, update any broken links in the quick reference guide and check for any other ways that it might be out of date.
 
@@ -17,7 +17,9 @@ where M,m are major/minor version numbers, and r is the revision.  So, the tag i
 
 After tagging:
 * After a new major or minor version (i.e. not just a bugfix revision), update the version number in base.py to M.(m+1) (with no revision number).
-* Get it onto fink, homebrew.
+* Ask Dustin to get it on homebrew.
+* Ask ?? to update macports Portfiles.
+* Ask Mike to get it on fink.
 * E-mail galsim-announce list about new tagged version.
 * Check Jenkins and online documentation to make sure it's all properly updated
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
