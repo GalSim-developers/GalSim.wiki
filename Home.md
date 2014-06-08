@@ -10,7 +10,7 @@ Welcome to the GalSim Wiki!
 
 #### [Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
-#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.0)
+#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.1)
 
 Some relevant files from the repository:
 
