@@ -8,7 +8,7 @@ If you've completed some piece of code that you want to have merged into master,
 * Make sure that the new code conforms to our code guidelines, for example no tabs (4 spaces), 100 character line width.
 * If the change is sufficiently major, update the quick reference guide in doc/ref/ (the .tex file) and the PDF version in doc/ .
 * Make sure you can still run all demos using python and config.  The easiest way is: "cd examples", "./check_yaml", "./check_json".
-* Make sure any new files have GPL at the top.
+* Make sure any new files have BSD license at the top.
 * Depending on the nature of the change, check whether updates to README and INSTALL are needed.
 * If your update has changed the available options in config, then prepare an update to the config wiki page.  However, this change should not be included until the new code is on master.
 * Finally, on the GitHub site, go to "Code".  Then click the green "Compare and Review" button.  Your branch is probably in the "Example Comparisons" list, so click on it.  If not, select it for the "compare" branch.
