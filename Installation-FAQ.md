@@ -404,7 +404,23 @@ for file in glob.glob('[INCLUDE_PATH]/boost/fusion/tuple/detail/preprocessed/*.h
 
 (c.f. [Issue #517](https://github.com/GalSim-developers/GalSim/issues/517))
 
-This happened when OSX upgraded to clang version 5.1.  They used to allow this particular construction, but apparently it's some edge case in the C++ standard that is technically illegal.  Rather than just give a warning about it, they decided to go straight to making it a compiler error.
+With the latest version of XCode, you may see errors that look like:
+```
+include/tmv/TMV_Permutation.h:471:28: error: friend declaration specifying a default argument must be a definition
+        friend inline void QRP_Decompose(
+                           ^
+include/tmv/TMV_Permutation.h:476:28: error: friend declaration specifying a default argument must be a definition
+        friend inline void QRP_Decompose(
+                           ^
+include/tmv/TMV_Permutation.h:852:17: error: friend declaration specifying a default argument must be the only declaration
+    inline void QRP_Decompose(
+                ^
+include/tmv/TMV_Permutation.h:471:28: note: previous declaration is here
+        friend inline void QRP_Decompose(
+                           ^
+```
+
+This started happening when OSX upgraded to clang version 5.1.  Clang used to allow this particular construction, but apparently it's some edge case in the C++ standard that is technically illegal.  Rather than just give a warning about it, they decided to go straight to making it a compiler error.
 
 Anyway, it was fixed in TMV version 0.72, so the solution is to install that.
 
