@@ -19,6 +19,7 @@
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#what-should-i-do-for-an-error-iomanip64-error-expected-an-expression)
     - [What should I do about "Undefined symbols for architecture x86_64:" errors?](#what-should-i-do-about-undefined-symbols-for-architecture-x86_64-errors)
     - [What should I do about "no newline at end of file" errors?](#what-should-i-do-about-no-newline-at-end-of-file-errors)
+    - [What should I do about "friend declaration specifying a default argument must be a definition" errors?(#what-should-i-do-about-friend-declaration-specifying-a-default-argument-must-be-a-definition-errors)
 3. Runtime and testing errors
     - [What should I do if "scons tests" crashes without finishing?](#what-should-i-do-if-scons-tests-crashes-without-finishing)
     - [What should I do if "scons tests" gives errors about wrong architecture?](#what-should-i-do-if-scons-tests-gives-errors-about-wrong-architecture)
@@ -395,6 +396,17 @@ for file in glob.glob('[INCLUDE_PATH]/boost/fusion/tuple/detail/preprocessed/*.h
    print >> f, '\n'
    f.close()
 ```
+
+---
+
+### What should I do about "friend declaration specifying a default argument must be a definition" errors?
+
+(c.f. [Issue #517](https://github.com/GalSim-developers/GalSim/issues/517))
+
+This happened when OSX upgraded to clang version 5.1.  They used to allow this particular construction, but apparently it's some edge case in the C++ standard that is technically illegal.  Rather than just give a warning about it, they decided to go straight to making it a compiler error.
+
+Anyway, it was fixed in TMV version 0.72, so the solution is to install that.
+
 
 ===
 ## Runtime and testing errors
