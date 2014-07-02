@@ -128,7 +128,9 @@ Note: You probably need to rebuild TMV as well using the same fix.
 
 ##### Are you using Mac OSX 10.9 (Mavericks) (or later)?
 
-XCode version 5.1 included an upgrade to clang that doesn't like some of the v0.71 TMV header files.  In GalSim, this shows up as failing to find the TMV header, since using the header failed to compile.  The solution is to update your TMV installation to v0.72.
+(cf. [Issue #517 ](https://github.com/GalSim-developers/GalSim/issues/517))
+
+XCode version 5.1 included an upgrade to clang that doesn't like some of the v0.71 TMV header files.  In GalSim, this shows up as failing to find the TMV header, since using the header fails to compile.  The solution is to update your TMV installation to v0.72.
 
 ---
 ### Why does SCons fail to link TMV, even though it finds the right tmv_link file?
