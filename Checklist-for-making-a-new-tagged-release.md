@@ -22,3 +22,4 @@ After tagging:
 * Ask Rachel to update macports Portfiles.
 * E-mail galsim-announce list about new tagged version.
 * Put CHANGELOG stuff into HISTORY, make new blank CHANGELOG
+* If not just a revision release (i.e. the release has a new M.m), then update the "default branch" in the GitHub settings page to make the front page on GitHub point to the new release version.
