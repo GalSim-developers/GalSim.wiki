@@ -12,6 +12,9 @@ If you've completed some piece of code that you want to have merged into master,
 * Depending on the nature of the change, check whether updates to README and INSTALL are needed.
 * If your update has changed the available options in config, then prepare an update to the config wiki page.  However, this change should not be included until the new code is on master.
 * Finally, on the GitHub site, go to "Code".  Then click the green "Compare and Review" button.  Your branch is probably in the "Example Comparisons" list, so click on it.  If not, select it for the "compare" branch.
+* Make sure you are comparing your new branch to master.  It probably won't be, since the front page is the latest tag, rather than master now.  So click the base branch and change it to master.
+* Press Create Pull Request button.
+* Give a brief title. (We usually leave the branch number as the start of the title.)
 * Explain the major changes you are asking to be code reviewed.  Often it is useful to open a second tab in your browser where you can look through the diff yourself to remind yourself of all the changes you have made.
 
 **After the pull request is done and the branch has been merged into master, you can delete the branch.**
