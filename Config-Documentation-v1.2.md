@@ -76,7 +76,7 @@ We will go through each one in turn. As we do, some values will be called *float
 
 In addition each value will have one of (required) or (optional) or (default = _something_) to indicate whether the item is required or if there is some sensible default value.  The (optional) tag usually means that the action in question will not be done at all, rather than done using some default value. Also, sometimes no item is individually required, but one of several is.
 
-Sometimes a particular option is only available in conjunction with a particular **type**.  e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.  But **sigma** is not avalable for other PSF types.  This is indicated by putting the **sigma** item underneath the 'Gaussian' option.  On the other hand, other things may be available for every **type**.  e.g. all PSF types can be given some ellipticity with the **ellip** option.  This is indicated by putting the **ellip** item at the same intentation level as **type**.
+Sometimes a particular option is only available in conjunction with a particular **type**.  e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.  But **sigma** is not available for other PSF types.  This is indicated by putting the **sigma** item underneath the 'Gaussian' option.  On the other hand, other things may be available for every **type**.  e.g. all PSF types can be given some ellipticity with the **ellip** option.  This is indicated by putting the **ellip** item at the same indentation level as **type**.
 
 ### psf
 
@@ -113,7 +113,7 @@ Valid **psf** fields are:
         * **spher** = *float_value* (default = 0)The defocus value, using the Noll convention for the normalization. (Noll index 11)
         * **aberrations** = *list* (optional) This is an alternative way to specify the above aberrations.  You can just give them as a list of values using the Noll convention for the ordering, starting with defocus (Noll index 4).  Eventually, this will be the way to specify aberrations past spherical (Noll index 11), but for now that is as high as you are allowed.
         * **circular_pupil** = *bool_value* (default = True) Whether the pupil should be circular (True, the default) or square (False).
-        * **obscuration** = *float_value* (default = 0) The linear dimention of a central obscuration as a fraction of the pupil linear dimension.
+        * **obscuration** = *float_value* (default = 0) The linear dimension of a central obscuration as a fraction of the pupil linear dimension.
         * **nstruts** = *int_value* (default = 0) How many support struts to include.
         * **strut_thick** = *float_value* (default = 0.05) How thick the struts should be as a fraction of the pupil diameter.
         * **strut_angle** = *angle_value* (default = 0 degrees) The counter-clockwise angle between the vertical and one of the struts.  The rest will be spaced equally from there.
@@ -198,7 +198,7 @@ Valid **gal** fields are:
 * **magnify** or **magnification** = *float_value* (optional)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = *shear_value* (optional)  Shear the profile by a given shear.
 * **shift** = *pos_value* (optional)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
-* **resolution** = *float_value* (optinal)  Special: if the base profile allows a **half_light_radius** parameter, and the psf is able to calculate a **half_light_radius**, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the **half_light_radius** of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
+* **resolution** = *float_value* (optional)  Special: if the base profile allows a **half_light_radius** parameter, and the psf is able to calculate a **half_light_radius**, then it is permissible to specify a resolution: resolution = r_gal / r_psf  (where r_gal and r_psf are the half-light radii) in lieu of specifying the **half_light_radius** of the galaxy explicitly. This is especially useful if the PSF size is generated randomly.
 * **signal_to_noise** = *float_value* (optional)  You may specify a signal-to-noise value rather than a **flux**. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires **draw_method = 'fft'**.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
 * **redshift** = *float_value* (optional)  The redshift of the galaxy.  This is required when using **NFWHaloShear** or **NFWHaloMagnification**.
 
@@ -240,7 +240,7 @@ Valid **image** fields are:
 * **sky_level** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/arcsec^2
 * **sky_level_pixel** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/pixel
 * **index_convention** = *str_value* (default = 'FITS')  The convention for what to call the lower left pixel of the image.  The standard FITS convention is to call this pixel (1,1).  However, this can be counter-intuitive to people used to C or python indexing.  So if **index_convention** is 'C' or 'python' or '0', then the image origin will be considered (0,0) instead.  (While unnecessary to specify explicitly since it is the default, the (1,1) convention may be called 'FITS', 'Fortran' or '1'.)
-* **random_seed** = *int_value* (optional)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to pick a seed based on the system time.
+* **random_seed** = *int_value* (optional)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to get a seed from the system (/dev/urandom if possible, otherwise based on the time).
 * **draw_method** = *str_value* (default = 'auto')  Valid options are:
     * 'auto'  The default is normally equivalent to 'fft'.  However, if the object being rendered is simple (no convolution) and has hard edges (e.g. a Box or a truncated Moffat or Sersic), then it will switch to 'real_space', since that is often both faster and more accurate in these cases (due to ringing in Fourier space).
     * 'fft'  This method will convolve by the pixel (as well as convolving the galaxy and PSF if you have both) using a fast Fourier transform.
@@ -266,11 +266,11 @@ Valid **image** fields are:
             * **gain** = *float_value* (default = 1.0)  The CCD gain in e-/ADU.
             * **read_noise** = *float_value* (default = 0.0)  The CCD read noise in ADU.
         * 'COSMOS' provides spatially correlated noise of the sort found in the F814W HST COSMOS science images described by Leauthaud et al (2007).  The point variance (given by the zero distance correlation function value) may be normalized by the user as required, as well as the dimensions of the correlation function.
-            * **file_name** = *str_value* (required) The path and filename of the FITS file containing the correlation function data used to generate the COSMOS noise field.  The relevant file 'acs_I_unrot_sci_20_cf.fits' is included in the GalSim repository in the examples/data/ directory, so **file_name** will very commonly simply need to be '/YOUR/REPO/PATH/GalSim/examples/data/acs_I_unrot_sci_20_cf.fits'.
-            * **dx_cosmos** = *float_value* (default = 0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale dx_cosmos adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that dx_cosmos takes the value corresponding to 0.03 arcsec in your chosen system.
+            * **file_name** = *str_value* (optional) The path and filename of the FITS file containing the correlation function data used to generate the COSMOS noise field.  The default is to use the file packaged with GalSim as 'share/acs_I_unrot_sci_20_cf.fits', but this option lets you override this if desired.
+            * **cosmos_scale** = *float_value* (default = 0.03) The ACS coadd images in COSMOS have a pixel scale of 0.03 arcsec, and so the pixel scale **cosmos_scale** adopted in the representation of of the correlation function takes a default value of 0.03.  If you wish to use other units ensure that **cosmos_scale** takes the value corresponding to 0.03 arcsec in your chosen system.
             * **variance** = *float_value* (default = 0.) Scale the point variance of the noise field to the desired value, equivalent to scaling the correlation function to have this value at zero separation distance.  Choosing the default scaling of 0. uses the variance in the original COSMOS noise fields.
     * **whiten** = *bool_value* (default = False) Whether or not a noise-whitening procedure should be done on the image after it is drawn to make the noise uncorrelated (white noise).  Note: After the whitening process, there is white Gaussian noise in the image.  We subtract this much noise from the variance of whatever is given in the **image.noise** field.  However, unless this is **type = Gaussian**, the final noise field will not precisely match what you request.  e.g. 'Poisson' noise would have a portion of the variance be Gaussian rather than Poisson.  This probably does not matter in most cases, but if you are whitening, the most coherent noise profile is 'Gaussian', since that works seamlessly.
-    * **symmetrize** = *int_value* (default = no symmetrizing) The order at which to impose N-fold symmetry on the noise in the image after it is drawn, after which there will be correlated Gaussian noise with the desired symmetry in the image (usually much less than must be added to achieve a fully white noise field).  Similar caveats apply to this option as to the "whiten" option.
+    * **symmetrize** = *int_value* (default = None) The order at which to impose N-fold symmetry on the noise in the image after it is drawn, after which there will be correlated Gaussian noise with the desired symmetry in the image (usually much less than must be added to achieve a fully white noise field).  Similar caveats apply to this option as to the "whiten" option.
 * **wcs** = *dict* (optional)  Specify a WCS shear to apply to the image.
     * **type** = *str* (default = **PixelScale**)
         * 'PixelScale' implements a regular square pixel grid.  If you do not specify any **wcs** item, this is what will be used, and the scale will be the **image.pixel_scale** value.
@@ -288,7 +288,7 @@ Valid **image** fields are:
             * **vfunc** = *str_value* (required) A string that can be turned into the function v(x,y) via the python command `eval('lambda x,y : ' + vfunc)`.
             * **xfunc** = *str_value* (optional) A string that can be turned into the function x(u,v) of the inverse transformation via the python command `eval('lambda u,v : ' + xfunc)`.
             * **yfunc** = *str_value* (optional) A string that can be turned into the function y(u,v) of the inverse transformation via the python command `eval('lambda u,v : ' + yfunc)`.
-        * 'RaDecFunction' implements an arbitrary tranformation from image coordinates (x,y) to celestial coordinates (ra,dec) via two functions ra(x,y) and dec(x,y).  
+        * 'RaDecFunction' implements an arbitrary transformation from image coordinates (x,y) to celestial coordinates (ra,dec) via two functions ra(x,y) and dec(x,y).  
             * **ra_func** = *str_value* (required) A string that can be turned into the function ra(x,y) via the python command `eval('lambda x,y : ' + rafunc)`.
             * **dec_func** = *str_value* (required) A string that can be turned into the function dec(x,y) via the python command `eval('lambda x,y : ' + decfunc)`.
         * 'Fits' reads a WCS from a FITS file.  Most common WCS types are implemented, but if the file uses something a bit unusual, the success of the read may depend on what other python packages you have installed.  See the documentation of **FitsWCS** for more details.
@@ -347,8 +347,8 @@ Valid **input** fields are:
     * **omega_m** = *float_value* (default = 1-**omega_lam**)  
     * **omega_lam** = *float_value* (default = 1-**omega_m** or 0.7 if neither is specified)
 * **power_spectrum** defines a lensing power spectrum.  Connected with **PowerSpectrumShear** and **PowerSpectrumMagnification** value types described below.
-    * **e_power_function** = *str_value* (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.  Alternatively, it may be a file name from which a tabulated power specrum is read in.
-    * **b_power_function** = *str_value* (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'. Alternatively, it may be a file name from which a tabulated power specrum is read in.
+    * **e_power_function** = *str_value* (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the E-mode power function.  e.g. 'k**2'.  Alternatively, it may be a file name from which a tabulated power spectrum is read in.
+    * **b_power_function** = *str_value* (at least one of **e_power_function** and **b_power_function** is required)  A string describing the function of k to use for the B-mode power function.  e.g. 'k**2'. Alternatively, it may be a file name from which a tabulated power spectrum is read in.
     * **delta2** = *bool_value* (default = False)  Whether the function is really Delta^2(k) = k^2 P(k)/2pi rather than P(k).
     * **units** = *str_value*  (default = 'arcsec')  The appropriate units for k^-1.  The default is to use our canonical units, arcsec, for all position variables.  However, power spectra are often more appropriately defined in terms of radians, so that can be specified here to let GalSim handle the units conversion.  Other choices are arcmin or degrees.
     * **grid_spacing** = *float_value*  (required for 'Scattered' image type, automatic for 'Tiled')  The distance between grid points on which the power spectrum shears are instantiated.  
@@ -416,6 +416,19 @@ Options are:
             * **mean** = *float_value* (default = 0)
             * **min** = *float_value* (optional) Clip the distribution at some minimum.
             * **max** = *float_value* (optional) Clip the distribution at some maximum.
+        * 'RandomPoisson'  Generate random values from a Poisson deviate.
+            * **mean** = *int_value* (required) The mean value of the Poisson distribution.
+        * 'RandomBinomial'  Generate random values from a Binomial deviate.
+            * **N** = *int_value* (required) The number of "coin flips" for the distribution.
+            * **p** = *float_value* (default = 0.5) The probability of "heads" for each "coin flip".
+        * 'RandomWeibull'  Generate random values from a Weibull deviate.
+            * **a** = *float_value* (required) (Equivalent to k in the Wikipedia article)
+            * **b** = *float_value* (required) (Equivalent to lambda in the Wikipedia article)
+        * 'RandomGamma'  Generate random values from a Gamma deviate.
+            * **k** = *float_value* (required) The shape parameter.
+            * **theta** = *float_value* (required) The scale parameter.
+        * 'RandomChi2'  Generate random values from a Chi-square deviate.
+            * **n** = *float_value* (required) The number of degreed of freedom.
         * 'RandomDistribution'  Generate random values from a given probability distribution.
             * **function** = *str_value* (required) A string describing the function of x to use for the probability distribution.  e.g. 'x**2.3'.  Alternatively, it may be a file name from which a tabulated function (with columns of x, p(x)) is read in.
             * **x_min** = *float_value* (required unless **function** is a file name) The minimum value of x to use for the distribution.  (If **function** is a file name, the minimum value read in is taken as **x_min**.)
@@ -469,6 +482,11 @@ Options are:
         * 'Random'  Generate a random value uniformly distributed within a range.
             * **min** = *int_value* (required)
             * **max** = *int_value* (required)  Note: the range includes both **min** and **max**.
+        * 'RandomPoisson'  Generate random values from a Poisson deviate.
+            * **mean** = *int_value* (required) The mean value of the Poisson distribution.
+        * 'RandomBinomial'  Generate random values from a Binomial deviate.
+            * **N** = *int_value* (required) The number of "coin flips" for the distribution.
+            * **p** = *float_value* (default = 0.5) The probability of "heads" for each "coin flip".
         * 'Sequence'  Generate a sequence of values.
             * **first** = *int_value* (default = 0)
             * **step** = *int_value* (default = 1) The step size between items.
@@ -504,6 +522,8 @@ Options are:
             * **key** = *str_value* (required)
             * **num** = *int_value* (default = 0)  If **input.fits_header** is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value. 
+        * 'RandomBinomial'  Generate random values from a Binomial deviate with N=1.  Note: the default case with **p** = 0.5 is equivalent to the 'Random' type.  So this would normally be used for random booleans with a different probability of True.
+            * **p** = *float_value* (default = 0.5) The probability of True.
         * 'Sequence'  Generate a sequence of values.
             * **first** = *bool_value* (default = False)  For bool, the only two values in the sequence are False and True, so **step** and **last** are not needed.
             * **repeat** = *int_value* (default = 1) How many times to repeat the same value before moving on.
