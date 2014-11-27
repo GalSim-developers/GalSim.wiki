@@ -120,6 +120,8 @@ Valid **psf** fields are:
         * **oversampling** = *float_value* (default = 1.5) How much oversampling of the internal image is needed relative to the Nyquist scale of the corresponding Airy profile.  The more aberrated the PSF, the higher this needs to be.
         * **pad_factor** = *float_value* (default = 1.5) How much padding to put around the edge of the internal image of the PSF.
         * **max_size** = *float_value* (optional) If the PSF will only be used to draw images of some size, you can set the OpticalPSF class to not build the internal image of the PSF (much) larger than that.  This can help speed up calculations if GalSim natively decides to build a very large image of the PSF, when the wings never actually affect the final image.
+        * **pupil_plane_im** = *str_value* (optional) Instead of using strut-related parameters to define the pupil plane geometry, you can use this parameter to specify a file-name containing an image of the pupil plane.
+        * **pupil_angle** = *angle_value* (default = 0 degrees) When specifying a pupil_plane_im, use this parameter to rotate it by some angle defined counter-clockwise with respect to the vertical.
     * 'Sum' or 'Add'  Add several profiles together.
         * **items** = *list* (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together.
