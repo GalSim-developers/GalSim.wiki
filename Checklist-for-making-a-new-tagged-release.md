@@ -1,7 +1,7 @@
 Before tagging:
 * Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.
 * Update the version and `__version__` number in `__init__.py` to the full M.m.r version number.
-* Update README, INSTALL, wiki, Doxyfile
+* Update README.md, Doxyfile, wiki pages with new version number.
 * Ask Joe to update the online Doxygen documentation to correspond to the current master branch, and change the link name to reflect the new version number.
 * Finally, update any broken links in the quick reference guide and check for any other ways that it might be out of date.
 
