@@ -33,7 +33,7 @@ and mess things up.  You need to fix this:
 
     install_name_tool -id  $PWD/libpython2.7.dylib libpython2.7.dylib
 
-now if you do the `otool -L libpython2.7.dylib` the first entry should
+Now if you do the `otool -L libpython2.7.dylib` the first entry should
 have the full path.
 
 Now make the same change to the stack supplied boost library.
