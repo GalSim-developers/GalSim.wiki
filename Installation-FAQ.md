@@ -5,6 +5,7 @@
     - [How can I tell SCons where to look for certain header files or libraries?](#how-can-i-tell-scons-where-to-look-for-certain-header-files-or-libraries)
     - [How do I get SCons to forget options I previously set?](#how-do-i-get-scons-to-forget-options-i-previously-set)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#in-mac-osx-can-i-use-finkport-to-handle-all-my-galsim-library-dependencies)
+    - [Can I use the LSST stack for my dependencies?]
 2. SCons fails to build
     - [What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?](#what-should-i-do-about-ld-library-not-found-for--lgomp-when-building-tmv-on-mac-osx-109)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#why-cant-scons-find-tmvh-even-though-i-give-it-the-correct-directory-as-tmv_dir)
@@ -97,6 +98,13 @@ matching packages/versions found)
 Exiting with failure.
 ```
 even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8), xcode to fink really means the XCode Command Line Tools.  So, after installing a new version of XCode, you also need to open XCode, go to Preferences, Downloads tab, and update the "Command Line Tools" there.  This fixed the problem in that case.
+
+##### Can I use the LSST stack for my dependencies?
+
+Yes, for everything except TMV.  
+
+See a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about dealing with the 
+issues from an Anaconda bug, though.
 
 ===
 ## SCons fails to build
@@ -208,6 +216,8 @@ for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently
 #### Are you using Anacondo Python on OSX?
 
 It seems that there is a bug in Anaconda Python where it doesn't install its libraries in a normal way, so GalSim can have trouble linking to the right Python libraries.  This was reported in [this StatckOverflow question](http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda), which in turn points to [this question](http://stackoverflow.com/questions/22575527/boost-python-python-linkage-error), which has a hacky solution that was claimed to work.
+
+See also a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about installing GalSim with the LSST stack that deals with this problem.
 
 ---
 ### Why is SCons unable to compile a file with #include "boost/python.hpp"?
