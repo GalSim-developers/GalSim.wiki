@@ -5,7 +5,7 @@
     - [How can I tell SCons where to look for certain header files or libraries?](#how-can-i-tell-scons-where-to-look-for-certain-header-files-or-libraries)
     - [How do I get SCons to forget options I previously set?](#how-do-i-get-scons-to-forget-options-i-previously-set)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#in-mac-osx-can-i-use-finkport-to-handle-all-my-galsim-library-dependencies)
-    - [Can I use the LSST stack for my dependencies?]
+    - [Can I use the LSST stack for my dependencies?](#can-i-use-the-lsst-stack-for-my-dependencies)
 2. SCons fails to build
     - [What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?](#what-should-i-do-about-ld-library-not-found-for--lgomp-when-building-tmv-on-mac-osx-109)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#why-cant-scons-find-tmvh-even-though-i-give-it-the-correct-directory-as-tmv_dir)
