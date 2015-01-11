@@ -1,4 +1,4 @@
-##### Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 and the Winter 2014 DM stack.  
+Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 and the Winter 2014 DM stack.  
 
 The stack+anaconda should contain all
 dependencies except for TMV which you will need to build yourself.
