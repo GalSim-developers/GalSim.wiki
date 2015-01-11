@@ -3,6 +3,7 @@ Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 
 The stack+anaconda should contain all
 dependencies except for TMV which you will need to build yourself.
 
+-----
 ##### Update: 
 Later versions of the LSST DM stack fix the problem with the anaconda library (if you let LSST install anaconda for you, that is), so none of the below machinations with `install_name_tool` are necessary.
 
