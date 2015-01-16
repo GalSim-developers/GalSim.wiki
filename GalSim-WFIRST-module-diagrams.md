@@ -1,2 +1,2 @@
 The following diagram was provided by Jeffrey Kruk to illustrate the various coordinate systems used to describe WFIRST and the wide-field imager:
-![](https://www.dropbox.com/s/juddvhv4jn669cy/wfirst_diagram.png?dl=0)
+![](http://www.andrew.cmu.edu/user/rmandelb/wfirst_diagram.png)
