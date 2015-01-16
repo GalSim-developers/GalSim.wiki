@@ -13,6 +13,7 @@ Welcome to the GalSim Wiki!
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
 #### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.1)
 #### [Paper](http://arxiv.org/abs/1407.7676), including details of the algorithms and code validation
+#### [WFIRST module diagrams](https://github.com/GalSim-developers/GalSim/wiki/GalSim-WFIRST-module-diagrams)
 
 Some relevant files from the repository:
 
