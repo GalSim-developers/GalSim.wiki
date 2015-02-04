@@ -11,6 +11,6 @@ Once you are at the Dropbox folder, download (1) the catalog file, (2) the 27 `r
 
 2) For GalSim version 0.5.1 and later, a set of ~56 000 real galaxy images (I<23.5), with original PSFs, can be downloaded from the GREAT3 server:
 
-### http://great3.projects.phys.ucl.ac.uk/leaderboard/data
+### http://great3.jb.man.ac.uk/leaderboard/data
 
 near the bottom, under "Other Data Files".  The tarball is roughly 4 GB and contains catalogs and images with a README.  Note that the file format differs somewhat based on GalSim updates.
