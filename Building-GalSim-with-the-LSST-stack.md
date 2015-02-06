@@ -7,6 +7,14 @@ dependencies except for TMV which you will need to build yourself.
 ##### Update: 
 Later versions of the LSST DM stack fix the problem with the anaconda library (if you let LSST install anaconda for you, that is), so the below machinations with `install_name_tool` are no longer necessary.
 
+For the moment, you can get the fixed installation with
+
+    bash newinstall_galsim.sh
+
+(This will eventually not be necessary.)  Then you can get the latest release of GalSim with
+
+    eups distrib install GalSim 1.2
+
 -----
 Useful references related to problems with GalSim and boost and boost generally:
 
