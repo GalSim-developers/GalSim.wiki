@@ -11,7 +11,7 @@ For the moment, you can get the fixed installation with
 
     bash newinstall_galsim.sh
 
-(This will eventually not be necessary.)  Then you can get the latest release of GalSim with
+(This will eventually not be necessary.)  Then, after the normal stack installation is complete, you can get the latest release of GalSim with
 
     eups distrib install GalSim 1.2
 
