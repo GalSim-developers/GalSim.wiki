@@ -457,6 +457,7 @@ The first thing to do is to run nosetests yourself with more verbose output to n
 This seems to indicate a problem with your ATLAS installation.  Two possibly useful links to help you fix the problem are:
 
 http://sourceforge.net/p/math-atlas/support-requests/873/
+
 http://math-atlas.sourceforge.net/atlas_install/node21.html
 
 If you don't want to go through the effort of figuring this out, then another solution is to rebuild TMV to use either a different BLAS if there is another one on your system (see the TMV manual for options for doing this), or no BLAS library at all (with the option `WITH_BLAS = false`).
