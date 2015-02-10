@@ -367,7 +367,9 @@ This seems to happen when two libraries (i.e. GalSim and something else like boo
 Here are some sites that discuss this issue in more detail:
 
 http://stackoverflow.com/questions/20134223/building-a-boost-python-application-on-macos-10-9-mavericks
+
 http://stackoverflow.com/questions/18389799/boost-python-undefined-symbols-error-even-though-the-lib-files-are-linked
+
 http://stackoverflow.com/questions/18139710/using-c11-in-macos-x-and-compiled-boost-libraries-conundrum
 
 The last one recommends installing boost via:
