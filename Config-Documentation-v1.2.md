@@ -1,4 +1,4 @@
-This documentation is for GalSim version 1.2 (still in development).
+This documentation is for GalSim version 1.2.
 
 1. [Overview](#overview)
 2. [Top level fields](#the-top-level-fields)
