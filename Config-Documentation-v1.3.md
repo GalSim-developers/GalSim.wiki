@@ -102,7 +102,9 @@ Valid **psf** fields are:
         * **fwhm** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
         * **half_light_radius** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
     * 'OpticalPSF'  A PSF from aberrated telescope optics.
-        * **lam_over_diam** = *float_value* (required)
+        * **lam_over_diam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required)
+        * **lam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required).  This should be the wavelength in nanometers.
+        * **diam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required).  This should be the telescope diameter in meters.
         * **defocus** = *float_value* (default = 0) The defocus value, using the Noll convention for the normalization. (Noll index 4)
         * **astig1** = *float_value* (default = 0) The astigmatism in the y direction, using the Noll convention for the normalization. (Noll index 5)
         * **astig2** = *float_value* (default = 0) The astigmatism in the x direction, using the Noll convention for the normalization. (Noll index 6)
@@ -122,6 +124,7 @@ Valid **psf** fields are:
         * **max_size** = *float_value* (optional) If the PSF will only be used to draw images of some size, you can set the OpticalPSF class to not build the internal image of the PSF (much) larger than that.  This can help speed up calculations if GalSim natively decides to build a very large image of the PSF, when the wings never actually affect the final image.
         * **pupil_plane_im** = *str_value* (optional) Instead of using strut-related parameters to define the pupil plane geometry, you can use this parameter to specify a file-name containing an image of the pupil plane.
         * **pupil_angle** = *angle_value* (default = 0 degrees) When specifying a pupil_plane_im, use this parameter to rotate it by some angle defined counter-clockwise with respect to the vertical.
+        * **scale_unit** = *galsim.AngleUnit* (default = galsim.arcsec) Units to be used for internal calculations when combining lam/diam.
     * 'Sum' or 'Add'  Add several profiles together.
         * **items** = *list* (required)  A list of profiles to be added.
     * 'Convolution' or 'Convolve'  Convolve several profiles together.
