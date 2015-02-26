@@ -17,4 +17,10 @@ If you've completed some piece of code that you want to have merged into master,
 * Give a brief title. (We usually leave the branch number as the start of the title.)
 * Explain the major changes you are asking to be code reviewed.  Often it is useful to open a second tab in your browser where you can look through the diff yourself to remind yourself of all the changes you have made.
 
-**After the pull request is done and the branch has been merged into master, you can delete the branch.**
+## After code review:
+
+* Once at least 1 and preferably 2 people have reviewed the code, and you have responded to all of their comments, we generally solicit for "any other comments" and give people a few more days before merging.
+* Click the **Merge pull request** button at the bottom of the PR page.
+* Click the **Delete branch** button.
+* If there are other open pull requests, it is generally good etiquette to merge your changes into those branches.
+* Please do not merge the new changes into other open branches that are not yet in PR.  (Unless you are the principal developer on the branch of course.)  Developers working on those branches may have unpushed commits, so you should let them do the merge from master when they are ready for it.
