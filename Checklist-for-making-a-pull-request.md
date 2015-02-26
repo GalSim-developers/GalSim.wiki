@@ -1,5 +1,7 @@
 If you've completed some piece of code that you want to have merged into master, below is a checklist for what you should do on the branch containing the new code before making a pull request (or after making it, if you do any substantial overhaul to the code then you should redo these steps):
 
+## Getting ready for a pull request:
+
 * Get the branch up to date, by merging in any recent changes from the master branch.
 * A final check that you can build the code: "scons", "scons install"
 * Make sure the unit tests still work: "scons tests".  Ideally there should be some new unit tests for the new functionality, unless the work is completely covered by existing unit tests.
@@ -11,7 +13,10 @@ If you've completed some piece of code that you want to have merged into master,
 * Make sure any new files have BSD license at the top.
 * Depending on the nature of the change, check whether updates to README and INSTALL are needed.
 * If your update has changed the available options in config, then update the Config Documentation page on the wiki.  The edit should be made to the page for the next version, not the current release version (which is the default Config Documentation page).
-* Finally, on the GitHub site, go to "Code".  Then click the green "Compare and Review" button.  Your branch is probably in the "Example Comparisons" list, so click on it.  If not, select it for the "compare" branch.
+
+## Making the request
+
+* On the GitHub site, go to "Code".  Then click the green "Compare and Review" button.  Your branch is probably in the "Example Comparisons" list, so click on it.  If not, select it for the "compare" branch.
 * Make sure you are comparing your new branch to master.  It probably won't be, since the front page is the latest release branch, rather than master now.  So click the base branch and change it to master.
 * Press Create Pull Request button.
 * Give a brief title. (We usually leave the branch number as the start of the title.)
