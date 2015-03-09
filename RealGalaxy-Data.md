@@ -7,7 +7,7 @@ This modelling requires external data for the galaxy images and PSF models, whic
 
 ### http://great3.jb.man.ac.uk/leaderboard/data
 
-near the bottom, under "Other Data Files".  The tarball (COSMOS_23.5_training_sample.tar.gz) is roughly 4 GB and contains catalogs and images with a README.  There is another tarball (great3_galaxy_selection_files.tar.gz) that contains parametric fits to the galaxy images, and other useful information, which is not strictly necessary in order to use the RealGalaxy functionality, but may be useful for learning other things about the galaxy sample.
+near the bottom, under "Other Data Files".  The tar ball ([COSMOS_23.5_training_sample.tar.gz](http://great3.jb.man.ac.uk/leaderboard/data/public/COSMOS_23.5_training_sample.tar.gz)) is roughly 4 GB and contains catalogs and images with a README.  There is another tar ball ([great3_galaxy_selection_files.tar.gz](http://great3.jb.man.ac.uk/leaderboard/data/public/great3_galaxy_selection_files.tar.gz)) that contains parametric fits to the galaxy images, and other useful information, which is not strictly necessary in order to use the RealGalaxy functionality, but may be useful for learning other things about the galaxy sample.  It is necessary to run the GREAT3 image simulation scripts.
 
 2) For GalSim version 0.5 and earlier, a set of ∼26 000 real galaxy images (for galaxies with I<22.5), with original PSFs, can be downloaded from the following Public Dropbox folder:
 
