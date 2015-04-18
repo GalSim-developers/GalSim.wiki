@@ -355,8 +355,10 @@ Valid **input** fields are:
         * 'pickle' Read from a python pickle file.
     * **key_split** = *str_value* (default = '.')  For specifying keys below the first level of the dictionary, use this string to split the key value into multiple strings.  e.g. If **key_split** = '.' (the default) then `key : galaxy_constants.redshift` would be parsed as `dict['galaxy_constants']['redshift']`.  Usually '.' is an intuitive choice, but if some of your key names have a '.' in them, then this would not work correctly, so you should pick something else.
 * **fits_header** lets you read from the header section of a FITS file.  Connected with 'FitsHeader' value type described below.
-    * **file_name** = *str_value* (required)  The name of the FITS file.
-    * **dir** = *str_value* (default = '.')  The directory the file is in.
+    * **file_name** = *str_value* (required) The name of the FITS file.
+    * **dir** = *str_value* (default = '.') The directory the file is in.
+    * **compression** = *str_value* (optional) The kind of compression if any.  The default is to base the compression on the file extension.  e.g. 'blah.fits.fz' implies Rice compression.  But it can also be specified explicitly.  Supported values are 'none', 'rice', 'gzip', 'bzip2', 'gzip_tile', 'hcompress', 'plio'.
+    * **hdu** = *int_value* (optional) Which HDU to read from the input file.  Default is 0 (the primary HDU), unless the compression implies that the first extension should be used.
     * **text_file** = *bool_value* (default = False) Whether the input file is actually a text file, rather than a binary FITS file.  Normally the file is taken to be a FITS file, but if this is True, then it will read it as a text file containing the header information, such as the .head file output from SCamp. 
 * **real_catalog** defines a catalog of real galaxy images.  Connected with **RealGalaxy** profile described above.
     * **file_name** = *str_value* (required)  The name of the file with the input catalog.
