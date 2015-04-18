@@ -172,6 +172,10 @@ Valid **gal** fields are:
         * **scale_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
         * **trunc** = *float_value* (optional)  The profile can be truncated to 0 at some radius if desired. The default is no truncation.
         * **flux_untruncated** = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
+    * 'Spergel'  A profile based on the Spergel (2010) paper with the form: I(r) ~ (r/scale_radius)^nu * K_nu(r/scale_radius) where K_nu is the modified Bessel function of the second kind.
+        * **nu** = *float_value* (required)
+        * **half_light_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
+        * **scale_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
     * 'RealGalaxy'  A real galaxy image, typically taken from a deep HST image, deconvolved by the original PSF.  Note that the deconvolution implies that this cannot be draw with photon shooting (**image.draw_method = 'phot'**). This requires that **input.real_catalog** be specified and uses the following fields:
         * **index** = *int_value* (default = 'Sequence' from 0 to **real_catalog.nobjects**-1; only one of **id** or **index** may be specified)  Which item in the catalog to use. Special: If **index** is either a 'Sequence' or 'Random' and **last** or **max** (respectively) is not specified, then it is automatically set to **real_catalog.nobjects-1**. (Even more special: If **index** is a 'Sequence' with **step** < 0 and **first** is not specified, then **first** is set to this and **last** is set to 0.)
         * **id** = *str_value* (only one of **id** or **index** may be specified)  The ID in the catalog of the object to use.
