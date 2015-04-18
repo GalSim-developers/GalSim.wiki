@@ -361,8 +361,8 @@ Valid **input** fields are:
     * **hdu** = *int_value* (optional) Which HDU to read from the input file.  Default is 0 (the primary HDU), unless the compression implies that the first extension should be used.
     * **text_file** = *bool_value* (default = False) Whether the input file is actually a text file, rather than a binary FITS file.  Normally the file is taken to be a FITS file, but if this is True, then it will read it as a text file containing the header information, such as the .head file output from SCamp. 
 * **real_catalog** defines a catalog of real galaxy images.  Connected with **RealGalaxy** profile described above.
-    * **file_name** = *str_value* (required)  The name of the file with the input catalog.
-    * **dir** = *str_value* (default = **.**)  The directory the file is in.
+    * **file_name** = *str_value* (optional)  The name of the file with the input catalog.  If omitted, it will try to use the standard catalog in the $PREFIX/share/galsim directory.  You can download the COSMOS catalog to that directory with the executable `galsim_download_cosmos`.
+    * **dir** = *str_value* (optional)  The directory the file is in.
     * **image_dir** = *str_value* (default = **dir**)  The directory containing the real galaxy images.
     * **noise_dir** = *str_value* (default = **dir**)  The directory containing the noise files.
     * **preload** = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start.  If **preload=True**, the bulk of the I/O time happens at the start of the processing.  If **preload=False**, there is approximately the same total I/O time (assuming you eventually use most of the image files referenced in the catalog), but it is spread over the various RealGalaxy objects that get built.
