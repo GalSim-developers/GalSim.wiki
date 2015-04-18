@@ -135,6 +135,13 @@ Valid **psf** fields are:
     * 'List'  Select profile from a list.
         * **items** = *list* (required)  A list of profiles.
         * **index** = *int_value* (default = 'Sequence' from 0 to len(items)-1)  Which item in the list to select each time.
+    * 'Box'  A rectangular boxcar profile: I(x,y) ~ Heaviside(width/2-|x|) Heaviside(height/2-|y|).
+        * **width** = *float_value* (required)  The full width of the profile.
+        * **height** = *float_value* (required)  The full height of the profile.
+    * 'Pixel'  A square boxcar profile: I(x,y) ~ Heaviside(scale/2-|x|) Heaviside(scale/2-|y|).  This is equivalent to a 'Box' type with **width** = **height** (called **scale** here).  Note however, that the default rendering method already correctly accounts for the pixel response, so normally you will not need to use this as part of the PSF (or galaxy).
+        * **scale** = *float_value* The pixel scale, which is the width and height of the pixel.
+    * 'TopHat'  A circular tophat profile: I(r) ~ Heaviside(radius-|r|)
+        * **radius** = *float_value* The radius of the circular tophat profile.
 * **flux** = *float_value* (default = 1.0)  Set the flux. This is usually not needed (or desired), since PSFs should always have unit flux. However, if you add two profiles together, you should either set **flux**=1.0 explicitly for the compound profile, or make sure the component profiles have (relative) fluxes set that sum to 1.0.
 * **dilate** or **dilation** = *float_value* (optional)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = *shear_value* (optional)  Shear the profile by a given shear to give the PSF some non-round shape.
@@ -800,3 +807,4 @@ There are a number of features that we are planning to add that are not currentl
 * Implement **gal.signal_to_noise** for **draw_method** = 'phot'.  (No issue yet.)
 
 * Implement aberrations past spherical (Noll index 11) in OpticalPSF.  (No issue yet.)
+
