@@ -10,6 +10,7 @@
     - [What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?](#what-should-i-do-about-ld-library-not-found-for--lgomp-when-building-tmv-on-mac-osx-109)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#why-cant-scons-find-tmvh-even-though-i-give-it-the-correct-directory-as-tmv_dir)
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#why-does-scons-fail-to-link-tmv-even-though-it-finds-the-right-tmv_link-file)
+    - [Why is SCons "Unable to get python include path python executable" on Ubuntu?] (why-is-scons-unable-to-get-python-include-path-python-executable-on-Ubuntu)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#why-is-scons-unable-to-build-a-python-loadable-module-using-the-python-executable)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#why-is-scons-unable-to-compile-a-file-with-include-boostpythonhpp)
     - [Why is SCons unable to run a program built with Boost.Python?](#why-is-scons-unable-to-run-a-program-built-with-boostpython)
@@ -185,6 +186,11 @@ As discussed in Issue #314, the current best workaround is to install TMV using 
 This will not cause a large slowdown in GalSim, as the use of the TMV linear algebra suite is fairly minimal.  We will update this FAQ if a better solution is found to this issue of using TMV+MKL+GalSim.
 
 Another option may be to use icpc as your compiler for both TMV and GalSim.  This usually works fine, but for the particular system in Issue #314, the user ran into a [bug](#iomanip) with icpc that prevented GalSim from compiling, so that turned out not to work either.
+
+---
+### Why is SCons "Unable to get python include path python executable" on Ubuntu?
+
+Please see [this stackoverflow question and answer](http://stackoverflow.com/questions/31551413/unable-to-get-python-include-path-python-executable-for-galsim/).
 
 ---
 ### Why is SCons "Unable to build a python loadable module using the python executable..."?
