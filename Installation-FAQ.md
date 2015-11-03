@@ -30,7 +30,7 @@
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#what-should-i-do-if-scons-tests-gives-errors-about-libmkl_mc3so-and-libmkl_defso-having-undefined-symbols)
     - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#what-should-i-do-if-scons-tests-gives-an-error-about-undefined-symbol-omp_get_num_procs)
     - [Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?](#is-it-a-problem-if-scons-tests-gets-to-the-end-of-the-dots-but-then-takes-a-really-long-time-before-finishing)
-    - [What if I get a segmentation fault when I try to use GalSim?]
+    - [What if I get a segmentation fault when I try to use GalSim?](#what-if-i-get-a-segmentation-fault-when-i-try-to-use-galsim)
 
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#what-should-i-do-for-warnings-about-cant-add-line-info-to-anonymous-symbol)
