@@ -30,6 +30,8 @@
     - [What should I do if "scons tests" gives errors about "libmkl_mc3.so" and "libmkl_def.so" having undefined symbols?](#what-should-i-do-if-scons-tests-gives-errors-about-libmkl_mc3so-and-libmkl_defso-having-undefined-symbols)
     - [What should I do if "scons tests" gives an error about "undefined symbol: omp_get_num_procs?](#what-should-i-do-if-scons-tests-gives-an-error-about-undefined-symbol-omp_get_num_procs)
     - [Is it a problem if "scons tests" gets to the end of the dots, but then takes a really long time before finishing?](#is-it-a-problem-if-scons-tests-gets-to-the-end-of-the-dots-but-then-takes-a-really-long-time-before-finishing)
+    - [What if I get a segmentation fault when I try to use GalSim?]
+
 4. Miscellaneous
     - [What should I do for warnings about "can't add line info to anonymous symbol"?](#what-should-i-do-for-warnings-about-cant-add-line-info-to-anonymous-symbol)
     - [In Mac OSX, what can I do if I'm having trouble getting Boost.Python to work with Enthought Canopy Python?](#in-mac-osx-what-can-i-do-if-im-having-trouble-getting-boostpython-to-work-with-enthought-canopy-python)
@@ -544,6 +546,19 @@ This happened to me on a MacOS 10.9 machine using both the system python and fin
 I don't exactly know what is going on, but I suspect it has something to do with Apple's POS BLAS library.  It's been buggy forever, and they still haven't fixed it -- hanging when in multithreaded mode being one of its bugs.  I think numpy normally uses an atlas library for its BLAS stuff, but pyfits might use Apple's BLAS library, so if that gets imported, the BLAS commands get dispatched to Apple's BLAS library instead, which then hangs forever.  This is just a guess really, but it seems plausible given the behavior I've been seeing.
 
 The solution for me was to install astropy and scipy.  (The latter is mostly because astropy.wcs requires scipy, so we gain that functionality as well.)  Once I did that, GalSim finds astropy.io.fits and prefers that to pyfits, so we don't end up importing pyfits, and the hang up doesn't happen anymore.
+
+### What if I get a segmentation fault when I try to use GalSim?
+
+Seg faults usually mean that the header files used for things to compile GalSim don't correspond to the libraries specified when linking (or possibly to the libraries loaded at runtime by python).  This can happen sometimes if you have multiple copies of some of the dependencies sitting around and the one in your LD_LIBRARY_PATH (or DYLD_LIBRARY_PATH) is not the same as what you told GalSim to use (or what it found on its own) when compiling.
+
+If you are using Anaconda on a Mac, it's likely that their boost installation is the problem.  Probably 
+[these instructions](#are-you-using-anacondo-python-on-osx) will be helpful to workaround this issue.
+
+If not (or if the above suggestion didn't work), the way to track down this kind of problem is usually to carefully check the library dependencies of the compiled libraries.  On a Mac, you check with `otool -L`.  On linux with `ldd`.
+
+Start with that command on both `lib/libgalsim.so` (or `.dylib` on the Mac) and also `galsim/_galsim.so`.  You're looking for a case where either the directory for the library is not explicit, so it will just take the first thing in the path or where the explicit directory is not the one you meant for GalSim to use when compiling.  Then it may be the case that the headers don't properly match the loaded library.
+
+The most common culprit for this kind of thing is the boost library, so pay special attention to that.  I promise, someday, we'll get rid of boost as a dependency, and in the meanwhile we apologize that it tends to give so many people trouble.
 
 ===
 ## Miscellaneous
