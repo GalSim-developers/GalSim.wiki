@@ -243,9 +243,9 @@ The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37). 
 ---
 ### Why is SCons unable to run a program built with Boost.Python?
 
-##### Are you trying to install on a Mavericks (OSX 10.9) system?
+##### Are you trying to install on a MacOS (10.9 or later) system?
 
-Read the answer to [this question](https://github.com/GalSim-developers/GalSim/wiki/Installation%20FAQ#wiki-stdlib), since that answer is probably relevant here.  In particular, you probably want to install boost with
+Read the answer to [this question](#what-should-i-do-about-undefined-symbols-for-architecture-x86_64-errors), since that answer is probably relevant here.  In particular, you probably want to install boost with
 
     ./bootstrap.sh
     ./b2 toolset=clang cxxflags="-stdlib=libc++" linkflags="-stdlib=libc++" install
@@ -367,7 +367,7 @@ scons EXTRA_FLAGS=-std=c++0x
 ---
 ### What should I do about "Undefined symbols for architecture x86_64:" errors?
 
-##### Is your machine using Mac 10.9 (Mavericks)?
+##### Is your machine using Mac (10.9 or later)?
 
 First, you should read about the problem with `clang++` masquerading as `g++` [here](#newosx).  However, there may still be problems even after explicitly using `CXX=clang++`.  If so, keep reading...
 
