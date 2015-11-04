@@ -137,7 +137,7 @@ There are a few options here:
 
 Note: You probably need to rebuild TMV as well using the same fix.
 
-##### Are you using Mac OSX 10.9 (Mavericks) (or later)?
+##### Are you using Mac OSX (10.9 or later)?
 
 (cf. [Issue #517 ](https://github.com/GalSim-developers/GalSim/issues/517))
 
@@ -367,7 +367,7 @@ scons EXTRA_FLAGS=-std=c++0x
 ---
 ### What should I do about "Undefined symbols for architecture x86_64:" errors?
 
-##### Is your machine using Mac (10.9 or later)?
+##### Is your machine a Mac (using OSX 10.9 or later)?
 
 First, you should read about the problem with `clang++` masquerading as `g++` [here](#newosx).  However, there may still be problems even after explicitly using `CXX=clang++`.  If so, keep reading...
 
