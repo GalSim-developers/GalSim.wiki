@@ -227,6 +227,8 @@ It seems that there is a bug in Anaconda Python where it doesn't install its lib
 
 See also a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about installing GalSim with the LSST stack that deals with this problem.
 
+And if all that fails, you may need to just forego the Anaconda boost and install boost [from source](http://www.boost.org/users/download/).
+
 ---
 ### Why is SCons unable to compile a file with #include "boost/python.hpp"?
 
@@ -551,7 +553,7 @@ The solution for me was to install astropy and scipy.  (The latter is mostly bec
 
 Seg faults usually mean that the header files used for things to compile GalSim don't correspond to the libraries specified when linking (or possibly to the libraries loaded at runtime by python).  This can happen sometimes if you have multiple copies of some of the dependencies sitting around and the one in your LD_LIBRARY_PATH (or DYLD_LIBRARY_PATH) is not the same as what you told GalSim to use (or what it found on its own) when compiling.
 
-If you are using Anaconda on a Mac, it's likely that their boost installation is the problem.  Probably 
+If you are using Anaconda on a Mac, it's likely that their boost installation is the problem.  Possibly 
 [these instructions](#are-you-using-anacondo-python-on-osx) will be helpful to workaround this issue.
 
 If not (or if the above suggestion didn't work), the way to track down this kind of problem is usually to carefully check the library dependencies of the compiled libraries.  On a Mac, you check with `otool -L`.  On linux with `ldd`.
