@@ -7,7 +7,8 @@ There are also some [generic types](#generic-types) that can be appropriate for 
 
 Each object type sets a number of other items that either must or may be present in the dict
 for the object (i.e. in the top level **psf** or **gal** field or farther down in the dict where
-an object is being defined, such is in a 'List' object type.)
+an object is being defined, such is in a 'List' object type).  These attributes are given as 
+bullet items for each type defined below.
 
 There are also some [other attributes](#other-attributes) that are allowed for any object (or
 sometimes just galaxies), regardless of what type they are.
@@ -61,10 +62,6 @@ which we describe near the bottom of this page.
 
 ## Galaxy Types
 
-* 'Gaussian'  A circular Gaussian profile: I(r) ~ exp(-r^2 / (2 sigma^2)).
-    * **sigma** = *float_value* (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
-    * **fwhm** = *float_value* (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
-    * **half_light_radius** = *float_value* (exactly one of **sigma**, **fwhm** or **half_light_radius** is required)
 * 'Exponential'  A radial exponential profile: I(r) ~ exp(-r/scale_radius).
     * **scale_radius** = *float_value* (exactly one of **scale_radius** or **half_light_radius** is required)
     * **half_light_radius** = *float_value* (exactly one of **scale_radius** or **half_light_radius** is required)
@@ -137,10 +134,11 @@ which we describe near the bottom of this page.
 
 ## Other Attributes:
 
-There are a number of attributes that are always allowed for any object type.
-First, any profile can be transformed in various ways.
+There are a number of transformation attributes that are always allowed for any object type.
 Some of these operations do not commute with each other, so the order is important.
-The following transformations will be applied in the order given here.
+The following transformations will be applied in the order given here, which corresponds
+roughly to when they occur to the light packet traveling through the universe.
+
 The first few, **flux**, **dilate**, **ellip**, and **rotate**, are typically used to define the 
 intrinsic profile of the object. 
 The next two, **magnify** and **shear**, are typically used to define how the profile is
@@ -178,28 +176,31 @@ def BuildCustomObject(config, base, ignore, gsparams, logger):
 
     @param config       The configuration dict of the object being built
     @param base         The base configuration dict.
-    @param ignore       A list of parameters that might be in the config dict, but which may be
-                        ignored.  i.e. it's not an error for these items to be present.
-    @param gsparams     An optional dict of items used to build a GSParams object (may be None).
+    @param ignore       A list of parameters that might be in the config dict, but
+                        which may be ignored.  i.e. it's not an error for these
+                        items to be present.
+    @param gsparams     An optional dict of items used to build a GSParams object
+                        (may be None).
     @param logger       An optional logger object to log progress (may be None).
 
     @returns gsobject, safe
     
-    The returned gsobject is the built GSObject instance, and safe is a bool value that indicates
-    whether the object is safe to reuse for future stamps (e.g. if all the parameters used to
-    build this object are constant and will not change for later stamps).
+    The returned gsobject is the built GSObject instance, and safe is a bool value
+    that indicates whether the object is safe to reuse for future stamps (e.g. if
+    all the parameters used to build this object are constant and will not change
+    for later stamps).
     """
     # If desired, log some output.
     if logger:
-        logger.debug("Starting work on building MyCustomType")
+        logger.debug("Starting work on building CustomObject")
 
-    # The gsparams are passed around using a dict so they can be easily added to.  At this
-    # point, we would typically conver them to a regular GSParams instance to use when building
-    # the GSObject.
+    # The gsparams are passed around using a dict so they can be easily added to.
+    # At this point, we would typically conver them to a regular GSParams instance
+    # to use when building the GSObject.
     if gsparams: 
         gsparams = galsim.GSParams( **gsparams )
 
-    # If you need a random number generator, the one to use is stored as base['rng']
+    # If you need a random number generator, this is the one to use.
     rng = base['rng']
 
     # Build the GSObject
@@ -219,19 +220,20 @@ Then, in the Python module, you need to register this function with some type na
 be the value of the **type** attribute that triggers running this function.
 ```python
 import galsim
-galsim.config.RegisterObjectType('MyCustomType', BuildCustomObject)
+galsim.config.RegisterObjectType('CustomObject', BuildCustomObject)
 ```
 
 If the builder will use a particular input type, you should let GalSim know this by specifying
 the `input_type` when registering.  E.g. if the builder expects to use an input **dict** file
 to define some properties that will be used, you would register this fact using
 ```python
-galsim.config.RegisterObjectType('MyCustomType', BuildCustomObject, input_type='dict')
+galsim.config.RegisterObjectType('CustomObject', BuildCustomObject, 
+                                 input_type='dict')
 ```
 
 The input object can be accessed in the build function as e.g.
 ```python
-    input_dict = galsim.config.GetInputObj('dict', config, base, 'MyCustomType')
+    input_dict = galsim.config.GetInputObj('dict', config, base, 'CustomObject')
     ignore = ignore + ['num']
 ```
 The last argument is just used to help give sensible error messages if there is some problem, 
