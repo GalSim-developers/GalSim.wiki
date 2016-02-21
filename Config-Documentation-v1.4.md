@@ -118,8 +118,9 @@ so this field will very often be omitted as well.
 We will go through each one in turn. As we do, some values will be called *float_value*,
 *int_value*, etc. These can either be a value directly (e.g. *float_value* could just be 1.5),
 or they can be a dict that describes how the value should be generated each time (e.g. a random
-number or a value read from an input catalog). We defer the descriptions of those to the next
-section "Setting values" that explains how you can specify each kind of value.
+number or a value read from an input catalog).
+See [Config Values](https://github.com/GalSim-developers/GalSim/wiki/Config-Values) for more
+information about how to specify these values.
 
 In addition each value will have one of (required) or (optional) or (default = _something_) to
 indicate whether the item is required or if there is some sensible default value.  The (optional)
