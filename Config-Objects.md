@@ -1,18 +1,18 @@
 GalSim defines a number of object types, which correspond to the GSObject types in the python code.
 Some are designed to be appropriate for describing PSFs and others for describing galaxies.
 GalSim does not enforce this distinction in any way; you can use any object type in the **psf**
-or **gal** fields.  But normally, the **psf** field would use types from the [PSF types](#psf_types)
-below, and the **gal** field would use types from the [galaxy types](#galaxy_types).  
-There are also some [generic types](#generic_types) that can be appropriate for either.
+or **gal** fields.  But normally, the **psf** field would use types from the [PSF types](#psf-types)
+below, and the **gal** field would use types from the [galaxy types](#galaxy-types).  
+There are also some [generic types](#generic-types) that can be appropriate for either.
 
 Each object type sets a number of other items that either must or may be present in the dict
 for the object (i.e. in the top level **psf** or **gal** field or farther down in the dict where
 an object is being defined, such is in a 'List' object type.)
 
-There are also some [other attributes](#other_attributes) that are allowed for any object (or
+There are also some [other attributes](#other-attributes) that are allowed for any object (or
 sometimes just galaxies), regardless of what type they are.
 
-And finally, it is possible to [define your own object type](#custom_types),
+And finally, it is possible to [define your own object type](#custom-types),
 which we describe near the bottom of this page.
 
 ## PSF Types
