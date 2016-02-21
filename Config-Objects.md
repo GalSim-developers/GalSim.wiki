@@ -176,27 +176,27 @@ def BuildCustomObject(config, base, ignore, gsparams, logger):
 
     @param config       The configuration dict of the object being built
     @param base         The base configuration dict.
-    @param ignore       A list of parameters that might be in the config dict, but
-                        which may be ignored.  i.e. it's not an error for these
-                        items to be present.
+    @param ignore       A list of parameters that might be in the config dict, 
+                        but which may be ignored.  i.e. it is not an error for
+                        these items to be present.
     @param gsparams     An optional dict of items used to build a GSParams object
                         (may be None).
     @param logger       An optional logger object to log progress (may be None).
 
     @returns gsobject, safe
     
-    The returned gsobject is the built GSObject instance, and safe is a bool value
-    that indicates whether the object is safe to reuse for future stamps (e.g. if
-    all the parameters used to build this object are constant and will not change
-    for later stamps).
+    The returned gsobject is the built GSObject instance, and safe is a bool 
+    value that indicates whether the object is safe to reuse for future stamps
+    (e.g. if all the parameters used to build this object are constant and will
+    not change for later stamps).
     """
     # If desired, log some output.
     if logger:
         logger.debug("Starting work on building CustomObject")
 
     # The gsparams are passed around using a dict so they can be easily added to.
-    # At this point, we would typically conver them to a regular GSParams instance
-    # to use when building the GSObject.
+    # At this point, we would typically conver them to a regular GSParams
+    # instance to use when building the GSObject.
     if gsparams: 
         gsparams = galsim.GSParams( **gsparams )
 
