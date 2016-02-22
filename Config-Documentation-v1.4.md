@@ -254,7 +254,7 @@ that dict, you could write for instance
 template : config.yaml:image
 ```
 
-The template field may appear anywhere in the config file, and where ever it is, the contents
+The template field may appear anywhere in the config file, and wherever it is, the contents
 of the other file will be a starting point for the current config dict, but you can replace
 or add values by specifying the new values you want for some field.  Fields that are not at
 the top level are specified using a `.` to proceed down the levels of the config hierarchy.
