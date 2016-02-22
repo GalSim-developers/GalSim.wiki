@@ -1,4 +1,4 @@
-## Principal Output Attributes
+## Output Field Attributes
 
 The **output** field indicates where to write the output files and what kind of output format
 they should be.  All output types use the following attributes to specify the location and number
@@ -11,7 +11,6 @@ of output files, or aspects of how to build and write the output files.
 * **skip** = *bool_value* (default = False) Specify files to skip.  This would normally be an evaluated boolean rather than simply True or False of course.  e.g. To only do the fifth file, you could use `skip : { type : Eval, str : 'ffile_num != 4' }`, which may be useful during debugging if you are trying to diagnose a problem in one particular file.
 * **noclobber** = *bool_value* (default = False) Specify whether to skip building files that already exist.  This may be useful if you are running close to the memory limit on your machine with multiprocessing.  e.g. You could use **nproc** > 1 for a first run using multiprocessing, and then run again with **nproc** = 1 and **noclobber** = True to clean up any files that failed from insufficient memory during the multiprocessing run.
 * **retry_io** = *int_value* (default = 0) How many times to retry the write command if there is any kind of failure.  Some systems have trouble with multiple concurrent writes to disk, so if you are doing a big parallel job, this can be helpful.  If this is > 0, then after an IOError exception on the write command, the code will wait an increasing number of seconds (starting with 1 for the first failure), and then try again up to this many times.
-
 
 ## Output Types
 
@@ -118,7 +117,6 @@ being built, which would typically be `base['output']`.
 Then, in the Python module, you need to register this function with some type name, which will
 be the value of the **type** attribute that triggers the use of this Builder object.
 ```python
-import galsim
 galsim.config.RegisterOutputType('CustomOutput', CustomOutputBuilder())
 ```
 Note that we register an instance of the class, not the class itself.  This opens up the
@@ -288,7 +286,6 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
 Then, in the Python module, you need to register this function with some type name, which will
 be the value of the attribute in the **output** field that triggers the use of this Builder object.
 ```python
-import galsim
 galsim.config.RegisterExtraOutputType('CustomExtraOutput', CustomExtraOutputBuilder())
 ```
 Again, note that we register an instance of the class, not the class itself.

@@ -219,7 +219,6 @@ the `items` attribute of a 'List' or 'Sum' object.
 Then, in the Python module, you need to register this function with some type name, which will
 be the value of the **type** attribute that triggers running this function.
 ```python
-import galsim
 galsim.config.RegisterObjectType('CustomObject', BuildCustomObject)
 ```
 
