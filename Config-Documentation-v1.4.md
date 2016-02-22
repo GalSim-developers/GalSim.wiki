@@ -131,13 +131,6 @@ indicate whether the item is required or if there is some sensible default value
 tag usually means that the action in question will not be done at all, rather than done using some
 default value. Also, sometimes no item is individually required, but one of several is.
 
-Sometimes a particular option is only available in conjunction with a particular **type**.
-e.g. If the PSF **type** is 'Gaussian', then the size could be specified as **sigma**.
-But **sigma** is not available for other PSF types.  This is indicated by putting the **sigma**
-item underneath the 'Gaussian' option.  On the other hand, other things may be available for
-every **type**.  E.g. all PSF types can be given some ellipticity with the **ellip** option.
-This is indicated by putting the **ellip** item at the same indentation level as **type**.
-
 ### **psf**
 
 The **psf** field defines the profile of the point-spread function (PSF). 
