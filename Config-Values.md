@@ -405,3 +405,66 @@ shift :
     theta : { type : Random }
 ```
 
+## Custom Value Types
+
+To define your own value type, you will need to write an importable Python module
+(typically a file in the current directory where you are running `galsim`, but it could also
+be something you have installed in your Python distro) with a function that will be used
+to generate the value you want from the parameters in the config dict.
+
+The generator function should have the following functional form:
+```python
+def GenerateCustomValue(config, base, value_type):
+    """Generate some kind of custom value given some configuration parameters
+
+    @param config       The configuration dict of the object being built
+    @param base         The base configuration dict.
+    @param value_type   The desired output type.
+
+    @returns value, safe
+
+    The returned value should be something of type value_type, and safe is a bool 
+    value that indicates whether the value is safe to reuse for future stamps
+    (i.e. it is a constant value that will not change for later stamps).
+    """
+    # If you need a random number generator, this is the one to use.
+    rng = base['rng']
+
+    # Generate the desired value.
+    # Probably something complicated that you want this function to do.
+    value = [...]
+
+    safe = False  # typically, but set to True if this object is safe to reuse.
+    return value, safe
+```
+The `base` parameter is the original full configuration dict that is being used for running the
+simulation.  The `config` parameter is the local portion of the full dict that defines the value
+being generated, e.g. `config` might be `base['gal']['flux']`.
+
+Normally a generator function can only produce a single kind of output type (float for instance),
+in which case you can probably ignore the `value_type` parameter.  However, if your generator
+can be used for multiple kinds of values (int, float and bool maybe), then you might want
+to do something different depending on what `value_type` is given.
+
+Then, in the Python module, you need to register this function with some type name, which will
+be the value of the **type** attribute that triggers running this function.  You also need to
+give a list of all valid value types that are allowed for this function.
+```python
+galsim.config.RegisterValueType('CustomValue', BuildCustomValue, [float, int])
+```
+
+If the generator will use a particular input type, you should let GalSim know this by specifying
+the `input_type` when registering.  E.g. if the generator expects to use an input **catalog**
+to access some ancillary information for each object, you would register this fact using
+```python
+galsim.config.RegisterValueType('CustomValue', BuildCustomValue, [float, int],
+                                 input_type='catalog')
+```
+
+The input object can be accessed in the build function as e.g.
+```python
+input_cat = galsim.config.GetInputObj('catalog', config, base, 'CustomValue')
+```
+The last argument is just used to help give sensible error messages if there is some problem,
+but it should typically be the name of the value type being built.
+
