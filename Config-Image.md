@@ -321,3 +321,9 @@ Then, as usual, you need to register this type using
 ```python
 galsim.config.RegisterWCSType('CustomWCS', CustomWCSBuilder())
 ```
+
+If the builder will use a particular input type, you should let GalSim know this by specifying
+the `input_type` when registering.  e.g. if it uses an input FitsHeader, you would write
+```python
+galsim.config.RegisterWCSType('CustomWCS', CustomWCSBuilder(), input_type='fits_header')
+```
