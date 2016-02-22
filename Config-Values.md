@@ -453,14 +453,14 @@ Then, in the Python module, you need to register this function with some type na
 be the value of the **type** attribute that triggers running this function.  You also need to
 give a list of all valid value types that are allowed for this function.
 ```python
-galsim.config.RegisterValueType('CustomValue', BuildCustomValue, [float, int])
+galsim.config.RegisterValueType('CustomValue', GenerateCustomValue, [float, int])
 ```
 
 If the generator will use a particular input type, you should let GalSim know this by specifying
 the `input_type` when registering.  E.g. if the generator expects to use an input **catalog**
 to access some ancillary information for each object, you would register this fact using
 ```python
-galsim.config.RegisterValueType('CustomValue', BuildCustomValue, [float, int],
+galsim.config.RegisterValueType('CustomValue', GenerateCustomValue, [float, int],
                                  input_type='catalog')
 ```
 
