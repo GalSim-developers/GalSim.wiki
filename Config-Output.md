@@ -160,6 +160,15 @@ of parameters defining how they should be built or where they should be written.
     * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
     * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
     * **dir** = *str_value* (default = **output.dir** if that is provided, else '.')  (Only relevant if **file_name** is provided.)
+* **truth** will output a truth catalog.  Note: assuming you are using the `galsim` executable to process the config file, the config dict is really read in as an OrderedDict, so the columns in the output catalog will be in the same order as in the YAML file.  If you are doing this manually and just use a regular Python dict for config, then the output columns will be in some arbitrary order.
+    * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the bad pixel mask image to a different file (in the same directory as the main image).
+    * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the bad pixel mask image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
+    * **dir** = *str_value* (default = **output.dir** if that is provided, else '.')  (Only relevant if **file_name** is provided.)
+    * **columns** = *dict* (required) A dict connecting the names of the output columns to the values that should be output.  The values can be specified in a few different ways:
+        * A string indicating what current value in the config dict to use.  e.g. 'gal.shear.g1' would grab the value of config['gal']['shear']['g1'] that was used for the current object.
+        * A dict that should be evaluated in the usual way values are evaluated in the config processing. Caveat: Since we do not have a way to indicate what type the return value should be, this functionality is mostly limited to 'Eval' and 'Current' types, which is normally fine, since it would mostly be useful for just doing some extra processing to some current value.
+        * An implicit Eval string starting with '$', typically using '@' values to get Current values.  e.g. to output e1-style shapes for a Shear object that was built with (g1,g2), you could write '$(@gal.ellip).e1' and '$(@gal.ellip).e2'.
+        * A straight value.  Not usually very useful, but allowed.  e.g. You might want your truth catalogs to have a consistent format, but some simulations may not define a particular value.  You could just output -999 (or anything) for that column in those cases.
 
 ## Adding your own Extra Output Type
 
