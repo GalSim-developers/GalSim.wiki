@@ -18,6 +18,9 @@ One special **type** that any value may use is 'Eval', which uses the Python `ev
 to evaluate a string.  The [Eval type](#eval-type) is described in its own section at the
 end of the page.
 
+In addition to all of these, you can also write your own [Custom Value Types](#custom-value-types)
+and register them to be used by the config parser.
+
 ## float_value
 
 Options are:
