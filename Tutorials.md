@@ -1,9 +1,47 @@
-The examples directory contains files that essentially amount to tutorials on how to use the GalSim code.
+The examples directory contains demo files that essentially amount to tutorials on how to use the
+GalSim code.
 
-To learn how to use GalSim in python, you should read through the files `demo*.py`.  Each file in the series adds some new features, and each new feature is generally well documented, so you can both see an example of how it is used in practice and usually also get some additional explanation for what the code does.
+There are versions of each demo in both Python (`demo*.py`) and YAML (`demo*.yaml`).
+The demo scripts start fairly simple and progress to more sophisticated simulations, adding
+a modest number of new features each time with copious documentation about the new features
+being introduced.
 
-To learn how to use GalSim using config files (probably the easier path for those who don't know python, but useful even for pythonistas), you should read through the files `demo*.yaml`.  Each YAML configuration file does the same thing as the corresponding `demo*.py` script.  So once you understand the `.yaml` file, you can see how the same thing can be done in python by looking at the corresponding `.py` file (or vice versa).
+The YAML files are run using the `galsim` executable, which parses the YAML file into a Python
+dict and runs this through the config parsing module in GalSim.  For complicated simulations,
+we generally recommend using config files such as these, since they tend to be more quickly
+readable than the Python scripts, which makes it easy to see how to modify them to effect
+some desired change in the simulation.  For more information about running the `galsim`
+executable, see the main [Config Documentation page](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.4.md#the-galsim-executable).
 
-The executable that will parse the YAML file is `bin/galsim`.  Doing `scons install` will install this executable in `/usr/local/bin` or `$PREFIX/bin` (if you specify a different `PREFIX`).  So you should just be able to type `galsim demo1.yaml` in the `GalSim/examples` directory to use this file (assuming `$PREFIX/bin` is in your path).
+Both versions of each demo produce identical output files.  Internally, this serves as a useful
+unit test of the config parsing code.  But it also serves as a kind of implicit documentation
+about how some of the config features are handled by GalSim.
 
-If you don't have PyYAML installed on your system, you can use the JSON config format instead.  The `examples/json` directory has `demo*.json` files that do the same thing as the corresponding `.yaml` files.  The executable to parse these is the same.  It automatically determines the format according to the file extension, but you can also force it to use a particular format with `-f file_type`.  You can type `galsim` with no arguments to see a complete list of options.
+## Demo 1 
+[demo1.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.py) 
+[demo1.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.yaml) 
+
+This first demo is about as simple as it gets.  We draw an image of a single galaxy 
+convolved with a PSF and write it to disk.  We use a circular Gaussian profile for both the 
+PSF and the galaxy.  And we add a constant level of Gaussian noise to the image.
+
+### New features in the Python file:
+
+- obj = galsim.Gaussian(flux, sigma)
+- obj = galsim.Convolve([list of objects])
+- image = obj.drawImage(scale)
+- image.added_flux  (Only present after a drawImage command.)
+- noise = galsim.GaussianNoise(sigma)
+- image.addNoise(noise)
+- image.write(file_name)
+- image.FindAdaptiveMom()
+
+### New features in the YAML file:
+
+* top level fields gal, psf, image, output
+* obj type : Gaussian (flux, sigma)
+* image : pixel_scale
+* image : noise
+* noise type : Gaussian (sigma)
+* output : dir, file_name
+
