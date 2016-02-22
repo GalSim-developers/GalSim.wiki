@@ -17,15 +17,15 @@ Both versions of each demo produce identical output files.  Internally, this ser
 unit test of the config parsing code.  But it also serves as a kind of implicit documentation
 about how some of the config features are handled by GalSim.
 
-## Demo 1 
-[demo1.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.py) 
+## Demo 1
+[demo1.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.py)
 [demo1.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.yaml) 
 
 This first demo is about as simple as it gets.  We draw an image of a single galaxy 
 convolved with a PSF and write it to disk.  We use a circular Gaussian profile for both the 
 PSF and the galaxy.  And we add a constant level of Gaussian noise to the image.
 
-### New features in the Python file:
+#### New features in the Python file:
 
 - obj = galsim.Gaussian(flux, sigma)
 - obj = galsim.Convolve([list of objects])
@@ -36,12 +36,12 @@ PSF and the galaxy.  And we add a constant level of Gaussian noise to the image.
 - image.write(file_name)
 - image.FindAdaptiveMom()
 
-### New features in the YAML file:
+#### New features in the YAML file:
 
-* top level fields gal, psf, image, output
-* obj type : Gaussian (flux, sigma)
-* image : pixel_scale
-* image : noise
-* noise type : Gaussian (sigma)
-* output : dir, file_name
+- top level fields gal, psf, image, output
+- obj type : Gaussian (flux, sigma)
+- image : pixel_scale
+- image : noise
+- noise type : Gaussian (sigma)
+- output : dir, file_name
 
