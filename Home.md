@@ -12,7 +12,7 @@ Welcome to the GalSim Wiki!
 #### [Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
 #### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.3)
-#### [Paper](http://arxiv.org/abs/1407.7676), including details of the algorithms and code validation
+#### [Rowe et al, 2015](http://arxiv.org/abs/1407.7676) GALSIM: The modular galaxy image simulation toolkit; includes details of the algorithms and code validation
 #### [WFIRST module diagrams](https://github.com/GalSim-developers/GalSim/wiki/GalSim-WFIRST-module-diagrams)
 
 Some relevant files from the repository:
