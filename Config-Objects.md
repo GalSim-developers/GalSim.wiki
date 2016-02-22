@@ -13,7 +13,7 @@ bullet items for each type defined below.
 There are also some [other attributes](#other-attributes) that are allowed for any object (or
 sometimes just galaxies), regardless of what type they are.
 
-And finally, it is possible to [define your own object type](#custom-types),
+And finally, it is possible to [define your own object type](#custom-object-types),
 which we describe near the bottom of this page.
 
 ## PSF Types
@@ -162,7 +162,7 @@ and not for **psf**.
 * **signal_to_noise** = *float_value* (optional)  You may specify a signal-to-noise value rather than a **flux**. Our definition of the S/N derives from a weighted integral of the flux in the drawn image: S = sum W(x,y) I(x,y) / sum W(x,y) where W(x,y) is taken to be a matched filter, so W(x,y) = I(x,y). (Note: This currently requires **draw_method = 'fft'**.  It is a bit trickier to do this for photon shooting, and we have not enabled that yet.)
 * **redshift** = *float_value* (optional)  The redshift of the galaxy.  This is required when using **NFWHaloShear** or **NFWHaloMagnification**.
 
-## Custom Types
+## Custom Object Types
 
 To define your own object type, you will need to write an importable Python module 
 (typically a file in the current directory where you are running `galsim`, but it could also
