@@ -8,11 +8,12 @@ This documentation is for GalSim version 1.4.
   - [image](#image)
   - [input](#input)
   - [output](#output)
-3. [The `galsim` Executable](#the-galsim-executable)
+3. [Special Fields](#special-fields)
+4. [The `galsim` Executable](#the-galsim-executable)
   - [Changing or adding parameters](#changing-or-adding-parameters)
   - [Splitting up a config job](#splitting-up-a-config-job)
   - [Other command line options](#other-command-line-options)
-4. [TODO List](#todo-list)
+5. [TODO List](#todo-list)
 
 
 ## Overview
@@ -200,6 +201,82 @@ should have.
 See [Config Output](https://github.com/GalSim-developers/GalSim/wiki/Config-Output) for a
 list of all the available **output** types.
 
+## Special Fields
+
+There are a couple of other top level fields that act more in a support role, rather than being
+part of the main processing.
+
+### **modules**
+
+Almost all aspects of the file building can be customized by the user if the existing GalSim
+types do not do precisely what you need.  How to do this is described in the pages about 
+each of the different top-level fields.  In all cases, you need to tell GalSim what Python
+modules to load at the start of processing to get the implementations of your custom types.
+That is what this field is for.
+
+The **modules** field should contain a list of modules that GalSim should import before
+processing the rest of the config file.  These modules can be either in the current directory
+where you are running the code or installed in your Python distro.  (Or technically, they
+need to be located in a directory in `sys.path`.)
+
+See `examples/des/meds.yaml` and `examples/great3/cgc.yaml` for examples of this field.
+
+### **eval_variables**
+
+Sometimes, it can be useful to define some configuration parameters right at the top of the
+config file that might be used farther down in the file somewhere to highlight them.
+Or sometimes, there are calculations that are needed by several different values in the 
+config file, which you only want to calculate once.
+
+You can put such values in a top-level **eval_variables** field.  They work just like
+variables that you define for 
+['Eval'](https://github.com/GalSim-developers/GalSim/wiki/Config-Values#eval-type)
+items, but they can be placed separately from those evaluations.
+
+See `examples/demo11.yaml`, `examples/des/draw_psf.yaml`, and `examples/great3/cgc.yaml`
+for examples of this field.
+
+### **template**
+
+This feature directs the config processing to first load in some other file (or specific 
+field with that file) and then possible modify some components of that dict.
+
+To load in the full file, you would write
+```
+template : config.yaml
+```
+to load in some other `config.yaml` file.  If you only want to load a particular field from
+that dict, you could write for instance
+```
+template : config.yaml:image
+```
+
+The template field may appear anywhere in the config file, and where ever it is, the contents
+of the other file will be a starting point for the current config dict, but you can replace
+or add values by specifying the new values you want for some field.  Fields that are not at
+the top level are specified using a `.` to proceed down the levels of the config hierarchy.
+e.g. `image.noise.sky_level` refers to `config['image']['noise']['sky_level']`.
+
+For example, if you have a simulation defined in `my_sim.yaml`, and you want to make another
+simulation that is identical, except you want Sersic galaxies instead of Exponential galaxies say,
+you could write a new file that looks something like this
+```
+template : my_sim.yaml
+gal: 
+    type : Sersic
+    n : { type : Random, min : 1, max: 4 }
+    half_light_radius : 
+        template : my_sim.yaml:gal.half_light_radius
+    flux : 1000
+output.dir : sersic_sim
+```
+This will load in the file `my_sim.yaml` first, then replace the whole `config['gal']` field
+as well as `config['output']['dir']` (leaving the rest of `config['output']` unchanged).
+The new `config['gal']` field will use the other same `half_light_radius` specification from
+the other file (which might be some complicated random variate that you did not want to
+duplicate here).
+
+See `examples/great3/rgc.yaml` and `examples/great3/cgc_psf.yaml` for examples of this feature.
 
 ## The `galsim` Executable
 
