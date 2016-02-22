@@ -149,6 +149,8 @@ of parameters defining how they should be built or where they should be written.
     * **hdu** = *int_value* (either **file_name** or **hdu** is required) Write the psf image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
     * **dir** = *str_value* (default = **output.dir** if that is provided, else '.')  (Only relevant if **file_name** is provided.)
     * **draw_method** = *str_value* (default = 'auto') The same options are available as for the **image.draw_method** item, but now applying to the rendering of the psf images.
+    * **shift** = *pos_value* (optional) A shift to apply to the PSF object.  Special: if this is 'galaxy' then apply the same shift as was applied to the galaxy.
+    * **offset** = *pos_value* (optional) An offset to apply when drawing the PSF object.  Special: if this is 'galaxy' then apply the same offset as was applied when drawing the galaxy.
 * **weight** will output the weight image (an inverse variance map of the noise properties).
     * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
