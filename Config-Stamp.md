@@ -151,7 +151,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         # desired signal-to-noise.
         return scale_factor
 
-    def applySNRScale(self, image, prof, scale_factor, logger):
+    def applySNRScale(self, image, prof, scale_factor, method, logger):
         """Apply the scale_factor from getSNRScale to the image and profile.
 
         The default implementaion just multiplies each of them, but if prof is not a regular
@@ -160,6 +160,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         @param image        The current image.
         @param prof         The profile that was drawn.
         @param scale_factor The factor by which to scale both image and prof.
+        @param method       The method used by drawImage.
         @param logger       If given, a logger object to log progress.
 
         @returns image, prof  (after being properly scaled)
