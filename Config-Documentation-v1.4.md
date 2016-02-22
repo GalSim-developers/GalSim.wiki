@@ -275,7 +275,7 @@ output.dir : sersic_sim
 ```
 This will load in the file `my_sim.yaml` first, then replace the whole `config['gal']` field
 as well as `config['output']['dir']` (leaving the rest of `config['output']` unchanged).
-The new `config['gal']` field will use the other same `half_light_radius` specification from
+The new `config['gal']` field will use the same `half_light_radius` specification from
 the other file (which might be some complicated random variate that you did not want to
 duplicate here).
 
