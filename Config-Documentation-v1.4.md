@@ -235,7 +235,7 @@ for examples of this field.
 ### **template**
 
 This feature directs the config processing to first load in some other file (or specific 
-field with that file) and then possible modify some components of that dict.
+field with that file) and then possibly modify some components of that dict.
 
 To load in the full file, you would write
 ```
