@@ -93,7 +93,7 @@ but most simulations will want to include at least these four.
 
 Most fields have a `type` item that defines what the other items in the field mean.  (The `image`
 and `output` fields here have implicit types `Single` and `Fits`, which are the default, so may
-be omitted.)  For instance, and Gaussian surface brightness profile is defined by the parameters
+be omitted.)  For instance, a Gaussian surface brightness profile is defined by the parameters
 `sigma` and `flux`.
 
 Most types have some optional items that take reasonable defaults if you omit them.
