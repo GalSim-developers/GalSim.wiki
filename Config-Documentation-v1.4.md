@@ -237,19 +237,19 @@ for examples of this field.
 This feature directs the config processing to first load in some other file (or specific 
 field with that file) and then possibly modify some components of that dict.
 
-To load in the full file, you would write
+To load in some other config file named `config.yaml`, you would write
 ```
 template : config.yaml
 ```
-to load in some other `config.yaml` file.  If you only want to load a particular field from
-that dict, you could write for instance
+If you only want to load a particular field from that file, say the `image` field, you could write
 ```
 template : config.yaml:image
 ```
 
-The template field may appear anywhere in the config file, and wherever it is, the contents
-of the other file will be a starting point for the current config dict, but you can replace
-or add values by specifying the new values you want for some field.  Fields that are not at
+The template field may appear anywhere in the config file.  Wherever it appears, the contents
+of the other file will be a starting point for that part of the current config dict,
+but you can replace
+or add values by specifying new values for some of the fields.  Fields that are not at
 the top level are specified using a `.` to proceed down the levels of the config hierarchy.
 e.g. `image.noise.sky_level` refers to `config['image']['noise']['sky_level']`.
 
