@@ -5,6 +5,7 @@ Before tagging:
 * Update README.md, Doxyfile, wiki pages with new version number.
 * Ask Joe to update the online Doxygen documentation to correspond to the current master branch, and change the link name to reflect the new version number.
 * Check that the online Config Documentation is correct.  (If going to a new major or minor number, there should be a file for you that isn't the one linked from the main page.  Update that.)
+* Check that the online tutorial guide is not out-of-date.  https://github.com/GalSim-developers/GalSim/wiki/Tutorials
 * Finally, update any broken links in the quick reference guide and check for any other ways that it might be out of date.
 
 Tagging:
