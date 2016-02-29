@@ -442,7 +442,7 @@ shift:
 ```
 In many situations, this shorthand notation aids readability.  However, because there is
 no dict, you cannot define any variables with this notation.  If you need to define any
-variables, you will need to use the dict notation.
+variables, you will need to use the regular dict notation.
 
 
 ## Custom Value Types
