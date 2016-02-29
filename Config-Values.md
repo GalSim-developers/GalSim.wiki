@@ -302,7 +302,7 @@ calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the resu
 If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
 as opposed to if the value were listed as 0.041253.
 
-### Preset variables
+#### Preset variables
 
 The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml has some 
 examples that use the **pos** variable, the position of the galaxy relative to the center of the 
@@ -357,7 +357,7 @@ Python modules that GalSim will import for you to use:
 * `os`
 * `galsim` (obviously)
 
-### User-defined variables
+#### User-defined variables
 
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
@@ -394,7 +394,7 @@ Initial letters of user-defined variables for 'Eval':
 * 'p' = `galsim.PositionD`
 * 'g' = `galsim.Shear`
 
-### The eval-variables field
+#### The eval-variables field
 
 Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called **eval_variables**.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
 
@@ -421,7 +421,7 @@ shift :
     theta : { type : Random }
 ```
 
-### Shorthand notation
+#### Shorthand notation
 
 It can be a bit cumbersome at times to write out a full dict with `type : Eval` and the 
 `str` item you want to evaluate.  To streamline this, we also allow for a shorthand notation
