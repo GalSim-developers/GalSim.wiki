@@ -432,7 +432,8 @@ being used as the `str` field.
 - Any string that starts with '@' is taken to mean a Current type with the rest of the string
 being used as the `key` field.
 
-Furthermore, you may use `@`-style Current specifications within an Eval string.  
+Furthermore, you may use `@`-style Current specifications within an Eval string, where the
+text after the '@' up to the next white space is used for the key.
 So for the above example of a half pixel shift in some random direction, you could write:
 ```yaml
 shift:
