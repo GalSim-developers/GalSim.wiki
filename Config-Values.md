@@ -91,6 +91,7 @@ Options are:
         * 'Sum'  The sum of two other *float_value* items.
             * **items** = *list* (required)  A list of *float_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## int_value
 
@@ -132,6 +133,7 @@ Options are:
         * 'Sum'  The sum of two other *int_value* items.
             * **items** = *list* (required)  A list of *int_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## bool_value
 
@@ -164,6 +166,7 @@ Options are:
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## str_value
 
@@ -195,6 +198,7 @@ Options are:
         * 'Current'  Use the current value of some other item in the config file.  (See the description of this for *float_value* for more details.)
             * **key** = *str_value* (required)  The key name of the item to use.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## angle_value
 
@@ -215,6 +219,7 @@ Options are:
         * 'Sum'  The sum of two other *angle_value* items.
             * **items** = *list* (required)  A list of *angle_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## shear_value
 
@@ -255,6 +260,7 @@ Options are:
         * 'Sum'  The sum of two other *shear_value* items.  Note: Unlike the other kinds of values, shears addition is not commutative.  `g_a + g_b` is not the same as `g_b + g_a`.  Thus, the order of the elements in the **items** list matters.  The shear effects are applied from last to first, so the effects should be listed in order from closest to the observer to farthest along the light path.  This is a *somewhat* standard convention for what `g_a + g_b` means when applied to a galaxy.  `g_b` would be a shear that is close to the galaxy, and then `g_a` would be another shear closer to the observer (perhaps within the telescope).
             * **items** = *list* (required)  A list of *shear_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## pos_value
 
@@ -280,6 +286,7 @@ Options are:
         * 'Sum'  The sum of two other *pos_value* items.
             * **items** = *list* (required)  A list of *pos_value* items to be added together.
         * 'Eval'  Evaluate a string.  [See the section on Eval below.](#eval-type)
+* A string that starts with '$' or '@'.  [See the section on Eval below.](#eval-type)
 
 ## 'Eval' type
 
@@ -294,6 +301,8 @@ yourself or perhaps be clearer as to how the number was formed.  For example, th
 calculates **lam_over_diam** using lambda = 800 nm, D = 4 m, converting the result into arcsec.
 If you later wanted to change to a 6.5m telescope, it would be very clear what to change, 
 as opposed to if the value were listed as 0.041253.
+
+### Preset variables
 
 The 'Eval' type gets even more powerful when you use variables.  The file demo10.yaml has some 
 examples that use the **pos** variable, the position of the galaxy relative to the center of the 
@@ -348,6 +357,8 @@ Python modules that GalSim will import for you to use:
 * `os`
 * `galsim` (obviously)
 
+### User-defined variables
+
 It is also possible to define your own variables to use in your expression simply by 
 defining more attributes in addition to **str**.  The first letter of the attribute 
 declares what type it should be evaluated to.  Then the rest of the attribute name is 
@@ -383,6 +394,8 @@ Initial letters of user-defined variables for 'Eval':
 * 'p' = `galsim.PositionD`
 * 'g' = `galsim.Shear`
 
+### The eval-variables field
+
 Sometimes it is useful to have the same variable used by multiple Eval calculations.  For such cases, Eval will look for a top-level field called **eval_variables**.  If this field is present, then anything defined there will be accessible in all Eval calculations in addition to whatever variables are defined for each specific Eval item.
 
 This is similar to the functionality that YAML provides where a value can be named by putting a variable name with an `&` before it before any value.  Then later, you can refer to the value by that name preceded by a `*`, rather than write the value again.  This can lead to more maintainable config files.  E.g. demo10.yaml uses this functionality for `num_in_ring`, since the value is needed in two different calculations.  
@@ -407,6 +420,30 @@ shift :
     r : { type : Eval , str : 'pixel_scale * 0.5' }
     theta : { type : Random }
 ```
+
+### Shorthand notation
+
+It can be a bit cumbersome at times to write out a full dict with `type : Eval` and the 
+`str` item you want to evaluate.  To streamline this, we also allow for a shorthand notation
+for both Eval and Current types.
+
+- Any string that starts with '$' is taken to mean an Eval type with the rest of the string
+being used as the `str` field.
+- Any string that starts with '@' is taken to mean a Current type with the rest of the string
+being used as the `key` field.
+
+Furthermore, you may use `@`-style Current specifications within an Eval string.  
+So for the above example of a half pixel shift in some random direction, you could write:
+```yaml
+shift:
+    type : RTheta
+    r : '$0.5 * @image.pixel_scale'
+    theta : { type: Random }
+```
+In many situations, this shorthand notation aids readability.  However, because there is
+no dict, you cannot define any variables with this notation.  If you need to define any
+variables, you will need to use the dict notation.
+
 
 ## Custom Value Types
 
