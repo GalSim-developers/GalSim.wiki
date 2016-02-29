@@ -1,4 +1,4 @@
-There are six kinds of values that are used within the configuration apparatus, which we
+There are seven kinds of values that are used within the configuration apparatus, which we
 have been designating using the following italic names:
 - [*float_value*](#float_value) corresponds to a Python `float` value.
 - [*int_value*](#int_value) corresponds to a Python `int` value.
