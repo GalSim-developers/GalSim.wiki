@@ -240,13 +240,17 @@ If you are using gcc version 4.2 on linux (or possibly earlier, but I think just
 
 for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently fixed in gcc version 4.3, so one solution would be to upgrade to that version (or later).  But the gomp library is only used by TMV.  So an easier solution may be to rebuild TMV with `scons WITH_OPENMP=false`, which should fix the problem.
 
-#### Are you using Anacondo Python on OSX?
+##### Are you using Anacondo Python on OSX?
 
 It seems that there is a bug in Anaconda Python where it doesn't install its libraries in a normal way, so GalSim can have trouble linking to the right Python libraries.  This was reported in [this StatckOverflow question](http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda), which in turn points to [this question](http://stackoverflow.com/questions/22575527/boost-python-python-linkage-error), which has a hacky solution that was claimed to work.
 
 See also a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about installing GalSim with the LSST stack that deals with this problem.
 
 And if all that fails, you may need to just forego the Anaconda boost and install boost [from source](http://www.boost.org/users/download/).
+
+##### Are you using El Capitan (or later)?
+
+See this [earlier FAQ entry](#are-you-using-el-capitan-or-later), which may be relevant here.
 
 ---
 ### Why is SCons unable to compile a file with #include "boost/python.hpp"?
