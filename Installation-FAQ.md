@@ -102,7 +102,7 @@ Exiting with failure.
 ```
 even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8), xcode to fink really means the XCode Command Line Tools.  So, after installing a new version of XCode, you also need to open XCode, go to Preferences, Downloads tab, and update the "Command Line Tools" there.  This fixed the problem in that case.
 
-##### Can I use the LSST stack for my dependencies?
+### Can I use the LSST stack for my dependencies?
 
 Yes, for everything except TMV.  
 
@@ -142,6 +142,25 @@ Note: You probably need to rebuild TMV as well using the same fix.
 (cf. [Issue #517 ](https://github.com/GalSim-developers/GalSim/issues/517))
 
 XCode version 5.1 included an upgrade to clang that doesn't like some of the v0.71 TMV header files.  In GalSim, this shows up as failing to find the TMV header, since using the header fails to compile.  The solution is to update your TMV installation to v0.72.
+
+##### Are you using El Capitan (or later)?
+
+(cf. [Issue #721 ](https://github.com/GalSim-developers/GalSim/issues/721) and [#725 ](https://github.com/GalSim-developers/GalSim/issues/725))
+
+Starting with El Capitan, Apple decided to disallow certain "dangerous" environment variables from being used by system calls.  They call this new "feature" System Integrity Protection (SIP) if you want to look up more information about it.  Unfortunately, calling scons counts as such a system call and SIP strips out many of the environment variables so SCons doesn't have access to them.
+
+Among other variables, this includes the environment variable `DYLD_LIBRARY_PATH`, which some setups depend on to figure out the locations of libraries at run time.  Thus, when SCons tries to test whether things are working properly, the system call doesn't find the libraries that it needs and it fails.  
+
+This is particularly a problem with Anaconda installations, including the LSST stack's conda installation of GalSim, which needs DYLD_LIBRARY_PATH to be set correctly.  So if you are trying to install a developer branch of GalSim using Anaconda python, this may affect you.
+
+The solution we came up with is to tell SCons directly what your DYLD_LIBRARY_PATH is with a scons option, rather than just let it find it through the normal `os.environ`, since it will have been stripped out by the SIP stuff.  Run scons as follows:
+```
+scons DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH
+```
+or if you are using the LSST stack's installation, you should also have a variable called `LSST_LIBRARY_PATH` which you can use instead:
+```
+scons DYLD_LIBRARY_PATH=$LSST_LIBRARY_PATH
+```
 
 ---
 ### Why does SCons fail to link TMV, even though it finds the right tmv_link file?
