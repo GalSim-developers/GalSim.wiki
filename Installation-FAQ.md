@@ -242,7 +242,7 @@ for conftest_8 (or thereabouts) in the file config.log.  This bug was apparently
 
 ##### Are you using Anacondo Python on OSX?
 
-It seems that there is a bug in Anaconda Python where it doesn't install its libraries in a normal way, so GalSim can have trouble linking to the right Python libraries.  This was reported in [this StatckOverflow question](http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda), which in turn points to [this question](http://stackoverflow.com/questions/22575527/boost-python-python-linkage-error), which has a hacky solution that was claimed to work.
+It seems that there is a bug in Anaconda Python where it doesn't install its libraries in a normal way, so GalSim can have trouble linking to the right Python libraries.  This was reported in [this StackOverflow question](http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda), which in turn points to [this question](http://stackoverflow.com/questions/22575527/boost-python-python-linkage-error), which has a hacky solution that was claimed to work.
 
 See also a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about installing GalSim with the LSST stack that deals with this problem.
 
