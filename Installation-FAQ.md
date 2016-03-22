@@ -6,6 +6,7 @@
     - [How do I get SCons to forget options I previously set?](#how-do-i-get-scons-to-forget-options-i-previously-set)
     - [In Mac OSX, can I use fink/port to handle all my GalSim library dependencies?](#in-mac-osx-can-i-use-finkport-to-handle-all-my-galsim-library-dependencies)
     - [Can I use the LSST stack for my dependencies?](#can-i-use-the-lsst-stack-for-my-dependencies)
+    - [Can I use Docker to containerize GalSim?](#can-i-use-docker-to-containerize-galsim)
 2. SCons fails to build
     - [What should I do about "ld: library not found for -lgomp" when building TMV on Mac OSX 10.9?](#what-should-i-do-about-ld-library-not-found-for--lgomp-when-building-tmv-on-mac-osx-109)
     - [Why can't SCons find TMV.h, even though I give it the correct directory as TMV_DIR?](#why-cant-scons-find-tmvh-even-though-i-give-it-the-correct-directory-as-tmv_dir)
@@ -104,12 +105,14 @@ even though the user had installed XCode 4.5.2.  Apparently (at least for 10.8),
 
 ### Can I use the LSST stack for my dependencies?
 
-Yes, for everything except TMV.  
+Yes.  GalSim is even available now as part of the LSST stack as an optional installation.
 
-See a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about dealing with the 
-issues from an Anaconda bug, though.
+See a [write-up](https://github.com/GalSim-developers/GalSim/wiki/Building-GalSim-with-the-LSST-stack) from Chris Walter about how to do this, including some information for dealing with issues related to Anaconda.
 
-===
+### Can I use Docker to containerize GalSim?
+
+Yes.  Karen Ng has very kindly made available her Docker file for building GalSim in a Docker container.  See [her GitHub repo](https://github.com/karenyyng/GalSim_dockerfile) for more information.
+
 ## SCons fails to build
 
 
