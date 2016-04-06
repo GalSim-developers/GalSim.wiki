@@ -46,8 +46,8 @@ Useful references related to problems with GalSim and boost and boost generally:
 http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda
 https://svn.boost.org/trac/boost/ticket/9141
 
-Procedure
----------
+### Procedure
+
 Make sure that you have setup the DM stack and:
 
     setup boost
