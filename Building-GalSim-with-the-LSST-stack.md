@@ -1,10 +1,4 @@
-Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 and the Winter 2014 DM stack.  
 
-The stack+anaconda should contain all
-dependencies except for TMV which you will need to build yourself.
-
------
-##### Update: 
 Later versions of the LSST DM stack fix the problem with the anaconda library (if you let LSST install anaconda for you, that is), so the below machinations with `install_name_tool` are no longer necessary.
 
 Follow the instructions for building from source [here](https://confluence.lsstcorp.org/display/LSWUG/Building+the+LSST+Stack+from+Source).
@@ -41,6 +35,15 @@ Finally, to use the `galsim.lsst` module, you'll also need to run the following:
     setup obs_lsstSim -t sims
 
 -----
+
+Obsolete Notes
+==============
+
+Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 and the Winter 2014 DM stack.  These fixes are no longer necessary with the current version of the LSST stack, but they are provided here for posterity in case people run into similar problems with their own anaconda and/or boost installations.
+
+The stack+anaconda should contain all
+dependencies except for TMV which you will need to build yourself.
+
 Useful references related to problems with GalSim and boost and boost generally:
 
 http://stackoverflow.com/questions/23771608/trouble-installing-galsim-on-osx-with-anaconda
