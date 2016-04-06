@@ -21,7 +21,7 @@ Then you should be able to install a development version of GalSim with
 
     scons TMV_DIR=$LSST_PKGS/tmv/0.72/ FFTW_DIR=$LSST_PKGS/fftw/3.3.3/ BOOST_DIR=$LSST_PKGS/boost/1.55.0.1.lsst2/
 
-The final version numbers of each might be different for your system.  Use the version that is installed in your version of the stack.
+The final version numbers of each might be different for your system.  Use the version that is installed on your machine.
 
 -----
 Useful references related to problems with GalSim and boost and boost generally:
