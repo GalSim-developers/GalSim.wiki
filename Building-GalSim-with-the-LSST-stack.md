@@ -19,9 +19,13 @@ If you want to install a development version of GalSim, you can do the above to 
 
 Then you should be able to install a development version of GalSim with
 
-    scons TMV_DIR=$LSST_PKGS/tmv/0.72/ FFTW_DIR=$LSST_PKGS/fftw/3.3.3/ BOOST_DIR=$LSST_PKGS/boost/1.55.0.1.lsst2/
+    scons TMV_DIR=$LSST_PKGS/tmv/0.72/ 
+          FFTW_DIR=$LSST_PKGS/fftw/3.3.3/
+          BOOST_DIR=$LSST_PKGS/boost/1.55.0.1.lsst2/
+          EXTRA_LIB_PATH=$LSST_PKGS/miniconda2/3.19.0.lsst4/lib
 
-The final version numbers of each might be different for your system.  Use the version that is installed on your machine.
+(all on one line -- just broken up here for legibility)
+The final version numbers for each directory might be different for your system.  Use the version that is installed on your machine.
 
 -----
 Useful references related to problems with GalSim and boost and boost generally:
