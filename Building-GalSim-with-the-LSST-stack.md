@@ -1,6 +1,3 @@
-
-Later versions of the LSST DM stack fix the problem with the anaconda library (if you let LSST install anaconda for you, that is), so the below machinations with `install_name_tool` are no longer necessary.
-
 Follow the instructions for building from source [here](https://confluence.lsstcorp.org/display/LSWUG/Building+the+LSST+Stack+from+Source).
 Then, after the normal stack installation is complete, you can get (e.g.) the version 1.2 release of GalSim with
 
@@ -34,10 +31,10 @@ Finally, to use the `galsim.lsst` module, you'll also need to run the following:
     eups distrib install obs_lsstSim -t sims
     setup obs_lsstSim -t sims
 
------
+========
 
 Obsolete Notes
-==============
+--------------
 
 Notes from Chris Walter for building Galsim for LSST members using anaconda 2.1 and the Winter 2014 DM stack.  These fixes are no longer necessary with the current version of the LSST stack, but they are provided here for posterity in case people run into similar problems with their own anaconda and/or boost installations.
 
