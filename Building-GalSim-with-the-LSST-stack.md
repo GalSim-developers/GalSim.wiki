@@ -15,6 +15,14 @@ For the moment, you can get the fixed installation with
 
     eups distrib install GalSim 1.2
 
+If you want to install a development version of GalSim, you can do the above to get all the dependencies.  Also, the LSST stack has fixed the python library problem that Chris describes below.  However, the boost python library is still messed up.  So you will still ned to manually fix the stack-supplied boost following the step marked *** below.
+
+Then you should be able to install a development version of GalSim with
+
+    scons TMV_DIR=$LSST_PKGS/tmv/0.72/ FFTW_DIR=$LSST_PKGS/fftw/3.3.3/ BOOST_DIR=$LSST_PKGS/boost/1.55.0.1.lsst2/
+
+The final version numbers of each might be different for your system.  Use the version that is installed in your version of the stack.
+
 -----
 Useful references related to problems with GalSim and boost and boost generally:
 
