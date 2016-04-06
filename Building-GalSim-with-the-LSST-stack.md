@@ -1,4 +1,4 @@
-Follow the instructions for building from source [here](https://confluence.lsstcorp.org/display/LSWUG/Building+the+LSST+Stack+from+Source).
+Follow the instructions for building from source [here](https://confluence.lsstcorp.org/display/LSWUG/Building+the+LSST+Stack+from+Source).  See also [here](https://confluence.lsstcorp.org/display/SIM/Catalogs+and+MAF).
 Then, after the normal stack installation is complete, you can get (e.g.) the version 1.2 release of GalSim with
 
     eups distrib install GalSim 1.2
