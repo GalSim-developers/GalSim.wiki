@@ -8,9 +8,11 @@ dependencies except for TMV which you will need to build yourself.
 Later versions of the LSST DM stack fix the problem with the anaconda library (if you let LSST install anaconda for you, that is), so the below machinations with `install_name_tool` are no longer necessary.
 
 Follow the instructions for building from source [here](https://confluence.lsstcorp.org/display/LSWUG/Building+the+LSST+Stack+from+Source).
-Then, after the normal stack installation is complete, you can get the latest release of GalSim with
+Then, after the normal stack installation is complete, you can get (e.g.) the version 1.2 release of GalSim with
 
     eups distrib install GalSim 1.2
+
+They tend to follow a bit behind our release schedule, so they may or may not have the latest release.
 
 If you want to install a development version of GalSim, you can do the above to get all the dependencies.  Also, the LSST stack has fixed the python library problem that Chris describes below.  However, the boost python library is still messed up.  So you will still ned to manually fix the stack-supplied boost following the step marked *** below.
 
