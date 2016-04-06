@@ -50,7 +50,7 @@ and mess things up.  You need to fix this:
 Now if you do the `otool -L libpython2.7.dylib` the first entry should
 have the full path.
 
-Now make the same change to the stack supplied boost library.
+*** Now make the same change to the stack supplied boost library.
 Go to your stack boost library directory: 
 
     cd $BOOST_DIR/lib
