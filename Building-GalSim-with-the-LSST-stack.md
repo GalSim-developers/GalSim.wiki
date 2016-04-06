@@ -27,6 +27,17 @@ Then you should be able to install a development version of GalSim with
 (all on one line -- just broken up here for legibility)
 The final version numbers for each directory might be different for your system.  Use the version that is installed on your machine.
 
+After this is installed, you will need to tell eups to use this version of GalSim rather than the one that was installed with the stack:
+
+    eups declare -r /Users/Mike/GalSim GalSim $USER
+    eups declare -r /Users/Mike/GalSim GalSim $USER -t $USER
+    setup GalSim -t $USER
+
+Finally, to use the `galsim.lsst` module, you'll also need to run the following:
+
+    eups distrib install obs_lsstSim -t sims
+    setup obs_lsstSim -t sims
+
 -----
 Useful references related to problems with GalSim and boost and boost generally:
 
