@@ -1,4 +1,4 @@
-The `examples` directory contains demo files that essentially amount to tutorials on how to use the
+The `examples` directory contains demo files serve as tutorials on how to use the
 GalSim code.
 
 There are versions of each demo in both Python (`demo*.py`) and YAML (`demo*.yaml`).
@@ -23,7 +23,7 @@ about how some of the config features are handled by GalSim.
 
 This first demo is about as simple as it gets.  We draw an image of a single galaxy 
 convolved with a PSF and write it to disk.  We use a circular Gaussian profile for both the 
-PSF and the galaxy.  And we add a constant level of Gaussian noise to the image.
+PSF and the galaxy, and add a constant level of Gaussian noise to the image.
 
 #### New features in the Python file:
 
@@ -51,8 +51,9 @@ PSF and the galaxy.  And we add a constant level of Gaussian noise to the image.
 
 This demo is a bit more sophisticated, but still pretty basic.  We still only make
 a single image, but now the galaxy has an exponential radial profile and is sheared.
-The PSF is a circular Moffat profile.  And the noise is Poisson using the flux from both
-the object and a background sky level to determine the variance in each pixel.
+The PSF is a circular Moffat profile.  The noise is drawn from a Poisson distribution
+using the flux from both the object and a background sky level to determine the 
+variance in each pixel.
 
 #### New features in the Python file:
 
@@ -77,13 +78,14 @@ the object and a background sky level to determine the variance in each pixel.
 [demo3.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo3.py)
 [demo3.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo3.yaml) 
 
-This demo is getting reasonably close to including all the principal features of an image
-from a ground-based telescope.  The galaxy is a bulge plus disk, where each component is 
-a sheared Sersic profile (with different Sersic indices).  The PSF has both atmospheric and 
-optical components.  The atmospheric component is a Kolmogorov turbulent spectrum.
-The optical component includes defocus, coma and astigmatism, as well as obscuration from
-a secondary mirror.  The noise model includes both a gain and read noise.  And finally,
-we include the effect of a slight telescope distortion.
+This demo gets reasonably close to including all the principal features of an image
+from a ground-based telescope.  The galaxy is represented as the sum of a bulge and a disk, 
+where each component is represented by a sheared Sersic profile (with different Sersic 
+indices).  The PSF has both atmospheric and optical components.  The atmospheric 
+component is a Kolmogorov turbulent spectrum.  The optical component includes defocus, 
+coma and astigmatism, as well as obscuration from a secondary mirror.  The noise model 
+includes both a gain and read noise.  And finally, we include the effect of a slight 
+telescope distortion.
 
 #### New features in the Python file:
 
@@ -206,10 +208,11 @@ shape noise.  The applied shear is the same for each galaxy.
 
 This demo uses real galaxy images from COSMOS observations.  The catalog of real galaxy
 images distributed with GalSim only includes 100 galaxies, but you can download a much
-larger set of images [here](https://github.com/GalSim-developers/GalSim/wiki/RealGalaxy%20Data).
+larger set of images as described [here](https://github.com/GalSim-developers/GalSim/wiki/RealGalaxy%20Data).
 
-The galaxy images include images of the effective PSF for the original observations, 
-so GalSim considers the galaxy profile to be the observed image deconvolved by that PSF.
+The galaxy images are already convolved with the effective PSF for the original 
+observations, so GalSim considers the galaxy profile to be the observed image deconvolved 
+by that PSF (also distributed with the galaxy data).
 In this case, we then randomly rotate the galaxies, apply a given gravitational shear as
 well as gravitational magnification, and then finally convolve by a double Gaussian PSF.
 The final image can of course have any pixel scale, not just that of the original images.
@@ -250,9 +253,9 @@ convolution with an FFT.  It makes images using 5 different kinds of PSF and 5 d
 kinds of galaxy.  Some of the parameters (flux, size and shape) are random variables, so 
 each of the 25 pairings is drawn 4 times with different realizations of the random numbers.
 The profiles are drawn twice: once with the FFT method, and once with photon shooting.
-The two images are drawn side by side so it is easy to visually compare the results.
-The 100 total profiles are written to a FITS data cube, which makes it easy to scroll
-through the images comparing the two drawing methods.
+The two images are drawn side by side into the same larger image so it is easy to 
+visually compare the results. The 100 total profiles are written to a FITS data cube, 
+which makes it easy to scroll through the images comparing the two drawing methods.
 
 #### New features in the Python file:
 
@@ -288,7 +291,7 @@ through the images comparing the two drawing methods.
 
 In this demo, we show how to run the GalSim config processing using a python dict rather
 than using a config file.  The previous demos have shown what Python code corresponds to
-the give YAML files.  Now we turn the tables
+the given YAML files.  Now we turn the tables
 and show how to use some of the machinery in the GalSim configuration processing 
 from within Python itself.
 
@@ -317,7 +320,7 @@ This script simulates cluster lensing or galaxy-galaxy lensing.  The gravitation
 applied to each galaxy is calculated for an NFW halo mass profile.  We simulate observations 
 of galaxies around 20 different clusters -- 5 each of 4 different masses.  Each cluster
 has its own file, organized into 4 directories (one for each mass).  For each cluster, we
-draw 20 lensed galaxies at random positions of the image.  The PSF is appropriate for a
+draw 20 lensed galaxies located at random positions in the image.  The PSF is appropriate for a
 space-like simulation.  (Some of the numbers used are the values for HST.)  And we apply
 a cubic telescope distortion for the WCS.  Finally, we also output a truth catalog for each
 output image that could be used for testing the accuracy of shape or flux measurements.
@@ -415,11 +418,11 @@ correct applied shear for each object (among other information).
 
 This script uses a constant PSF from real data (an image read in from a bzipped FITS file, not a
 parametric model) and variable shear and magnification according to some cosmological model for
-which we have a tabulated power spectrum at specific k values only.  The 288 galaxies in the 0.1 x
+which we have a tabulated shear power spectrum at specific k values only.  The 288 galaxies in the 0.1 x
 0.1 degree field (representing a number density of 8/arcmin^2) are randomly located and
 permitted to overlap.  For the galaxies, we use a mix of real and parametric galaxies modeled off
 the COSMOS observations with the Hubble Space Telescope.  The real galaxies are similar to those
-used in demo10.  The parametric galaxies are based on parameter fits to the same observed galaxies.
+used in demo10.  The parametric galaxies are based on parametric fits to the same observed galaxies.
 The flux and size distribution are thus realistic for an I < 23.5 magnitude limited sample.
 
 #### New features in the Python file:
@@ -466,7 +469,7 @@ The flux and size distribution are thus realistic for an I < 23.5 magnitude limi
 
 This demo introduces the chromatic objects module galsim.chromatic, which handles wavelength-
 dependent profiles.  Three uses of this module are demonstrated:
-1. A chromatic object representing a De Vaucouleurs galaxy with a early-type SED at redshift 0.8 is
+1. A chromatic object representing a De Vaucouleurs galaxy with an early-type SED at redshift 0.8 is
 created.  The galaxy is then drawn using the six LSST filter throughput curves to demonstrate that
 the galaxy is a g-band dropout.
 2. A two-component bulge+disk galaxy, in which the bulge and disk have different SEDs, is created
@@ -524,14 +527,14 @@ of noise at appropriate stages.
 
 #### New features in the YAML file:
 
-This demo currently does not have a YAML version.  The config processing of chromatic objects
-has not been implemented yet.
+This demo currently does not have a YAML version.  The config processing of chromatic objects and 
+of the WFIRST functionality has not been implemented yet.
 
 ## Advanced Simulations
 
 ### Great3 Simulations
 
-In the directory `examples/great3` there are YAML config files that perform essentially the same
+In the directory [`examples/great3`](https://github.com/GalSim-developers/GalSim/tree/master/examples/great3) there are YAML config files that perform essentially the same
 simulations that were done for Great3.  The config apparatus had not matured sufficiently by the
 time the Great3 sims were run, so these are not what the Great3 team used.  However, the files
 in this directory produce essentially equivalent simulations as those used in Great3.
@@ -541,18 +544,18 @@ the files for the other branches (Issue #699).
 
 ##### Significant features in these files:
 
-- template option to load another config file and then modify a few aspects of it. (e.g. rgc.yaml)
-- template option to load only a particular field from another config file. (e.g. cgc_psf.yaml)
+- template option to load another config file and then modify a few aspects of it. (e.g. [rgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/rgc.yaml))
+- template option to load only a particular field from another config file. (e.g. [cgc_psf.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc_psf.yaml))
 - stamp.reject
-- custom value type (e.g. Great3Reject in cgc.yaml)
+- custom value type (e.g. Great3Reject in [cgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml))
 - top-level module field
 - use of '$' and '@' shorthand in Eval items.
 
 ### DES Simulations
 
-In the directory `examples/des` there are YAML config files that showcase some of the classes
+In the directory [`examples/des`](https://github.com/GalSim-developers/GalSim/tree/master/examples/des) there are YAML config files that showcase some of the classes
 defined in the `galsim.des` module.  These are mostly gratuitous demos designed to showcase
-various features, although `meds.yaml` is very close to a real simulation we actually used
+various features, although [`meds.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/meds.yaml) is very close to a real simulation we actually used
 in DES for testing shear measurements.
 
 ##### Significant features in these files:
