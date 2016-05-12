@@ -480,9 +480,9 @@ to draw a single Sersic galaxy in the LSST filters.
 
 #### New features in the Python file:
 
-- SED = galsim.SED(wave, flambda)
+- SED = galsim.SED(wave, flambda, wave_type, flux_type)
 - SED2 = SED.atRedshift(redshift)
-- bandpass = galsim.Bandpass(filename)
+- bandpass = galsim.Bandpass(filename, wave_type)
 - bandpass2 = bandpass.truncate(relative_throughput)
 - bandpass3 = bandpass2.thin(rel_err)
 - gal = galsim.Chromatic(GSObject, SED)
