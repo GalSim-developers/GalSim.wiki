@@ -81,21 +81,37 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
     def buildImage(self, config, base, image_num, obj_num, logger):
         """Build an Image based on the parameters in the config dict.
 
-        For Single, this is just an image consisting of a single postage stamp.
-
         @param config       The configuration dict for the image field.
         @param base         The base configuration dict.
         @param image_num    The current image number.
         @param obj_num      The first object number in the image.
         @param logger       If given, a logger object to log progress.
 
-        @returns the final image
+        @returns the final image and the current noise variance in the image as a tuple
         """
         # ... Build the image
-        return image
 
-    def addNoise(self, image, config, base, image_num, obj_num, logger):
-        """Add the final noise to the image.
+        # To build a single stamp, you will probably want to call
+        stamp, current_var = galsim.config.BuildStamp(
+                base, obj_num=obj_num, xsize=xsize, ysize=ysize,
+                do_noise=True, logger=logger)
+
+        # Or to build many stamps at once (possibly in parallel), you could call
+        stamps, current_vars = galsim.config.BuildStamps(
+                self.nobjects, base, obj_num=obj_num, do_noise=False, logger=logger)
+
+        # If you choose not to do the noise steps in the stamp stage (e.g. because there are
+        # overlapping galaxies, so you do not want the noise applied twice), you would typically
+        # follow this up with the following to make sure the current noise (e.g. from whitening)
+        # is uniform across the full image.
+        current_var = galsim.config.FlattenNoiseVariance(
+                base, full_image, stamps, current_vars, logger)
+
+        return image, current_var
+
+    def addNoise(self, image, config, base, image_num, obj_num, current_var, logger):
+        """Add the sky background and the final noise to the image if it was not already done
+        when building the image.
 
         In the base class, this is a no op, since it directs the BuildStamp function to build
         the noise at that level.  But some image types need to do extra work at the end to
@@ -106,13 +122,13 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
         @param base         The base configuration dict.
         @param image_num    The current image number.
         @param obj_num      The first object number in the image.
+        @param current_var  The current noise variance in each postage stamps.
         @param logger       If given, a logger object to log progress.
         """
         # The base class version of this is a no op, so if you want noise added you
         # will probably want to do the following:
         galsim.config.AddSky(config,image)
-        if 'noise' in config:
-            galsim.config.AddNoise(base,image,self.current_var,logger)
+        galsim.config.AddNoise(base,image,current_var,logger)
 
     def getNObj(self, config, base, image_num):
         """Get the number of objects that will be built for this image.
@@ -126,8 +142,38 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
 
         @returns the number of objects
         """
-        # ...
+        # ... Determine how many objects will be built as part of this image.
         return nobj
+
+    def makeTasks(self, config, base, jobs, logger):
+        """Turn a list of jobs into a list of tasks.
+
+        Each task is performed separately in multi-processing runs, so this provides a mechanism
+        to have multiple jobs depend on each other without being messed up by multi-processing.
+        E.g. you could have blends where each task consists of building several overlapping
+        galaxies (each of which would be a single job).  Perhaps the first job would include
+        a calculation to determine where all the overlapping galaxies should go, and the later
+        jobs would use the results of this calculation and just place the later galaxies in the
+        appropriate place.
+
+        Normally, though, each task is just a single job, in which case, this function is very
+        simple.
+
+        @param config       The configuration dict for the image field.
+        @param base         The base configuration dict.
+        @param jobs         A list of jobs to split up into tasks.  Each job in the list is a
+                            dict of parameters that includes 'image_num' and 'obj_num'.
+        @param logger       If given, a logger object to log progress.
+
+        @returns a list of tasks
+        """
+        # For Single, this passes the job onto the MakeStampTasks function.
+        return galsim.config.MakeStampTasks(base, jobs, logger)
+
+        # Most other types though probably want one job per task, for which the appropriate
+        # code would be:
+        return [ [ (job, k) ] for k, job in enumerate(jobs) ]
+
 ```
 The `base` parameter is the original full configuration dict that is being used for running the
 simulation.  The `config` parameter is the local portion of the full dict that defines the image
