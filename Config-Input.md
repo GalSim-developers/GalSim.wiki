@@ -25,25 +25,29 @@ The **input** fields defined by GalSim are:
 * **fits_header** lets you read from the header section of a FITS file.  Connected with 'FitsHeader' value type described below.
     * **file_name** = *str_value* (required) The name of the FITS file.
     * **dir** = *str_value* (default = '.') The directory the file is in.
-    * **compression** = *str_value* (optional) The kind of compression if any.  The default is to base the compression on the file extension.  e.g. 'blah.fits.fz' implies Rice compression.  But it can also be specified explicitly.  Supported values are 'none', 'rice', 'gzip', 'bzip2', 'gzip_tile', 'hcompress', 'plio'.
     * **hdu** = *int_value* (optional) Which HDU to read from the input file.  Default is 0 (the primary HDU), unless the compression implies that the first extension should be used.
+    * **compression** = *str_value* (optional) The kind of compression if any.  The default is to base the compression on the file extension.  e.g. 'blah.fits.fz' implies Rice compression.  But it can also be specified explicitly.  Supported values are 'none', 'rice', 'gzip', 'bzip2', 'gzip_tile', 'hcompress', 'plio'.
     * **text_file** = *bool_value* (default = False) Whether the input file is actually a text file, rather than a binary FITS file.  Normally the file is taken to be a FITS file, but if this is True, then it will read it as a text file containing the header information, such as the .head file output from SCamp. 
 * **real_catalog** defines a catalog of real galaxy images.  Connected with **RealGalaxy** profile described above.
     * **file_name** = *str_value* (optional)  The name of the file with the input catalog.  If omitted, it will try to use the standard catalog in the $PREFIX/share/galsim directory.  You can download the COSMOS catalog to that directory with the executable `galsim_download_cosmos`.
-    * **dir** = *str_value* (optional)  The directory the file is in.
-    * **image_dir** = *str_value* (default = **dir**)  The directory containing the real galaxy images.
-    * **noise_dir** = *str_value* (default = **dir**)  The directory containing the noise files.
+    * **sample** = *str_value* (optional)  A string that can be used to specify the sample to use, either "23.5" or "25.2".  At most one of `file_name` and `sample` should be specified.
+    * **dir** = *str_value* (optional)  The directory the file is in (along with related image and noise files).
     * **preload** = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start.  If **preload=True**, the bulk of the I/O time happens at the start of the processing.  If **preload=False**, there is approximately the same total I/O time (assuming you eventually use most of the image files referenced in the catalog), but it is spread over the various RealGalaxy objects that get built.
 * **cosmos_catalog** defines an input catalog that has values for each object.  Connected with **COSMOSCatalog** profile described above.
     * **file_name** = *str_value* (optional)  The name of the file with the input catalog.  If omitted, it will try to use the standard catalog in the $PREFIX/share/galsim directory.  You can download the COSMOS catalog to that directory with the executable `galsim_download_cosmos`.
-    * **dir** = *str_value* (optional)  The directory the file is in.
-    * **image_dir** = *str_value* (default = **dir**)  The directory containing the real galaxy images.
-    * **noise_dir** = *str_value* (default = **dir**)  The directory containing the noise files.
+    * **sample** = *str_value* (optional)  A string that can be used to specify the sample to use, either "23.5" or "25.2".  At most one of `file_name` and `sample` should be specified.
+    * **dir** = *str_value* (optional)  The directory the file is in (along with related image and noise files).
     * **preload** = *bool_value* (default = False)  Whether to preload all the header information from the catalog fits file into memory at the start.  If **preload=True**, the bulk of the I/O time happens at the start of the processing.  If **preload=False**, there is approximately the same total I/O time (assuming you eventually use most of the image files referenced in the catalog), but it is spread over the various RealGalaxy objects that get built.
     * **use_real** = *bool_value* (default = True)  Whether load the RealGalaxy catalog.  If this is True, you can request either real or parametric galaxies from the catalog.  But if you are only going to use parametric galaxies, then you may set this to False, and it will not bother to load the real galaxies.
-    * **exclude_fail** = *bool_value* (default=True) Whether to exclude galaxies that had some sort of failure in the parametric fits.  Often these galaxies have some sort of problem in the image, so they are usually worth excluding regardless of whether you will be using real or parametric galaxies.
-    * **exclude_bad** = *bool_value* (default=True) Whether to exclude galaxies that have some evidence that the fit is a bad fit.  These are not as egregious problems as the "fail" galaxies, but they are generally still worth excluding.
-    * **max_hlr** = *float_value* (optional) Exclude galaxies whose fitted half-light-radius is larger than this value.  This is merely an optimization, since large galaxies take longer to render, so it can be a good idea to limit how large the galaxies can be.
+    * **exclusion_level** = *str_value* (default='marginal') Level of additional cuts to make on the galaxies based on the quality of postage stamp definition and/or parametric fit quality [beyond the minimal cuts imposed when making the catalog - see Mandelbaum et al. (2012, MNRAS, 420, 1518) for details].  Valid options are:
+        * "none": No cuts.
+        * "bad_stamp": Apply cuts to eliminate galaxies that have failures in postage stamp definition.  These cuts may also eliminate a small subset of the good postage stamps as well.
+        * "bad_fits": Apply cuts to eliminate galaxies that have failures in the parametric fits.  These cuts may also eliminate a small subset of the good parametric fits as well.
+        * "marginal": Apply the above cuts, plus ones that eliminate some more marginal cases.
+    * **min_hlr*= *float_value* (optional) Exclude galaxies whose fitted half-light radius is smaller than this value (in arcsec).
+    * **max_hlr*= *float_value* (optional) Exclude galaxies whose fitted half-light radius is larger than this value (in arcsec).
+    * **min_flux*= *float_value* (optional) Exclude galaxies whose fitted flux is smaller than this value (in arcsec).
+    * **max_flux*= *float_value* (optional) Exclude galaxies whose fitted flux is larger than this value (in arcsec).
 * **nfw_halo** defines an NFW halo.  Connected with **NFWHaloShear** and **NFWHaloMagnification** value types described below.
     * **mass** = *float_value* (required)  The mass of the halo in units of (Msolar / h).
     * **conc** = *float_value* (required)  The concentration parameter, defined as the virial radius / scale radius.
