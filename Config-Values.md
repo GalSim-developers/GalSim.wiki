@@ -313,43 +313,35 @@ position on the image.
 
 Variables that GalSim will provide for you to use:
 * `world_pos` = the position of the object in world coordinates relative to the center of the image.
-    * Always available if image **type** is 'Tiled' or 'Scattered'.
-    * Available for **type** = 'Single' only if explicitly provided in the config file.
+    * Available if image **type** is 'Tiled' or 'Scattered'
+    * Available if **image_pos** or **world_pos** is explicitly given in the **stamp** field.
     * A `galsim.PositionD` instance
 * `image_pos` = the position of the object on the image in pixels.
-    * Only available if image **type** is 'Tiled' or 'Scattered'.
+    * Available if image **type** is 'Tiled' or 'Scattered'
+    * Available if **image_pos** or **world_pos** is explicitly given in the **stamp** field.
     * A `galsim.PositionD` instance
 * `image_center` = the center of the image in pixels.  This is the position on the image that corresponds to `world_pos = (0,0)`.
-    * Only available if image **type** is 'Tiled' or 'Scattered'.
     * A `galsim.PositionD` instance
+* `image_origin` = the origin of the image in pixels.  This is the position on the image that corresponds to the lower-leftmost pixel
+    * A `galsim.PositionI` instance
 * `image_xsize`, `image_ysize` = the size of the image in pixels.
+* `image_bounds` = the bounds of the current image.
+    * A `galsim.BoundsI` instance
 * `stamp_xsize`, `stamp_ysize` = the size of the postage stamp in pixels if available.
     * Not always available, since the postage stamp is allowed to be automatically sized based on the size of final object profile.
+* `pixel_scale` = the pixel scale of the current image or postage stamp
+    * Only available if the WCS is a simple pixel scale.
+* `wcs` = the WCS of the current image or postage stamp
+    * A `galsim.BaseWCS` instance
 * `file_num` = the number of the file currently being worked on.
 * `image_num` = the number of the image currently being worked on.
-    * If parsing a value in **input** or **output**, this may not be available, or it may be set to the last image number from the previous file (if any).
+    * If parsing a value in **input** or **output**, this may be set to 0 or the last image number from the previous file (if any).
 * `obj_num` = the number of the object currently being worked on.
-    * If parsing a value in **input**, **output**, or **image**, this may not be available, or it may be set to the last object number from the previous image (if any).
+    * If parsing a value in **input**, **output**, or **image**, this may be set to 0 or the last object number from the previous image (if any).
 * `start_obj_num` = the number of the first object in the current file.
 * `rng` = the random number generator being used for this object.
     * A `galsim.BaseDeviate` instance
     * You can convert it to whatever deviate you need.  e.g. `galsim.GaussianDeviate(rng,1.0,0.2)()`
-* `catalog` = the current input catalog(s).
-    * Only available if input has a **catalog** field.
-    * a list of `galsim.Catalog` instances
-* `dict` = the current input dictionary(ies).
-    * Only available if input has a **dict** field.
-    * a list of `galsim.Dict` instances
-* `real_catalog` = the current real galaxy catalog(s).
-    * Only available if input has a **real_catalog** field.
-    * a list of `galsim.RealGalaxyCatalog` instances
-* `nfw_halo` = the current NFW halo object(s).
-    * Only available if input has an **nfw_halo** field.
-    * A list of `galsim.NFWHalo` instances
-* `power_spectrum` = the current power spectrum realization(s).
-    * Only available if input has an **power_spectrum** field.
-    * A list of `galsim.PowerSpectrum` instances
-    * The method `buildGrid` will already have been called at the start of the image if the image type is 'Tiled' or 'Scattered'.
 
 Python modules that GalSim will import for you to use:
 * `math`
@@ -432,7 +424,7 @@ being used as the `str` field.
 - Any string that starts with '@' is taken to mean a Current type with the rest of the string
 being used as the `key` field.
 
-Furthermore, you may use `@`-style Current specifications within an Eval string, where the
+Furthermore, you may use '@'-style Current specifications within an Eval string, where the
 text after the '@' up to the next white space is used for the key.
 So for the above example of a half pixel shift in some random direction, you could write:
 ```yaml
@@ -458,7 +450,7 @@ The generator function should have the following functional form:
 def GenerateCustomValue(config, base, value_type):
     """Generate some kind of custom value given some configuration parameters
 
-    @param config       The configuration dict of the object being built
+    @param config       The configuration dict of the value being generated.
     @param base         The base configuration dict.
     @param value_type   The desired output type.
 
@@ -475,7 +467,7 @@ def GenerateCustomValue(config, base, value_type):
     # Probably something complicated that you want this function to do.
     value = [...]
 
-    safe = False  # typically, but set to True if this object is safe to reuse.
+    safe = False  # typically, but set to True if this value is safe to reuse.
     return value, safe
 ```
 The `base` parameter is the original full configuration dict that is being used for running the
@@ -499,7 +491,7 @@ the `input_type` when registering.  E.g. if the generator expects to use an inpu
 to access some ancillary information for each object, you would register this fact using
 ```python
 galsim.config.RegisterValueType('CustomValue', GenerateCustomValue, [float, int],
-                                 input_type='catalog')
+                                input_type='catalog')
 ```
 
 The input object can be accessed in the build function as e.g.
