@@ -55,7 +55,7 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
 
         @returns the filename to build.
         """
-        # ...
+        # ... Determine the full file name typically from the file_name and dir parameters.
         return file_name
 
     def buildImages(self, config, base, file_num, image_num, obj_num, ignore, logger):
@@ -75,7 +75,14 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
 
         @returns a list of the images built
         """
-        # ...
+        # ... Build whatever main image or images need to go to the file.
+
+        # To build a single image, you would typically call
+        image = galsim.config.BuildImage(base, image_num, obj_num, logger=logger)
+        return [image]
+
+        # Or to build many images at once (possibly in parallel), you could call
+        images = galsim.config.BuildImages(nimages, base, image_num, obj_num, logger=logger)
         return images
 
     def getNImages(self, config, base, file_num):
@@ -89,7 +96,7 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
 
         @returns the number of images to build.
         """
-        # ...
+        # ... Determine how many images will be built as part of this output file.
         return n_images
 
     def writeFile(self, data, file_name):
@@ -100,15 +107,20 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
                                 from the extra output items.
         @param file_name        The file_name to write to.
         """
-        # ...
+        # ... Do whatever is necessary to write the file.
+        # The base implementation for reference:
+        galsim.fits.writeMulti(data,file_name)
 
     def canAddHdus(self):
         """Returns whether it is permissible to add extra HDUs to the end of the data list.
 
         In the base class, this returns True.
         """
-        # ...
-        return can_add_hdus
+        # If it would be ok to add HDUs to the end of the image list (returned by buildImages),
+        return True
+
+        # Or if not,
+        return False
 ```
 The `base` parameter is the original full configuration dict that is being used for running the
 simulation.  The `config` parameter is the local portion of the full dict that defines the object
@@ -151,6 +163,7 @@ of parameters defining how they should be built or where they should be written.
     * **draw_method** = *str_value* (default = 'auto') The same options are available as for the **image.draw_method** item, but now applying to the rendering of the psf images.
     * **shift** = *pos_value* (optional) A shift to apply to the PSF object.  Special: if this is 'galaxy' then apply the same shift as was applied to the galaxy.
     * **offset** = *pos_value* (optional) An offset to apply when drawing the PSF object.  Special: if this is 'galaxy' then apply the same offset as was applied when drawing the galaxy.
+    * **signal_to_noise** = *float_value* (optional) If provided, noise will be added at the same level as the main image, and the flux will be rescaled to result in the provided signal-to-noise.  The default is to use flux=1 and not add any noise.
 * **weight** will output the weight image (an inverse variance map of the noise properties).
     * **file_name** = *str_value* (either **file_name** or **hdu** is required)  Write the weight image to a different file (in the same directory as the main image).
     * **hdu** = *int_value* (either **file_name** or **hdu** is required)  Write the weight image to another hdu in the main file. (This option is only possible if **type** == 'Fits')  Note: 0 means the primary HDU, the first extension is 1.  The main image is always written in hdu 0.
@@ -193,7 +206,7 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress. [default: None]
         """ 
-        # Probably will want to do the base class function:
+        # Probably will want to start by using the base class function:
         super(self.__class_,self).initialize(data,scratch,config,base,logger)
         # ...  Do anything else required for initialization.
 
@@ -207,7 +220,7 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress. [default: None]
         """
-        # ...
+        # ... Do any setup that is required at the start of an image.
 
     def processStamp(self, obj_num, config, base, logger):
         """Perform any necessary processing at the end of each stamp construction.
@@ -224,7 +237,8 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress. [default: None]
         """
-        # ...
+        # ... Record any information you need at the end of each stamp processing.
+        # Typically you would save things into self.scratch[obj_num]
 
     def processImage(self, index, obj_nums, config, base, logger):
         """Perform any necessary processing at the end of each image construction.
@@ -245,7 +259,8 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress. [default: None]
         """
-        # ...
+        # ... Do whatever processing is required at the end of each image.
+        # Typically you would write data into self.data[index]
 
     def finalize(self, config, base, main_data, logger):
         """Perform any final processing at the end of all the image processing.
@@ -263,7 +278,8 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
 
         @returns the final version of the object.
         """
-        # ...
+        # ... Build the final output object using the stored values in self.scratch and self.data.
+        # The default implementation just returns self.data.
         return final
 
     def writeFile(self, file_name, config, base, logger):
@@ -277,7 +293,9 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress. [default: None]
         """
-        # ...
+        # ... Write the output object to a file.
+        # The default implemenatation for reference:
+        galsim.fits.writeMulti(self.final_data, file_name)
 
     def writeHdu(self, config, base, logger):
         """Write the data to a FITS HDU with the data for this output object.
@@ -291,7 +309,9 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
 
         @returns an HDU with the output data.
         """
-        # ...
+        # ... Write the output object to an HDU to be appended to the end of the main output.
+        # The default implementation checks in self.data has only a single item in it and
+        # if so returns that.  If len(self.data) != 1, it raises an exception.
         return hdu  # or this may be an image rather than an HDU
 ```
 Then, in the Python module, you need to register this function with some type name, which will

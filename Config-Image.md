@@ -91,7 +91,7 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
         """
         # ... Build the image
 
-        # To build a single stamp, you will probably want to call
+        # To build a single stamp, you would typically call
         stamp, current_var = galsim.config.BuildStamp(
                 base, obj_num=obj_num, xsize=xsize, ysize=ysize,
                 do_noise=True, logger=logger)
