@@ -21,19 +21,23 @@ which we describe near the bottom of this page.
 * 'Moffat'  A Moffat profile: I(r) ~ (1 + (r/scale_radius)^2)^(-beta).
     * **beta** = *float_value* (required)
     * **scale_radius** = *float_value* (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
-    * **fwhm** = *float_value* (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
     * **half_light_radius** = *float_value* (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
+    * **fwhm** = *float_value* (exactly one of **scale_radius**, **fwhm** or **half_light_radius** is required)
     * **trunc** = *float_value* (optional)  The profile can be truncated to 0 at some radius if desired. The default is no truncation.
 * 'Airy'  A simple Airy disk. (Typically one would convolve this by some model of the atmospheric component of the PSF.  cf. 'Convolution' below.)
-    * **lam_over_diam** = *float_value* (required)  Lambda / telescope_diameter.
+    * **lam_over_diam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required)  Lambda / telescope_diameter converted to units of arcsec (or whatever units you want your profile to use).
     * **lam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required).  This should be the wavelength in nanometers.
     * **diam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required).  This should be the telescope diameter in meters.
     * **obscuration** = *float_value* (default = 0)  The linear size of an obstructing secondary mirror as a fraction of the full mirror size.
-    * **scale_unit** = *str_value* (default = 'arcsec') Units to be used for internal calculations when combining lam/diam.
+    * **scale_unit** = *str_value* (default = 'arcsec') Units to be used for internal calculations when calculating lam/diam.
 * 'Kolmogorov'  A Kolmogorov turbulent spectrum: T(k) ~ exp(-1/2 D(k)), where D(k) = 6.8839 (lambda/r0 k/2Pi)^(5/3).
-    * **lam_over_r0** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
-    * **fwhm** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
-    * **half_light_radius** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** is required)
+    * **lam_over_r0** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** or both **lam** and **r0** is required) Lambda / r0 converted to units of arcsec (or whatever units you want your profile to use).
+    * **lam** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** or both **lam** and **r0** is required) The wavelength in nanometers.
+    * **r0** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** or both **lam** and **r0** is required) The Fried parameter in meters.
+    * **r0_500** = *float_value* (optional, in lieu of **r0**).  The Fried parameter in meters at a wavelength of 500 nm.  The correct **r0** value will be calculated using the standard relation r0 = r0_500 * (lam/500)**1.2.
+    * **fwhm** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** or both **lam** and **r0** is required)
+    * **half_light_radius** = *float_value* (exactly one of **lam_over_r0**, **fwhm** or **half_light_radius** or both **lam** and **r0** is required)
+    * **scale_unit** = *str_value* (default = 'arcsec') Units to be used for internal calculations when calculating lam/r0.
 * 'OpticalPSF'  A PSF from aberrated telescope optics.
     * **lam_over_diam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required)
     * **lam** = *float_value* (either **lam_over_diam** or both **lam** and **diam** required).  This should be the wavelength in nanometers.
@@ -46,18 +50,20 @@ which we describe near the bottom of this page.
     * **trefoil1** = *float_value* (default = 0)The defocus value, using the Noll convention for the normalization. (Noll index 9)
     * **trefoil2** = *float_value* (default = 0) The defocus value, using the Noll convention for the normalization. (Noll index 10)
     * **spher** = *float_value* (default = 0)The defocus value, using the Noll convention for the normalization. (Noll index 11)
-    * **aberrations** = *list* (optional) This is an alternative way to specify the above aberrations.  You can just give them as a list of values using the Noll convention for the ordering, starting with defocus (Noll index 4).  Eventually, this will be the way to specify aberrations past spherical (Noll index 11), but for now that is as high as you are allowed.
+    * **aberrations** = *list* (optional) This is an alternative way to specify the above aberrations.  You can just give them as a list of values using the Noll convention for the ordering (starting at Noll index 1, since there is no 0).  With this syntax, you may go to as high order as you want.
     * **circular_pupil** = *bool_value* (default = True) Whether the pupil should be circular (True, the default) or square (False).
     * **obscuration** = *float_value* (default = 0) The linear dimension of a central obscuration as a fraction of the pupil linear dimension.
+    * **interpolant** = *str_value* (default = 'quintic') Which interpolant to use for the constructed InterpolatedImage object describing the PSF profile.
+    * **oversampling** = *float_value* (default = 1.5) How much oversampling of the internal image is needed relative to the Nyquist scale of the corresponding Airy profile.  The more aberrated the PSF, the higher this needs to be.
+    * **pad_factor** = *float_value* (default = 1.5) How much padding to put around the edge of the internal image of the PSF.
+    * **suppress_warning** = *bool_value* (default = False) Whether to suppress warnings about possible aliasing problems due to the choices of **oversampling** and **pad_factor**.
+    * **max_size** = *float_value* (optional) If the PSF will only be used to draw images of some size, you can set the OpticalPSF class to not build the internal image of the PSF (much) larger than that.  This can help speed up calculations if GalSim natively decides to build a very large image of the PSF, when the wings never actually affect the final image.
     * **nstruts** = *int_value* (default = 0) How many support struts to include.
     * **strut_thick** = *float_value* (default = 0.05) How thick the struts should be as a fraction of the pupil diameter.
     * **strut_angle** = *angle_value* (default = 0 degrees) The counter-clockwise angle between the vertical and one of the struts.  The rest will be spaced equally from there.
-    * **oversampling** = *float_value* (default = 1.5) How much oversampling of the internal image is needed relative to the Nyquist scale of the corresponding Airy profile.  The more aberrated the PSF, the higher this needs to be.
-    * **pad_factor** = *float_value* (default = 1.5) How much padding to put around the edge of the internal image of the PSF.
-    * **max_size** = *float_value* (optional) If the PSF will only be used to draw images of some size, you can set the OpticalPSF class to not build the internal image of the PSF (much) larger than that.  This can help speed up calculations if GalSim natively decides to build a very large image of the PSF, when the wings never actually affect the final image.
     * **pupil_plane_im** = *str_value* (optional) Instead of using strut-related parameters to define the pupil plane geometry, you can use this parameter to specify a file-name containing an image of the pupil plane.
     * **pupil_angle** = *angle_value* (default = 0 degrees) When specifying a pupil_plane_im, use this parameter to rotate it by some angle defined counter-clockwise with respect to the vertical.
-    * **scale_unit** = *str_value* (default = 'arcsec') Units to be used for internal calculations when combining lam/diam.
+    * **scale_unit** = *str_value* (default = 'arcsec') Units to be used for internal calculations when calculating lam/diam.
 
 
 ## Galaxy Types
@@ -72,8 +78,8 @@ which we describe near the bottom of this page.
     * **trunc** = *float_value* (optional)  The profile can be truncated to 0 at some radius if desired. The default is no truncation.
     * **flux_untruncated** = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
 * 'DeVaucouleurs'  A DeVaucouleurs profile: I(r) ~ exp(-(r/scale_radius)^(1/4)) = exp(-b (r/half_light_radius)^(1/4)) (aka n=4 Sersic).
-    * **half_light_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
     * **scale_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
+    * **half_light_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required)
     * **trunc** = *float_value* (optional)  The profile can be truncated to 0 at some radius if desired. The default is no truncation.
     * **flux_untruncated** = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
 * 'Spergel'  A profile based on the Spergel (2010) paper with the form: I(r) ~ (r/scale_radius)^nu * K_nu(r/scale_radius) where K_nu is the modified Bessel function of the second kind.
@@ -95,6 +101,7 @@ which we describe near the bottom of this page.
     * **gal_type** = *str_vale* (required, unless **real_catalog.use_real** is False, in which case 'parametric') Which type of galaxy to use.  Options are 'real' or 'parametric'.
     * **deep** = *bool_value* (default = False) Whether the flux and size should be rescaled to approximate a galaxy catalog with a limiting mag of 25 in F814W, rather than 23.5.
     * **noise_pad_size** = *float* (optional) If provided, then the original image is padded to a larger image of this size using the noise profile of the original image.  This is important if you are using **noise.whiten** or **noise.symmetrize**.  You want to make sure the image has the original noise all the way to the edge of the postage stamp.  Otherwise, the edges will have the wrong noise profile.
+    * **sersic_prec** = *float_value* (default = 0.05) The desired precision on the Sersic index n in parametric galaxies.  GalSim is significantly faster if it gets a smallish number of Sersic values, so it can cache some of the calculations and use them again the next time it gets a galaxy with the same index.  If `sersic_prec` is 0.0, then use the exact value of index n from the catalog.  But if it is >0, then round the index to that precision.
     * **num** = *int_value* (default = 0)  If **input.real_catalog** is a list, this indicates which number catalog to use.
 
 
@@ -116,6 +123,8 @@ which we describe near the bottom of this page.
     * **pad_image** = *str_value* (optional) The name of an image file to use for directly padding the **image** (deterministically) rather than padding with noise.
     * **calculate_stepk** = *bool_value* (default = True) Recalculate optimal Fourier space separation for convolutions?  Can lead to significant optimization compared to default values.
     * **calculate_maxk** = *bool_value* (default = True) Recalculate optimal Fourier space total k range for convolutions?  Can lead to significant optimization compared to default values.
+    * **use_true_center** = *bool_value* (default = True) Whether to use the true center of the provided image as the nominal center of the profile (True) or round up to the nearest integer value (False).
+    * **hdu** = *int_value* (default = the primary HDU for uncompressed images, or the first extension for compressed images) Which HDU to use from the input FITS file.
 * 'Box'  A rectangular boxcar profile: I(x,y) ~ Heaviside(width/2-|x|) Heaviside(height/2-|y|).
     * **width** = *float_value* (required)  The full width of the profile.
     * **height** = *float_value* (required)  The full height of the profile.
@@ -150,6 +159,7 @@ the postage stamp.
 * **dilate** or **dilation** = *float_value* (optional)  Dilate the profile by a given scale, preserving the flux.
 * **ellip** = *shear_value* (optional)  Shear the profile by a given shear to give the profile some non-round intrinsic shape.
 * **rotate** or **rotation** = *angle_value* (optional)  Rotate the profile by a given angle.
+* **scale_flux** = *float_value* (optional) Factor by which to scale the flux of the galaxy profile.
 * **magnify** or **magnification** = *float_value* (optional)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = *shear_value* (optional)  Shear the profile by a given shear.
 * **shift** = *pos_value* (optional)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
@@ -195,7 +205,7 @@ def BuildCustomObject(config, base, ignore, gsparams, logger):
         logger.debug("Starting work on building CustomObject")
 
     # The gsparams are passed around using a dict so they can be easily added to.
-    # At this point, we would typically conver them to a regular GSParams
+    # At this point, we would typically convert them to a regular GSParams
     # instance to use when building the GSObject.
     if gsparams: 
         gsparams = galsim.GSParams( **gsparams )
