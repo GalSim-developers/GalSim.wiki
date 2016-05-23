@@ -528,7 +528,7 @@ of noise at appropriate stages.
 #### New features in the YAML file:
 
 This demo currently does not have a YAML version.  The config processing of chromatic objects and 
-of the WFIRST functionality has not been implemented yet.
+of the WFIRST functionality have not been implemented yet.
 
 ## Advanced Simulations
 
