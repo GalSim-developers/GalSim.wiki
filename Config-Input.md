@@ -141,7 +141,8 @@ class CustomInputLoader(galsim.config.InputLoader):
 
         @returns kwargs, safe
         """
-        # This is the base class implementation for reference.
+        # ... Parse the kwargs from the input dict.
+        # The base class implementation for reference:
         req = self.init_func._req_params
         opt = self.init_func._opt_params
         single = self.init_func._single_params

@@ -119,7 +119,13 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         @returns the image (or None)
         """
         # ... build a blank image onto which the profile will be drawn, if possible.
-        return image
+        # The base class implementation for reference:
+        if xsize and ysize:
+            im = galsim.ImageF(xsize, ysize)
+            im.setZero()
+            return im
+        else:
+            return None
 
     def draw(self, prof, image, method, offset, config, base, logger):
         """Draw the profile on the postage stamp image.
@@ -137,6 +143,22 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         # ... draw prof onto the given image (making a new Image if necessary)
         return image
 
+    def whiten(self, prof, image, config, base, logger):
+        """If appropriate, whiten the resulting image according to the requested noise profile
+        and the amount of noise originally present in the profile.
+
+        @param prof         The profile to draw.
+        @param image        The image onto which to draw the profile.
+        @param config       The configuration dict for the stamp field.
+        @param base         The base configuration dict.
+        @param logger       If given, a logger object to log progress.
+
+        @returns the variance of the resulting whitened (or symmetrized) image.
+        """
+        # ... whiten (or symmetrize) the noise in the image.
+        # You will typically want to use the base class implementation and not override this.
+        return current_var
+
     def getSNRScale(self, image, config, base, logger):
         """Calculate the factor by which to rescale the image based on a desired S/N level.
 
@@ -149,6 +171,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         """
         # ... calculate an appropriate scale factor by which to scale the image to get to the
         # desired signal-to-noise.
+        # You will typically want to use the base class implementation and not override this.
         return scale_factor
 
     def applySNRScale(self, image, prof, scale_factor, method, logger):
@@ -169,6 +192,12 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         # The default implemenation is probably fine here unless your builder uses something
         # other than a GSObject for the prof object, in which case, you might need to do something
         # different here.
+        # The base class implementation for reference:
+        if scale_factor != 1.0:
+            if method == 'phot':
+                logger.warn("signal_to_noise calculation is not accurate for draw_method = phot")
+            image *= scale_factor
+            prof *= scale_factor
         return image, prof
 
     def reject(self, config, base, prof, psf, image, logger):
@@ -184,7 +213,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         @returns whether to reject this object
         """
         # The default implementation checks for reject, min_flux_frac, min_snr, and max_snr.
-        # If you want to keep those check in addition to something new, you can just run
+        # If you want to keep those checks in addition to something new, you can just run
         # the base class version first.
         reject = super(self.__class__,self).reject(config, base, prof, psf, image, logger)
         # ... Add any additional rejection checks
@@ -197,27 +226,11 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         @param base         The base configuration dict.
         @param logger       If given, a logger object to log progress.
         """
-        # Here is the base class implementation for reference
-        # If you use another field besides these three, you probably want to do the same thing
-        # on that as well.
+        # The base class implementation for reference:
         for field in ['psf', 'gal', 'stamp']:
             galsim.config.RemoveCurrent(base[field], keep_safe=True, index_key='obj_num')
-
-    def whiten(self, prof, image, config, base, logger):
-        """If appropriate, whiten the resulting image according to the requested noise profile
-        and the amount of noise originally present in the profile.
-
-        @param prof         The profile to draw.
-        @param image        The image onto which to draw the profile.
-        @param config       The configuration dict for the stamp field.
-        @param base         The base configuration dict.
-        @param logger       If given, a logger object to log progress.
-
-        @returns the variance of the resulting whitened (or symmetrized) image.
-        """
-        # ... Apply the appropriate noise whitening based on the noise attribute of prof.
-        # current_var is the resulting variance in the image.
-        return current_var
+        # If you use another field besides these three, you probably want to do the same thing
+        # on that as well.
 
     def addNoise(self, config, base, skip, image, current_var, logger):
         """
@@ -235,7 +248,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
 
         @returns the new values of image, current_var
         """
-        # Here is the base class implementation for reference.
+        # The base class implementation for reference:
         galsim.config.AddSky(base,image)
         if not skip:
             current_var = galsim.config.AddNoise(base,image,current_var,logger)

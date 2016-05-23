@@ -108,7 +108,7 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
         @param file_name        The file_name to write to.
         """
         # ... Do whatever is necessary to write the file.
-        # The base implementation for reference:
+        # The base class implementation for reference:
         galsim.fits.writeMulti(data,file_name)
 
     def canAddHdus(self):
@@ -294,7 +294,7 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param logger       If given, a logger object to log progress. [default: None]
         """
         # ... Write the output object to a file.
-        # The default implemenatation for reference:
+        # The base class implementation for reference:
         galsim.fits.writeMulti(self.final_data, file_name)
 
     def writeHdu(self, config, base, logger):
