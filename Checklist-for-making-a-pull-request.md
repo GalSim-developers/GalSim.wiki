@@ -28,5 +28,6 @@ If you've completed some piece of code that you want to have merged into master,
 * Once at least 1 and preferably 2 people have reviewed the code, and you have responded to all of their comments, we generally solicit for "any other comments" and give people a few more days before merging.
 * Click the "Merge pull request" button at the bottom of the PR page.
 * Click the "Delete branch" button.
+* Check the results of the Travis CI tests: https://travis-ci.org/GalSim-developers/GalSim/builds
 * If there are other open pull requests, it is generally good etiquette to merge your changes into those branches.
 * Please do not merge the new changes into other open branches that are not yet in PR.  (Unless you are the principal developer on the branch of course.)  Developers working on those branches may have unpushed commits, so you should let them do the merge from master when they are ready for it.
