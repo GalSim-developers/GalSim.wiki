@@ -5,6 +5,12 @@ If you've completed some piece of code that you want to have merged into master,
 * Get the branch up to date, by merging in any recent changes from the master branch.
 * A final check that you can build the code: "scons", "scons install"
 * Make sure the unit tests still work: "scons tests".  Ideally there should be some new unit tests for the new functionality, unless the work is completely covered by existing unit tests.
+* You don't need to necessarily test on Python 2.6 or Python 3.4, but things to watch out for w.r.t. compatibility with these are:
+** (2.6) Use numbers in the braces for string format statements.  e.g. `"{0}".format(x)`, not `"{}".format(x)`
+** (3.4) Use print function, for all print statements.  e.g. `print('x = ',x')`, not `print 'x = ',x`.  Add `from __future__ import print_function` at the top of the file if it's not there yet.
+** (3.4) Use `//` for any division where you want the result to be an integer.  e.g. `imid = (i1 + i2)//2`, not `imid = (i1 + i2)/2`.  The latter will be a float in Python 3.
+** (3.4) Use simpler names of things like `range`, `map`, `zip`, `values`, `items` rather than the longer names `xrange`, `imap`, `izip`, `itervalues`, `iteritems`.  If you think the performance impact is important, see [this guide](http://python-future.org/compatible_idioms.html) for the Python 2/3 compatible syntax.
+** (3.4) Similarly, use `str`, not `basestring`.  And if you really need it to be `basestring`, see [this guide](http://python-future.org/compatible_idioms.html) for the right syntax to use.
 * Check the documentation for your code at the C++ and python level to make sure it's complete and up-to-date.
 * Update CHANGELOG.md to mention your change.
 * Make sure that the new code conforms to our code guidelines, for example no tabs (4 spaces), 100 character line width.
