@@ -326,7 +326,7 @@ There are few other command line options that we describe here for completeness.
 * `-h` or `--help` gives the help message.  This is really the definitive information about the
 `galsim` executable, so if that message disagrees with anything here, you should trust that
 information over what is written here.
-* `-v {0,1,2,3}` or `--verbosity {0,1,2,3}` sets how verbose the loggin output should be.
+* `-v {0,1,2,3}` or `--verbosity {0,1,2,3}` sets how verbose the logging output should be.
 The default is `-v 1`, which provides some modest amount of output about each file being built.
 `-v 2` give more information about the progress within each output file, including one line of
 information about each object that is drawn.
