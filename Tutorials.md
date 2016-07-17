@@ -548,6 +548,7 @@ the files for the other branches (Issue #699).
 - template option to load only a particular field from another config file. (e.g. [cgc_psf.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc_psf.yaml))
 - stamp.reject
 - custom value type (e.g. Great3Reject in [cgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml))
+- custom extra output type (e.g. noise_free in [cgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml))
 - top-level module field
 - use of '$' and '@' shorthand in Eval items.
 
