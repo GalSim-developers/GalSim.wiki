@@ -306,7 +306,7 @@ So `gal.flux` represents `config['gal']['flux']`.
 
 For large simulations, one will typically want to split the job up into multiple smaller jobs,
 each of which can be run on a single node or core.  The natural way to split this up is by
-parceling some number output files into each sub-job.  We make this splitting very easy using
+parceling some number of output files into each sub-job.  We make this splitting very easy using
 the command line options `-n` and `-j`.  The total number of jobs you want should be given
 with `-n`, and each separate job should be given a different `-j`.  So to divide a run across
 5 machines, you would run one of the following commands on each of the 5 different machines
