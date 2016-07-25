@@ -1,5 +1,10 @@
 Before tagging:
-* Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.
+* Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.  On each machine/system/configuration being tested, check the following:
+** scons tests
+** run_all_tests in GalSim/tests directory
+** check_yaml in GalSim/examples directory
+** check_json in GalSim/examples directory
+** check_des in GalSim/examples directory
 * Check the status of [Travis CI builds](https://travis-ci.org/GalSim-developers/GalSim/builds).
 * Rachel to check that `check_json` doesn't have issues with demos being out of date, and/or update it and docstrings accordingly.
 * Update the `__version__` number in `_version.py` to the full M.m.r version number.
