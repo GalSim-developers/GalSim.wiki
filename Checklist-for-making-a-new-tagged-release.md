@@ -1,5 +1,6 @@
 Before tagging:
-* Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.  On each machine/system/configuration being tested, check the following:
+* Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.  
+* On each machine/system/configuration being tested, check the following:
  * scons tests
  * run_all_tests in GalSim/tests directory
  * check_yaml in GalSim/examples directory
