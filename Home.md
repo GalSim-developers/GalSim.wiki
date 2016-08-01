@@ -11,7 +11,7 @@ Welcome to the GalSim Wiki!
 
 #### [Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
-#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.3)
+#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.4)
 #### [Rowe et al, 2015](http://arxiv.org/abs/1407.7676) includes details of the algorithms and code validation
 #### [WFIRST module diagrams](https://github.com/GalSim-developers/GalSim/wiki/GalSim-WFIRST-module-diagrams)
 
@@ -28,7 +28,7 @@ Finally, please feel free to ask questions at [Stack Overflow](http://stackoverf
 
 #### [Developer Information](https://github.com/GalSim-developers/GalSim/wiki/Developer-Information)
 
-#### [Doxygen documentation of version 1.3](http://galsim-developers.github.io/GalSim/)
+#### [Doxygen documentation of version 1.4](http://galsim-developers.github.io/GalSim/)
 
 #### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.
 
