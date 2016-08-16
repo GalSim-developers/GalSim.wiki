@@ -11,7 +11,7 @@ Welcome to the GalSim Wiki!
 
 #### [Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
-#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.4)
+#### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation)
 #### [Rowe et al, 2015](http://arxiv.org/abs/1407.7676) includes details of the algorithms and code validation
 #### [WFIRST module diagrams](https://github.com/GalSim-developers/GalSim/wiki/GalSim-WFIRST-module-diagrams)
 
@@ -34,4 +34,5 @@ Finally, please feel free to ask questions at [Stack Overflow](http://stackoverf
 
 #### [Checklist for making a pull request](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-pull-request)
 
-#### [Checklist for making a new tagged release](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-new-tagged-release) 
+#### [Checklist for making a new tagged release](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-new-tagged-release)
+
