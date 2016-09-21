@@ -272,6 +272,17 @@ The new `config['gal']` field will use the same `half_light_radius` specificatio
 the other file (which might be some complicated random variate that you did not want to
 duplicate here).
 
+If the `template` field is not at the top level of the config dict, the adjustments should be made relative to that level of the dictionary:
+```
+psf :
+    template: cgc.yaml:psf
+    index_key : obj_num
+    items.0.ellip.e.max : 0.05
+    items.1.nstruts : 1
+    items.1.strut_angle : { type : Random }
+```
+Note that the modifications do not start with `psf.`, since the template processing is being done within the `psf` field.
+
 See `examples/great3/rgc.yaml` and `examples/great3/cgc_psf.yaml` for examples of this feature.
 
 ## The `galsim` Executable
