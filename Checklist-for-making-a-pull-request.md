@@ -28,8 +28,12 @@ If you've completed some piece of code that you want to have merged into master,
 * Press Create Pull Request button.
 * Give a brief title. (We usually leave the branch number as the start of the title.)
 * Explain the major changes you are asking to be code reviewed.  Often it is useful to open a second tab in your browser where you can look through the diff yourself to remind yourself of all the changes you have made.
-* After submitting the PR, wait 20 minutes or so for the continuous integration tests to be run.  Then make sure that the Travis-CI test reports no errors.  If not, click through to the details and try to figure out what is causing the error and fix it.
-* Also check that CodeCov patch test report 100% of diff hit.  If it doesn't, then click through to the details and look for pink lines, which are lines in the code that you don't have unit tests for.  Ideally, add unit tests to cover all lines, and all branches of if statements.  If you aren't sure what to do to test something, it's fine to make a comment on the PR page asking for advice.
+
+## After submitting the Pull Request
+
+* Check to make sure that the PR can be merged cleanly.  If it can, GitHub will report that "This branch has no conflicts with the base branch."  If it doesn't, then you need to merge from master into your branch and resolve any conflicts.
+* Wait 20 minutes or so for the continuous integration tests to be run.  Then make sure that the Travis-CI test reports no errors.  If not, click through to the details and try to figure out what is causing the error and fix it.
+* Check that CodeCov patch test reports "100% of diff hit".  If it doesn't, then click through to the details and look for pink lines, which are lines in the code that you changed, but for which you don't have unit tests.  Ideally, add unit tests to cover all lines, and all branches of if statements (i.e. make sure it evaluates to both true and false at some point).  If you aren't sure what to do to test something, it's fine to make a comment on the PR page asking for advice.
 
 ## After code review:
 
