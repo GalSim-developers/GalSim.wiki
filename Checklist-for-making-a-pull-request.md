@@ -33,7 +33,7 @@ If you've completed some piece of code that you want to have merged into master,
 
 * Check to make sure that the PR can be merged cleanly.  If it can, GitHub will report that "This branch has no conflicts with the base branch."  If it doesn't, then you need to merge from master into your branch and resolve any conflicts.
 * Wait 20 minutes or so for the continuous integration tests to be run.  Then make sure that the Travis-CI test reports no errors.  If not, click through to the details and try to figure out what is causing the error and fix it.
-* Check that CodeCov patch test reports "100% of diff hit".  If it doesn't, then click through to the details and look for pink lines, which are lines in the code that you changed, but for which you don't have unit tests.  Ideally, add unit tests to cover all lines, and all branches of if statements (i.e. make sure it evaluates to both true and false at some point).  If you aren't sure what to do to test something, it's fine to make a comment on the PR page asking for advice.
+* Check that CodeCov patch test reports "100% of diff hit".  If it doesn't, then click through to the details and look for pink lines, which are lines in the code that you changed, but for which you don't have unit tests.  Ideally, add unit tests to cover all lines, and all branches of if statements. (I.e. make sure it evaluates to both true and false at some point -- if it doesn't, CodeCov will mark it yellow.)  If you aren't sure what to do to test something, it's fine to make a comment on the PR page asking for advice.
 
 ## After code review:
 
