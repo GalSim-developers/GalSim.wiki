@@ -23,6 +23,9 @@ The image types defined by GalSim are:
     * **size** = *int_value* (optional)  If you want square images for each object (common), you just need to set this one value and the images will be **size** x **size**. The default is for GalSim to automatically determine a good size for the image that will encompass most of the flux of the object.
     * **xsize** = *int_value* (default = **size**)  If you want non-square images, you can specify **xsize** and **ysize** separately instead. It is an error for only one of them to be non-zero.
     * **ysize** = *int_value* (default = **size**)
+    * **world_pos** = *pos_value* The position of the object in world coordinates.  For the Single image type, this is unconnected to the object rendering on the image, which is always at the center.  However, it may be provided as something that other calculations need to access.  e.g. shear from a PowerSpectrum or NFWHalo.
+    * **image_pos** = *pos_value* The nominal position on the image at which to center of the object.  For the Single image type, the object is always placed as close as possible to the center of the image (unless an explicit offset is specified), but the bounds will be adjusted so that position is equal to **image_pos**.
+
 * 'Tiled' The image consists of a tiled array of postage stamps. 
     * **nx_tiles** = *int_value* (required)
     * **ny_tiles** = *int_value* (required)
@@ -41,8 +44,8 @@ The image types defined by GalSim are:
     * **stamp_size** = *int_value* (optional)  The **stamp_size** attribute works like the **size** attribute for 'Single'.
     * **stamp_xsize** = *int_value* (default = **stamp_size**)
     * **stamp_ysize** = *int_value* (default = **stamp_size**)
-    * **world_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed) The position in world coordinates relative to the center of the image at which to place the center of the postage stamp for each object.
-    * **image_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed; default if neither is given = **XY** with **x** = 'Random' from 1..**xsize**, **y** = 'Random' from 1..**ysize**)  The position on the image at which to place the center of the postage stamp for each object.
+    * **world_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed) The position in world coordinates relative to the center of the image at which to center of the object.
+    * **image_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed; default if neither is given = **XY** with **x** = 'Random' from 1..**xsize**, **y** = 'Random' from 1..**ysize**)  The position on the image at which to center of the object.
 
 ## Custom Image Types
 
@@ -310,7 +313,7 @@ attribute that defines what kind of WCS to use.  The wcs types that are defined 
     * **dudy** = *float_value* (required) du/dy
     * **dvdx** = *float_value* (required) dv/dx
     * **dvdy** = *float_value* (required) dv/dy
-* 'UVFunction' implements an arbitrary transformation from image coordinates (x,y) to world coordinates (u,v) via two functions u(x,y) and v(x,y).  You can also provide the inverse functions x(u,v) and y(u,v).  They are not required, but if they are not given, then positions of objects cannot be given in world coordinates via **image.world_pos** for the 'Scattered' image type.
+* 'UVFunction' implements an arbitrary transformation from image coordinates (x,y) to world coordinates (u,v) via two functions u(x,y) and v(x,y).  You can also provide the inverse functions x(u,v) and y(u,v).  They are not required, but if they are not given, then positions of objects cannot be given in world coordinates via **image.world_pos**.
     * **ufunc** = *str_value* (required) A string that can be turned into the function u(x,y) via the python command `eval('lambda x,y : ' + ufunc)`.
     * **vfunc** = *str_value* (required) A string that can be turned into the function v(x,y) via the python command `eval('lambda x,y : ' + vfunc)`.
     * **xfunc** = *str_value* (optional) A string that can be turned into the function x(u,v) of the inverse transformation via the python command `eval('lambda u,v : ' + xfunc)`.
