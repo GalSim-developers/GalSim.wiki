@@ -154,7 +154,7 @@ Options are:
             * **key** = *str_value* (required)
             * **num** = *int_value* (default = 0)  If **input.fits_header** is a list, this indicates which number file to use.
         * 'Random'  Generate a random bool value.
-            * **p** = *float_value* (default = 0.5)  The probability of getting True.
+            * **p** = *float_value* (default = 0.5)  The probability of getting True.  [New in v1.5]
         * 'RandomBinomial'  Generate random values from a Binomial deviate with N=1.  Note: the default case with **p** = 0.5 is equivalent to the 'Random' type.  So this would normally be used for random booleans with a different probability of True.
             * **p** = *float_value* (default = 0.5) The probability of True.
         * 'Sequence'  Generate a sequence of values.
