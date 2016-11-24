@@ -353,23 +353,7 @@ convenient.  However, this option is still allowed for backwards compatibility.
 * `-p` or `--profile` turns on profiling information that gets output at the end of the run
 (or when multi-processing, at the end of execution of a process).  This can be useful for
 diagnosing where a simulation is spending most of its computation time.
+* `-n NJOBS` or `--njobs NJOBS` sets the total number of jobs that this run is a part of. Used in conjunction with -j (--job).
+* `-j JOB` or `--job JOB` sets the job number for this particular run. Must be in [1,njobs]. Used in conjunction with -n (--njobs).
+* `-x` or `--except_abort` aborts the whole job whenever any file raises an exception rather than continuing on.
 * `--version` shows the version of GalSim.
-
-
-
-## TODO list
-
-There are a number of features that we are planning to add that are not currently implemented.
-If you would really like one of these features to be added, please let us know. This will help us
-prioritize work. We will (probably) get to everything eventually, but we would rather work on
-things that users actually want.  Similarly, if there is something that you want to do that does
-not seem to be possible with the current configuration options, please let us know that too.
-The best way to do this is to post an Issue with your desired feature.  Or comment on an existing
-issue if there is one that already deals with the topic of your feature request.
-
-* Implement the various chromatic objects and functions into the config structure.  (Issue #510)
-
-* Add support for degenerate objects (delta functions and 1-d lines). (Issue #533)
-
-* Implement **gal.signal_to_noise** for **draw_method** = 'phot'.  (No issue yet.)
-
