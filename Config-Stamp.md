@@ -310,3 +310,10 @@ This **modules** field is a list, so it can contain more than one module to load
 Then before processing anything, the code will execute the command `import my_custom_stamp`,
 which will read your file and execute the registration command to add the buidler to the list
 of valid stamp types.
+
+Then you can use this as a valid stamp type:
+```yaml
+stamp:
+    type: CustomStamp
+    ...
+```
