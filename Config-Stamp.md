@@ -291,7 +291,7 @@ being built, which would typically be `base['stamp']`.
 Then, in the Python module, you need to register this function with some type name, which will
 be the value of the **type** attribute that triggers the use of this Builder object.
 ```python
-galsim.config.RegisterImageType('CustomStamp', CustomStampBuilder())
+galsim.config.RegisterStampType('CustomStamp', CustomStampBuilder())
 ```
 Note that we register an instance of the class, not the class itself.  This opens up the
 possibility of having multiple image types use the same class instantiated with different
