@@ -502,7 +502,6 @@ input_cat = galsim.config.GetInputObj('catalog', config, base, 'CustomValue')
 The last argument is just used to help give sensible error messages if there is some problem,
 but it should typically be the name of the value type being built.
 
-
 Finally, to use this custom type in your config file, you need to tell the config parser the
 name of the module to load at the start of processing.  e.g. if this function is defined in the
 file `my_custom_value.py`, then you would use the following top-level **modules** field 
