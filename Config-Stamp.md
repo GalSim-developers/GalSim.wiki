@@ -294,7 +294,7 @@ be the value of the **type** attribute that triggers the use of this Builder obj
 galsim.config.RegisterStampType('CustomStamp', CustomStampBuilder())
 ```
 Note that we register an instance of the class, not the class itself.  This opens up the
-possibility of having multiple image types use the same class instantiated with different
+possibility of having multiple stamp types use the same class instantiated with different
 initialization parameters.  This is not used by the GalSim stamp types, but there may be use
 cases where it would be useful for custom stamp types.
 
