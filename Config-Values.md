@@ -502,3 +502,25 @@ input_cat = galsim.config.GetInputObj('catalog', config, base, 'CustomValue')
 The last argument is just used to help give sensible error messages if there is some problem,
 but it should typically be the name of the value type being built.
 
+
+Finally, to use this custom type in your config file, you need to tell the config parser the
+name of the module to load at the start of processing.  e.g. if this function is defined in the
+file `my_custom_value.py`, then you would use the following top-level **modules** field 
+in the config file:
+```yaml
+modules:
+    - my_custom_value
+```
+This **modules** field is a list, so it can contain more than one module to load if you want.
+Then before processing anything, the code will execute the command `import my_custom_value`,
+which will read your file and execute the registration command to add your type to the list
+of valid value types.
+
+Then you can use this as a valid value type:
+```yaml
+gal:
+    flux:
+        type: CustomValue
+        ...
+```
+For examples of custom values, see [log_normal.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/log_normal.py), [hsm_shape.py](hsm_shape.py), and [excluded_random.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/excluded_random.py) in the [examples/des](https://github.com/GalSim-developers/GalSim/tree/master/examples/des) directory.  Also [great3_reject](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/great3_reject.py) in the [examples/great3](https://github.com/GalSim-developers/GalSim/tree/master/examples/great3) directory.  It may also be helpful to look at the GalSim implementation of our various native types in [value.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/value.py) and [value_random.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/value_random.py).
