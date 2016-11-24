@@ -205,6 +205,13 @@ Then before processing anything, the code will execute the command `import my_cu
 which will read your file and execute the registration command to add the buidler to the list
 of valid image types.
 
+Then you can use this as a valid image type:
+```yaml
+image:
+    type: CustomImage
+    ...
+```
+We don't currently have any examples of custom images, but it may be helpful to look at the GalSim implementation of the [Scattered](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/image_scattered.py) and [Tiled](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/image_tiled.py) types.
 
 
 ## Noise
@@ -294,6 +301,21 @@ Then, as usual, you need to register this type using
 ```python
 galsim.config.RegisterNoiseType('CustomNoise', CustomNoiseBuilder())
 ```
+and tell the config parser the name of the module to load at the start of processing.
+```yaml
+modules:
+    - my_custom_noise
+```
+
+Then you can use this as a valid noise type:
+```yaml
+image:
+    noise:
+        type: CustomNoise
+        ...
+```
+We don't currently have any examples of custom noise types, but it may be helpful to look at the GalSim implementation of the various noise types in [noise.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/noise.py).
+
 
 ## WCS
 
@@ -364,3 +386,17 @@ the `input_type` when registering.  e.g. if it uses an input FitsHeader, you wou
 ```python
 galsim.config.RegisterWCSType('CustomWCS', CustomWCSBuilder(), input_type='fits_header')
 ```
+and tell the config parser the name of the module to load at the start of processing.
+```yaml
+modules:
+    - my_custom_wcs
+```
+
+Then you can use this as a valid wcs type:
+```yaml
+image:
+    wcs:
+        type: CustomWCS
+        ...
+```
+For examples of custom wcs types, see [des_wcs.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/des_wcs.py), which implements DES_SlowLocal and DES_Local.  The latter is faster because it uses in input field, 'des_wcs', which saves on I/O time by only loading the files once.  DES_Local is used by [meds.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/meds.yaml).  It may also be helpful to look at the GalSim implementation of the various wcs types in [wcs.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/wcs.py).
