@@ -355,5 +355,5 @@ convenient.  However, this option is still allowed for backwards compatibility.
 diagnosing where a simulation is spending most of its computation time.
 * `-n NJOBS` or `--njobs NJOBS` sets the total number of jobs that this run is a part of. Used in conjunction with -j (--job).
 * `-j JOB` or `--job JOB` sets the job number for this particular run. Must be in [1,njobs]. Used in conjunction with -n (--njobs).
-* `-x` or `--except_abort` aborts the whole job whenever any file raises an exception rather than continuing on.
+* `-x` or `--except_abort` aborts the whole job whenever any file raises an exception rather than continuing on. (new in version 1.5)
 * `--version` shows the version of GalSim.
