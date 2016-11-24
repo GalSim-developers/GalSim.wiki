@@ -264,3 +264,11 @@ This **modules** field is a list, so it can contain more than one module to load
 Then before processing anything, the code will execute the command `import my_custom_object`,
 which will read your file and execute the registration command to add the object to the list
 of valid object types.
+
+Then you can use this as a valid object type:
+```yaml
+gal:
+    type: CustomObject
+    ...
+```
+For examples of custom objects, see [des_psfex.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/des/des_psfex.py) and [des_shapelet.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/des/des_shapelet.py) in the galsim.des module, which define custom object types DES_PSFEx and DES_Shapelet.  These objects are used by [`examples/des/draw_psf.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/draw_psf.yaml).  It may also be helpful to look at the GalSim implementation of the Add, Convolve, List, OpticalPSF, and None types in [galsim/config/gsobject.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/gsobject.py).
