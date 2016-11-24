@@ -32,12 +32,12 @@ dictionary will do. For example, the executable `galsim` also reads in and proce
 config files if you prefer.  
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there
-are a series of demo config files in the GalSim `examples` directory. See
+are a series of demo config files in the GalSim [`examples`](https://github.com/GalSim-developers/GalSim/tree/master/examples) directory. See
 [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information.
 This documentation is meant to be more of a reference once you already have the basic idea of how
 the config files generally work.
 
-For a concrete example of what a config file looks like, here is demo1.yaml (the first file in the
+For a concrete example of what a config file looks like, here is [demo1.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo1.yaml) (the first file in the
 aforementioned tutorial) stripped of most of the comments to make it easier to see the essence of
 the structure:
 ```yaml
@@ -111,7 +111,7 @@ At the top level, there are 6 basic fields:
 * **output** defines the names and format of the output files.
 
 None of these are technically required, although it is an error to have _neither_ **psf** nor
-**gal**. (You need to draw something!)  But the most common usage would be to use **psf**, **gal**,
+**gal**. (If you don't want to draw anything but noise, you need to let GalSim know that this is intentional by using `type: None` for one of these.)  But the most common usage would be to use **psf**, **gal**,
 **image** and **output**. It is not uncommon for there to be no input files, so you will often omit
 the **input** field.
 And sometimes you will omit the **gal** field to draw an image with just stars.
@@ -157,9 +157,8 @@ to draw onto a single stamp.  However, all of the **stamp** types defined native
 use the **gal** field, so it will be used by most users of the code.
 
 If this field is omitted, the default **stamp** type = 'Basic' will draw the PSF surface brightness
-profiles directly.
-In this case, **psf** may not also be omitted.  Other **stamp** types may require this
-field or may require some other field instead.
+profiles directly according to the **psf** field.
+Other **stamp** types may require this field or may require some other field instead.
 
 ### **stamp**
 
@@ -215,7 +214,7 @@ processing the rest of the config file.  These modules can be either in the curr
 where you are running the code or installed in your Python distro.  (Or technically, they
 need to be located in a directory in `sys.path`.)
 
-See `examples/des/meds.yaml` and `examples/great3/cgc.yaml` for examples of this field.
+See [`examples/des/meds.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/meds.yaml), [`examples/des/blendset.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/blendset.yaml), and [`examples/great3/cgc.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml) for some examples of this field.
 
 ### **eval_variables**
 
@@ -229,7 +228,7 @@ variables that you define for
 ['Eval'](https://github.com/GalSim-developers/GalSim/wiki/Config-Values#eval-type)
 items, but they can be placed separately from those evaluations.
 
-See `examples/demo11.yaml`, `examples/des/draw_psf.yaml`, and `examples/great3/cgc.yaml`
+See [`examples/demo11.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo11.yaml), [`examples/des/draw_psf.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/draw_psf.yaml), and [`examples/great3/cgc.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml)
 for examples of this field.
 
 ### **template**
@@ -283,7 +282,7 @@ psf :
 ```
 Note that the modifications do not start with `psf.`, since the template processing is being done within the `psf` field.
 
-See `examples/great3/rgc.yaml` and `examples/great3/cgc_psf.yaml` for examples of this feature.
+See [`examples/great3/rgc.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/rgc.yaml) and [`examples/great3/cgc_psf.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc_psf.yaml) for examples of this feature.
 
 ## The `galsim` Executable
 
