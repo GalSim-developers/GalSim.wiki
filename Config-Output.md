@@ -319,4 +319,28 @@ be the value of the attribute in the **output** field that triggers the use of t
 ```python
 galsim.config.RegisterExtraOutputType('CustomExtraOutput', CustomExtraOutputBuilder())
 ```
-Again, note that we register an instance of the class, not the class itself.
+Note that we register an instance of the class, not the class itself.  This opens up the
+possibility of having multiple output types use the same class instantiated with different
+initialization parameters.  This is not used by the GalSim output types, but there may be use
+cases where it would be useful for custom output types.
+
+Finally, to use this custom type in your config file, you need to tell the config parser the
+name of the module to load at the start of processing.  e.g. if this function is defined in the
+file `my_custom_output.py`, then you would use the following top-level **modules** field 
+in the config file:
+```yaml
+modules:
+    - my_custom_output
+```
+This **modules** field is a list, so it can contain more than one module to load if you want.
+Then before processing anything, the code will execute the command `import my_custom_output`,
+which will read your file and execute the registration command to add the builder to the list
+of valid output types.
+
+Then you can use this as a valid output type:
+```yaml
+output:
+    type: CustomOutput
+    ...
+```
+For an example of a custom output type, see [meds.pyl](https://github.com/GalSim-developers/GalSim/blob/master/galsim/des/des_meds.py) in the galsim.des module, which is used by [meds.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/meds.yaml) in the [des](https://github.com/GalSim-developers/GalSim/tree/master/examples/des) examples directory.  It may also be helpful to look at the GalSim implementation of the [MultiFits](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/output_multifits.py) and [DataCube](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/output_datacube.py) types.
