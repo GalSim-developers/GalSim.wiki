@@ -199,5 +199,14 @@ modules:
 ```
 This **modules** field is a list, so it can contain more than one module to load if you want.
 Then before processing anything, the code will execute the command `import my_custom_input`,
-which will read your file and execute the registration command to add the buidler to the list
+which will read your file and execute the registration command to add the builder to the list
 of valid input types.
+
+Then you can use this as a valid value type:
+```yaml
+input:
+    CustomInput:
+        ...
+```
+
+For examples of custom inputs, see [des_wcs.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/des_wcs.py), which is used by [meds.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/meds.yaml) in the [examples/des](https://github.com/GalSim-developers/GalSim/tree/master/examples/des) directory.  Also the galsim.des module uses custom inputs for the [DES_PSFEx](https://github.com/GalSim-developers/GalSim/blob/master/galsim/des/des_psfex.py) and [DES_Shapelet](https://github.com/GalSim-developers/GalSim/blob/master/galsim/des/des_shapelet.py) object types, which are used by [draw_psf.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/draw_psf.yaml).  It may also be helpful to look at the GalSim implementation of our various native input types in [input_cosmos.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/input_cosmos.py), [input_fitsheader.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/input_fitsheader.py), [input_nfw.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/input_nfw.py), [input_powerspectrum.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/input_powerspectrum.py), and [input_real.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/config/input_real.py).
