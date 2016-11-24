@@ -36,15 +36,19 @@ to customize any aspect of the stamp-building process.
     * **size** = *int_value* (optional)  If you want square postage stamps for each object (common), you just need to set this one value and the images will be **size** x **size**. The default is for GalSim to automatically determine a good size for the image that will encompass most of the flux of the object, but note that the **image** type may define the stamp size (e.g. 'Tiled'), in which case that will be used.
     * **xsize** = *int_value* (default = **size**)  If you want non-square postage stamps, you can specify **xsize** and **ysize** separately instead. It is an error for only one of them to be non-zero.
     * **ysize** = *int_value* (default = **size**)
+    * **min_flux_frac** = *float_value* (optional) If the rendered stamp (before noise is applied) has less than this fraction of the nominal flux of the object, reject it and start over (presumably choosing new random values for size, flux, etc.).
+    * **min_snr** = *float_value* (optional) If the measured signal-to-noise ratio (using the optimal matched filter definition of S/N, measured using the signal on the stamp before noise is applied) is less than this, then reject it and start over.
+    * **max_snr** = *float_value* (optional) If the measured signal-to-noise ratio is higher than this, then reject it and start over.
+    * **reject** = *bool_value* (optional) If this evaluates to true, then reject the current stamp and start over.  Typically, this would be a custom function that would perform some measurement on the pre-noise image.  See [cgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml) and [test_config_image.py](https://github.com/GalSim-developers/GalSim/blob/master/tests/test_config_image.py) for examples of such custom functions.
 * 'Ring' Generate galaxies in a ring for a ring test. (Use num=2 to get pairs of 90 degree rotated galaxies.)
     * **size**, **xsize**, **ysize** = *int_value* (optional) Same meaning as for 'Basic' type.
     * **num** = *int_value* (required)  How many objects to include in the ring.
     * **full_rotation** = *angle_value* (default = 180 degrees)  What angle should be spanned by the full rotation?  The default of 180 degrees is appropriate for the typical case of a rotationally symmetric galaxy (e.g. a sheared Exponential), but if the **first** profile does not have rotational symmetry, then you probably want to set this to 360 degrees.
     * **index** = *int_value* (default = 'Sequence' from 0 to num-1)  Which item in the Ring is this.
-    * **min_flux_frac** = *float_value* (optional) If the rendered stamp (before noise is applied) has less than this fraction of the nominal flux of the object, reject it and start over (presumably choosing new random values for size, flux, etc.).
-    * **min_snr** = *float_value* (optional) If the measured signal-to-noise ratio (using the optimal matched filter definition of S/N, measured using the signal on the stamp before noise is applied) is less than this, then reject it and start over.
-    * **max_snr** = *float_value* (optional) If the measured signal-to-noise ratio is higher than this, then reject it and start over.
-    * **reject** = *bool_value* (optional) If this evaluates to true, then reject the current stamp and start over.  Typically, this would be a custom function that would perform some measurement on the pre-noise image.  See [cgc.yaml](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml) and [test_config_image.py](https://github.com/GalSim-developers/GalSim/blob/master/tests/test_config_image.py) for examples of such custom functions.
+    * **min_flux_frac** = *float_value* (optional) Equivalent to Basic, but only applies to the first stamp in the ring.
+    * **min_snr** = *float_value* (optional) Equivalent to Basic, but only applies to the first stamp in the ring.
+    * **max_snr** = *float_value* (optional) Equivalent to Basic, but only applies to the first stamp in the ring.
+    * **reject** = *bool_value* (optional) Equivalent to Basic, but only applies to the first stamp in the ring.
 
 
 ## Custom Stamp Types
