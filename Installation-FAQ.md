@@ -13,6 +13,7 @@
     - [Why does SCons fail to link TMV, even though it finds the right tmv_link file?](#why-does-scons-fail-to-link-tmv-even-though-it-finds-the-right-tmv_link-file)
     - [Why is SCons "Unable to get python include path python executable" on Ubuntu?](#why-is-scons-unable-to-get-python-include-path-python-executable-on-Ubuntu)
     - [Why is SCons "Unable to build a python loadable module using the python executable..."?](#why-is-scons-unable-to-build-a-python-loadable-module-using-the-python-executable)
+    - [Why is SCons "Unable to build a python loadable module that uses tmv" using Anaconda?](#why-is-scons-unable-to-build-a-python-loadable-module-using-the-python-executable)
     - [Why is SCons unable to compile a file with #include "boost/python.hpp"?](#why-is-scons-unable-to-compile-a-file-with-include-boostpythonhpp)
     - [Why is SCons unable to run a program built with Boost.Python?](#why-is-scons-unable-to-run-a-program-built-with-boostpython)
     - [Why is SCons unable to compile a file with numpy?](#why-is-scons-unable-to-compile-a-file-with-numpy)
@@ -265,6 +266,23 @@ See this [earlier FAQ entry](#are-you-using-el-capitan-or-later), which may be r
 If so, this is due to older boost libraries being incompatible with newer g++ compilers.  e.g. Using the fink boost1.35.python27 with g++ 4.7 is known to cause this problem.  Here are the tickets about this problem for [gcc](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=36453) and for [boost](https://svn.boost.org/trac/boost/ticket/2069).  It looks like gcc won this argument, so boost had to change.
 
 The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37).  If you are using fink, and you want to stick with g++ 4.7 for some reason, then you'll need to use fink's boost1.46.1.cmake.  However, this will use the system python, not fink's python.  So you'll need to make sure numpy and pyfits (at least) are installed for that version of python.  These generally need to be done by hand.  (Although installation is very easy for them, so it's not too onerous.)
+
+---
+### Why is SCons "Unable to build a python loadable module that uses tmv" using Anaconda?
+
+Anaconda ships a bunch of extra libraries in its lib directory.  This includes libraries that really belong to the compiler like libgomp.so, libstdc++.so, libiomp.so, etc.  If the compiler you used to compile TMV is more recent than what Anaconda used for its own libraries, it might give errors (in the config.log file) like
+```
+ImportError: /home/esheldon/anaconda3/bin/../lib/libstdc++.so.6: version `GLIBCXX_3.4.21' not found 
+(required by .sconf_temp/conftest_31_mod/check_tmv.so)
+```
+cf. Issue [#842](https://github.com/GalSim-developers/GalSim/issues/842)
+
+The solution is to recompile TMV using the Anaconda include and lib directories.  e.g.
+```
+scons EXTRA_LIB_PATH=~/anaconda3/lib EXTRA_INCLUDE_PATH=~/anaconda3/include
+scons install
+```
+This will get TMV to link with the anaconda libraries rather than the (more recent) libraries used by your compiler, which should fix the problem.
 
 ---
 ### Why is SCons unable to run a program built with Boost.Python?
