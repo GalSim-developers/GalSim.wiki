@@ -270,7 +270,7 @@ The solution is to either use an older g++ (<= 4.3) or a newer boost (>= 1.37). 
 ---
 ### Why is SCons "Unable to build a python loadable module that uses tmv" using Anaconda?
 
-Anaconda ships a bunch of extra libraries in its lib directory.  This includes libraries that really belong to the compiler like libgomp.so, libstdc++.so, libiomp.so, etc.  If the compiler you used to compile TMV is more recent than what Anaconda used for its own libraries, it might give errors (in the config.log file) like
+Anaconda ships a bunch of extra libraries in its lib directory.  This includes libraries that really belong to the compiler like libgomp.so, libstdc++.so, libiomp.so, etc.  If the compiler you used to compile TMV is more recent than what Anaconda used for its own libraries, it might give errors (in the gs_error.txt file) like
 ```
 ImportError: /home/esheldon/anaconda3/bin/../lib/libstdc++.so.6: version `GLIBCXX_3.4.21' not found 
 (required by .sconf_temp/conftest_31_mod/check_tmv.so)
