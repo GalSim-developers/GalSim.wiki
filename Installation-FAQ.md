@@ -284,29 +284,14 @@ scons install
 ```
 This will get TMV to link with the anaconda libraries rather than the (more recent) libraries used by your compiler, which should fix the problem.
 
-Depending on the compiler used to build Anaconda and the compiler you are using for TMV and GalSim, this may still not be sufficient.  If you see errors when building the TMV test programs (via `scons tests`) that look like:
-```
-undefined reference to `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create(unsigned long&, unsigned long)'
-```
-or similar things with `std::__cxx11` in them, then you probably have to add `EXTRA_FLAGS="-std=c++03 -D_GLIBCXX_USE_CXX11_ABI=0"` for both TMV and GalSim.  Erin's full successful installation for his system with Anaconda and gcc 5.4 was the following:
+Depending on the compiler used to build Anaconda and the compiler you are using for TMV and GalSim, this may still not be sufficient.  You might want to read through the discussion in Issue [#842](https://github.com/GalSim-developers/GalSim/issues/842) for the various things that were tried with varying levels of success.  Some of those might work for your system.
 
-Boost:
-```
-conda install -c anaconda boost=1.61.0
-```
-TMV:
-```
-scons install EXTRA_LIB_PATH=~/anaconda3/lib EXTRA_INCLUDE_PATH=~/anaconda3/include EXTRA_FLAGS="-std=c++03  -D_GLIBCXX_USE_CXX11_ABI=0"  PREFIX=~/local
-```
-GalSim:
-```
-scons install TMV_DIR=~/local/ EXTRA_LIB_PATH=~/anaconda3/lib EXTRA_INCLUDE_PATH=~/anaconda3/include EXTRA_FLAGS="-std=c++03 -D_GLIBCXX_USE_CXX11_ABI=0" PREFIX=~/anaconda3/
-```
-You may need to modify the directories slightly depending on your exact setup, but hopefully that will be close enough for you to figure out the right thing on your system.
+Erin's eventual solution was to switch to miniconda rather than the full Anaconda, since that doesn't include the problematic libstdc++ files:
 
-BTW, If you're curious about what this `CXX11_ABI` thing means, [here](https://gcc.gnu.org/onlinedocs/gcc-5.2.0/libstdc++/manual/manual/using_dual_abi.html) is a page describing why gcc needed to break ABI compatibility for c++11 and what this means for cross-compiling things that use the previous ABI.
-
-I don't have a reference explaining why Anaconda decided to ship with an old libstdc++.so in the same directory as their libpython.so library.  It would make more sense for them to put all their 3rd party libraries in a subdirectory, so they wouldn't conflict with the user's versions of them, but Anaconda has kind of a history of making our life difficult.
+1. Install tmv in the standard way.
+2. Install miniconda http://conda.pydata.org/miniconda.html
+3. Install basic packages needed for galsim conda install future numpy astropy pyyaml
+4. Install galsim in the usual way, specifying TMV_DIR
 
 ---
 ### Why is SCons unable to run a program built with Boost.Python?
