@@ -290,8 +290,8 @@ Erin's eventual solution was to switch to miniconda rather than the full Anacond
 
 1. Install tmv in the standard way.
 2. Install miniconda http://conda.pydata.org/miniconda.html
-3. Install basic packages needed for galsim conda install future numpy astropy pyyaml
-4. Install galsim in the usual way, specifying TMV_DIR
+3. Install basic packages needed for galsim `conda install future numpy astropy pyyaml`
+4. Install galsim in the usual way, specifying `TMV_DIR`
 
 ---
 ### Why is SCons unable to run a program built with Boost.Python?
