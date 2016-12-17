@@ -284,41 +284,7 @@ Erin's eventual solution was to switch to miniconda rather than the full Anacond
 3. Install basic packages needed for galsim `conda install future numpy astropy pyyaml`
 4. Install galsim in the usual way, specifying `TMV_DIR`
 
-Mike Jarvis found a different solution, which is to copy the gcc libraries into the anaconda3/lib directory, overwriting their versions.
-
-1. Install Anaconda in the standard way.  In this case, in ~/anaconda3.
-2. Install TMV using `scons install PREFIX=~ WITH_BLAS=false`  (Probably ok to use BLAS, but then you also have to make sure Anaconda's blas/lapack/mkl/...(other?) libraries don't clash with the ones TMV found.)
-3. `ldd ~/lib/libtmv.so`  Note the locations of the various libraries that TMV is expecting to link to:
-
-   ```
-   $ ldd lib/libtmv.so
-	linux-vdso.so.1 =>  (0x00007fff51439000)
-	libstdc++.so.6 => /home/mjarvis/lib64/libstdc++.so.6 (0x00007f957c4b5000)
-	libm.so.6 => /lib64/libm.so.6 (0x00007f957c21c000)
-	libgomp.so.1 => /home/mjarvis/lib64/libgomp.so.1 (0x00007f957bfef000)
-	libgcc_s.so.1 => /home/mjarvis/lib64/libgcc_s.so.1 (0x00007f957bdd8000)
-	libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f957bbbb000)
-	libc.so.6 => /lib64/libc.so.6 (0x00007f957b827000)
-	/lib64/ld-linux-x86-64.so.2 (0x00000037b2000000)
-	librt.so.1 => /lib64/librt.so.1 (0x00007f957b61e000)
-	libdl.so.2 => /lib64/libdl.so.2 (0x00007f957b41a000)
-   ```
-
-4. Copy the `stdc++`, `gcc_s` and `gomp` libraries into the anaconda3/lib directory, overwriting whatever libraries anaconda shipped.
-
-   ```
-   $ cp ~/lib64/libstdc++.so* ~/anaconda3/lib
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libstdc++.so.6'? y
-   $ cp ~/lib64/libgcc_s.so* ~/anaconda3/lib
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libgcc_s.so'? y
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libgcc_s.so.1'? y
-   $ cp ~/lib64/libgomp.so* ~/anaconda3/lib
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libgomp.so'? y
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libgomp.so.1'? y
-   cp: overwrite `/home/mjarvis/anaconda3/lib/libgomp.so.1.0.0'? y
-   ```
-
-5. Install GalSim using `scons install PREFIX=~ TMV_DIR=~`  (Plus anything additional for FFTW or Boost as appropriate.)
+Another solution known to work is to downgrade the gcc version to 4.x so that the library that anaconda ships is compatible with the one being used by gcc.
 
 ---
 ### Why is SCons unable to run a program built with Boost.Python?
