@@ -36,3 +36,4 @@ Finally, please feel free to ask questions at [Stack Overflow](http://stackoverf
 
 #### [Checklist for making a new tagged release](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-new-tagged-release)
 
+#### [How to enable the dbg lines in the C++ code](https://github.com/GalSim-developers/GalSim/issues/883#issuecomment-292382062)
