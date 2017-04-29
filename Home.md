@@ -30,7 +30,8 @@ Finally, please feel free to ask questions at [Stack Overflow](http://stackoverf
 
 #### [Doxygen documentation of version 1.4](http://galsim-developers.github.io/GalSim/)
 
-[//]: <> ( #### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.)
+<!---- ( #### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.)
+--->
 
 #### [Checklist for making a pull request](https://github.com/GalSim-developers/GalSim/wiki/Checklist-for-making-a-pull-request)
 
