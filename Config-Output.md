@@ -46,11 +46,6 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
 
         @param config           The configuration dict for the output type.
         @param base             The base configuration dict.
-        @param image_num        The current image_num.
-        @param obj_num          The current obj_num.
-        @param ignore           A list of parameters that are allowed to be in config['output']
-                                that we can ignore here.  i.e. it won't be an error if these
-                                parameters are present.
         @param logger           If given, a logger object to log progress.
 
         @returns the filename to build.
@@ -85,8 +80,21 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
         images = galsim.config.BuildImages(nimages, base, image_num, obj_num, logger=logger)
         return images
 
+    def getNFiles(self, config, base):
+        """Returns the number of files to be built.
+
+        In the base class, this is just output.nfiles.
+
+        @param config           The configuration dict for the output field.
+        @param base             The base configuration dict.
+
+        @returns the number of files to build.
+        """
+        # ... Determine how many files will be built as part of this output file.
+        return n_files
+
     def getNImages(self, config, base, file_num):
-        """Returns the number of images to be built.
+        """Returns the number of images to be built for a given file_num.
 
         In the base class, we only build a single image, so it returns 1.
 
@@ -98,6 +106,51 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
         """
         # ... Determine how many images will be built as part of this output file.
         return n_images
+
+
+    def getNObjPerImage(self, config, base, file_num, image_num):
+        """
+        Get the number of objects that will be made for each image built as part of the file
+        file_num, which starts at image number image_num, based on the information in the config
+        dict.
+
+        @param config           The configuration dict.
+        @param base             The base configuration dict.
+        @param file_num         The current file number.
+        @param image_num        The current image number (the first one for this file).
+
+        @returns a list of the number of objects in each image [ nobj0, nobj1, nobj2, ... ]
+        """
+        # Normally, this can be figured out by calling ImageBuilder.getNObj for each image.
+        # But if you need to do something special, you can.
+        nimages = self.getNImages(config, base, file_num)
+        nobj = [ ... some calculation of nobj for each image ... for j in range(nimages) ]
+        return nobj
+
+    def canAddHdus(self):
+        """Returns whether it is permissible to add extra HDUs to the end of the data list.
+
+        In the base class, this returns True.
+        """
+        # Presumably, you would only bother to override this if you want to return False instead.
+        return True
+
+    def addExtraOutputHDUs(self, config, data, logger):
+        """If appropriate, add any extra output items that go into HDUs to the data list.
+
+        @param config           The configuration dict for the output field.
+        @param data             The data to write.  Usually a list of images.
+        @param logger           If given, a logger object to log progress.
+
+        @returns data (possibly updated with additional items)
+        """
+        # Here is the default implementation, which is normally fine.
+        # But the option exists to override this if you want.
+        if self.canAddHdus():
+            data = galsim.config.AddExtraOutputHDUs(config, data, logger)
+        else:
+            galsim.config.CheckNoExtraOutputHDUs(config, config['output']['type'], logger)
+        return data
 
     def writeFile(self, data, file_name):
         """Write the data to a file.
@@ -111,16 +164,16 @@ class CustomOutputBuilder(galsim.config.OutputBuilder):
         # The base class implementation for reference:
         galsim.fits.writeMulti(data,file_name)
 
-    def canAddHdus(self):
-        """Returns whether it is permissible to add extra HDUs to the end of the data list.
+    def writeExtraOutputs(self, config, data, logger):
+        """If appropriate, write any extra output items that write their own files.
 
-        In the base class, this returns True.
+        @param config           The configuration dict for the output field.
+        @param data             The data to write.  Usually a list of images.
+        @param logger           If given, a logger object to log progress.
         """
-        # If it would be ok to add HDUs to the end of the image list (returned by buildImages),
-        return True
-
-        # Or if not,
-        return False
+        # If the extra outputs need some special handling, you might need to override this.
+        # Again, the base class implementation for reference:
+        galsim.config.WriteExtraOutputs(config, data, logger)
 ```
 The `base` parameter is the original full configuration dict that is being used for running the
 simulation.  The `config` parameter is the local portion of the full dict that defines the object
@@ -207,7 +260,7 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         @param logger       If given, a logger object to log progress. [default: None]
         """ 
         # Probably will want to start by using the base class function:
-        super(self.__class_,self).initialize(data,scratch,config,base,logger)
+        super(CustomExtraOutputBuilder,self).initialize(data,scratch,config,base,logger)
         # ...  Do anything else required for initialization.
 
     def setupImage(self, config, base, logger):
@@ -239,6 +292,21 @@ class CustomExtraOutputBuilder(galsim.config.ExtraOutputBuilder):
         """
         # ... Record any information you need at the end of each stamp processing.
         # Typically you would save things into self.scratch[obj_num]
+
+    def processSkippedStamp(self, obj_num, config, base, logger):
+        """Perform any necessary processing for stamps that were skipped in the normal processing.
+
+        This function will be called for stamps that are not built because they were skipped
+        for some reason.  Normally, you would not want to do anything for the extra outputs in
+        these cases, but in case some module needs to do something in these cases as well, this
+        method can be overridden.
+
+        @param obj_num      The object number
+        @param config       The configuration field for this output object.
+        @param base         The base configuration dict.
+        @param logger       If given, a logger object to log progress. [default: None]
+        """
+        # Do whatever special processing is needed for skipped stamps.
 
     def processImage(self, index, obj_nums, config, base, logger):
         """Perform any necessary processing at the end of each image construction.

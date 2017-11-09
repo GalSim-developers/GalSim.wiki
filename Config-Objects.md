@@ -103,6 +103,24 @@ which we describe near the bottom of this page.
     * **noise_pad_size** = *float* (optional) If provided, then the original image is padded to a larger image of this size using the noise profile of the original image.  This is important if you are using **noise.whiten** or **noise.symmetrize**.  You want to make sure the image has the original noise all the way to the edge of the postage stamp.  Otherwise, the edges will have the wrong noise profile.
     * **sersic_prec** = *float_value* (default = 0.05) The desired precision on the Sersic index n in parametric galaxies.  GalSim is significantly faster if it gets a smallish number of Sersic values, so it can cache some of the calculations and use them again the next time it gets a galaxy with the same index.  If `sersic_prec` is 0.0, then use the exact value of index n from the catalog.  But if it is >0, then round the index to that precision.
     * **num** = *int_value* (default = 0)  If **input.real_catalog** is a list, this indicates which number catalog to use.
+* 'InclinedExponential'  The 2D projection of a 3D exponential profile: I(R,z) ~ sech^2 (z/h_s) * exp(-R/R_s) at an arbitrary inclination angle.  The base profile is inclined along the y-axis, so if you want a different position angle, you should add a **rotat** field.
+    * **inclination** = *angle_value* (required) The inclination angle, defined such that 0 degrees is face-on and 90 degrees is edge-on. 
+    * **half_light_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required) The half-light radius as an alternative to **scale_radius**.
+    * **scale_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required) The scale_radius, R_s.
+    * **scale_height** = *float_value* (exactly one of **scale_height** or **scale_h_over_r** is required) The scale height, h_s.
+    * **scale_h_over_r** = *float_value* (exactly one of **scale_height** or **scale_h_over_r** is required) The ratio h_s/R_s as an alternative to **scale_height**.
+* 'InclinedSersic'  A Sersic profile: I(r) ~ exp(-(r/scale_radius)^(1/n)) = exp(-b (r/half_light_radius)^(1/n)).
+    * **n** = *float_value* (required)
+    * **half_light_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required) The half-light radius as an alternative to **scale_radius**.
+    * **scale_radius** = *float_value* (exactly one of **half_light_radius** or **scale_radius** is required) The scale radius, R_s.
+    * **trunc** = *float_value* (optional)  The profile can be truncated to 0 at some radius if desired. The default is no truncation.
+    * **flux_untruncated** = *bool_value* (default = False)  Set the profile such that the specified flux corresponds to that of the untruncated profile.  Valid only when **trunc** > 0; ignored otherwise.
+    * **scale_height** = *float_value* (exactly one of **scale_height** or **scale_h_over_r** is required) The scale height, h_s.
+    * **scale_h_over_r** = *float_value* (exactly one of **scale_height** or **scale_h_over_r** is required) The ratio h_s/R_s as an alternative to **scale_height**.
+* 'DeltaFunction'  A delta function profile with a specified flux.  This is typically not used for galaxies, but rather for stars in a scene that includes both.  So when convolved by the PSF, the stars will have the profile from the PSF, but the correct flux.
+* 'RandomWalk'  A profile made of a sum of a number of delta functions distributed according to a random walk.  This is intended to represent knots of star formation, so it would typically be added to a smooth disk component and have the same size and shape.
+    * **npoints** (required) How many points to include.
+    * **half_light_radius** (required) The expectation of the half light radius, setting the overall scale of the random walk.  Note: any given realized profile will not necessarily have exactly this half-light radius.
 
 
 ## Generic Types
@@ -163,6 +181,7 @@ the postage stamp.
 * **magnify** or **magnification** = *float_value* (optional)  Magnify the profile by a given scale, preserving the surface brightness.
 * **shear** = *shear_value* (optional)  Shear the profile by a given shear.
 * **shift** = *pos_value* (optional)  Shift the centroid of the profile by a given amount relative to the center of the image on which it will be drawn.
+* **skip** = *bool_value* (default=False)  Skip this object.
 
 There are also a few special attributes that are only allowed for the top-level **gal** field,
 not for objects that are part of an aggregate object like 'Sum', 'Convolution' or 'List'

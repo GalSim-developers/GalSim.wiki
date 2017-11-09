@@ -62,6 +62,10 @@ The **input** fields defined by GalSim are:
     * **units** = *str_value*  (default = 'arcsec')  The appropriate units for k^-1.  The default is to use our canonical units, arcsec, for all position variables.  However, power spectra are often more appropriately defined in terms of radians, so that can be specified here to let GalSim handle the units conversion.  Other choices are arcmin or degrees.
     * **grid_spacing** = *float_value*  (required for 'Scattered' image type, automatic for 'Tiled')  The distance between grid points on which the power spectrum shears are instantiated.  
     * **interpolant** = *str_value* (default = 'Linear')  What to use for interpolating between pixel centers.  Options are 'Nearest', 'Linear', 'Cubic', 'Quintic', 'Sinc', or 'LanczosN', where the 'N' after 'Lanczos' should be replaced with the integer order to use for the Lanczos filter.
+    * **ngrid** = *int_value* (optional) The number of grid points to use.  The default is to use image_size * scale / grid_spacing.
+    * **center** = *pos_value* (optional) The center point of the grid.  The default is to use the image center.
+    * **index** = *str_value* (optional) If set, the power spectrum will only be computed when this index changed.  E.g. if **index** is 'file_num', then it will only update with each new file, not with each image.
+    * **variance** = *float_value* (optional) If set, rescale the overal variance of the generated shears to this value.
 
 Another feature of the **input** field is that it may optionally be a list.  So you can have multiple input catalogs for instance; one for object parameters and one for overall image parameters perhaps.  When using values with the type 'InputCatalog', you would specify which catalog to use with **num**.  If you only have a single item for one of the inputs, you can omit the **num** parameter when you are using it.
 

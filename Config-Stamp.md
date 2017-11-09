@@ -12,7 +12,7 @@ Some attributes that are allowed for all stamp types are:
     * 'fft'  This method will convolve by the pixel (as well as convolving the galaxy and PSF if you have both) using a fast Fourier transform.
     * 'real_space'  This uses real-space integration to integrate over the pixel. This is only possible if there is only _either_ a PSF or galaxy, not both.  Also, it cannot involve a Convolution internally.  If GalSim is unable to do the real-space integration, this will revert to 'fft'.
     * 'phot'  Use photon shooting, which treats the profile as a probability distribution, draws photons from that distribution, and then "shoots" them at the image.  The flux of each photon is added to whichever pixel it hits.  This automatically handles the integration over the pixel, but it cannot be used with Deconvolutions (including RealGalaxy objects) and the result will necessarily have Poisson noise from the finite number of photons being shot.
-        * **max_extra_noise** = *float_value* (default = 0.01)  If the image is sky noise dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible in any pixel.
+        * **max_extra_noise** = *float_value* (optional)  If the image is sky noise dominated, then it is efficient to stop shooting photons when the photon noise of the galaxy is much less than the sky noise. This parameter specifies how much extra noise, as a fraction of the sky noise, is permissible in any pixel.
         * **n_photons** = *int_value* (optional; default is to assume the object flux is given in photons and use that) Specifies the total number of photons to shoot as a hard, fixed number.  If both **n_photons** and **max_extra_noise** are specified in the options, **max_extra_noise** is ignored and a warning is generated.
         * **poisson_flux** = *bool_value* (default = True, unless **n_photons** is given, in which case the default is False) Whether to allow the total object flux to vary according to Poisson statistics for the number of photons being shot.
     * 'no_pixel'  This will not integrate the flux over the pixel response.  Rather, it just samples the surface brightness distribution at the pixel centers and multiplies by the pixel area.  This is appropriate if the PSF already has the pixel response included (e.g. from an observed image of a PSF).
@@ -20,9 +20,9 @@ Some attributes that are allowed for all stamp types are:
 * **offset** = *pos_value* (optional) An offset in chip coordinates (i.e. pixel units) to apply when drawing the object on the postage stamp.
 * **gsparams** = *dict* (optional) A dict of (non-default) GSParams items that you want applied to the constructed object.
 * **retry_failures** = *int_value* (default = 0) How many times to retry the construction of a GSObject if there is any kind of failure.  For example, you might have a random shear value that technically may come back with |g| > 1, but it should be very rare.  So you might set it to retry once or twice in that case.  If this is > 0, then after a failure, the code will wait 1 second (in case the failure was related to memory usage on the machine), and then try again up to this many times.
-* **wmult** = *float_value* (default = 1.0) A multiplicative factor by which to enlarge (in each direction) the default automatically calculated FFT grid size used for any intermediate calculations in Fourier space.  The size of the intermediate images is normally automatically chosen to reach some preset accuracy targets [see `help(galsim.GSParams())`]; however, if you see strange artifacts in the image, you might try using **wmult > 1**.
-* **world_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed) The position in world coordinates at which to center the object.  This is often defined in the **image** field, but it can be overridden in the **stamp** field.
+* **world_pos** = *pos_value* or *sky_value* (only one of **world_pos** and **image_pos** is allowed) The position in world coordinates at which to center the object.  This is often defined in the **image** field, but it can be overridden in the **stamp** field.
 * **image_pos** = *pos_value* (only one of **world_pos** and **image_pos** is allowed) The position on the full image at which to center the object.  This is often defined in the **image** field, but it can be overridden in the **stamp** field.  Note: the object is always centered as nearly as possible on the postage stamp being drawn (unless an explicit **offset** is given), but the **image_pos** or **world_pos** determines where in the larger image this stamp is placed.
+* **skip** = *bool_value* (default=False)  Skip this stamp.
 
 ## Stamp Types
 
@@ -135,6 +135,35 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         else:
             return None
 
+    def updateSkip(self, prof, image, method, offset, config, base, logger):
+        """Before drawing the profile, see whether this object can be trivially skipped.
+
+        The base method checks if the object is completely off the main image, so the
+        intersection bounds will be undefined.  In this case, don't bother drawing the
+        postage stamp for this object.
+
+        @param prof         The profile to draw.
+        @param image        The image onto which to draw the profile (which may be None).
+        @param method       The method to use in drawImage.
+        @param offset       The offset to apply when drawing.
+        @param config       The configuration dict for the stamp field.
+        @param base         The base configuration dict.
+        @param logger       If given, a logger object to log progress.
+
+        @returns whether to skip drawing this object.
+        """
+        # The base class checks if the object is completely off the image.  You probably want
+        # to keep that functionality, but maybe you have additional reasons you might want to
+        # skip the object.
+        if super(CustomStampBuilder, self).updateSkip(prof, image, method offset, config, base, logger):
+            return True
+
+        # Check for some other reasons...
+        if ...:
+            return True
+
+        return False
+
     def draw(self, prof, image, method, offset, config, base, logger):
         """Draw the profile on the postage stamp image.
 
@@ -240,7 +269,7 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         # If you use another field besides these three, you probably want to do the same thing
         # on that as well.
 
-    def addNoise(self, config, base, skip, image, current_var, logger):
+    def addNoise(self, config, base, image, skip, current_var, logger):
         """
         Add the sky level and the noise to the stamp.
 
@@ -249,8 +278,10 @@ class CustomStampBuilder(galsim.config.StampBuilder):
 
         @param config       The configuration dict for the stamp field.
         @param base         The base configuration dict.
-        @param skip         Are we skipping this image? (Usually means to add sky, but not noise.)
         @param image        The current image.
+        @param skip         Are we skipping this image?  (Usually this is irrelevant, since we
+                            need sky and noise regardless, but user-defined classes might choose
+                            to do something different if skipping this object.)
         @param current_var  The current noise variance present in the image already.
         @param logger       If given, a logger object to log progress.
 
@@ -258,8 +289,8 @@ class CustomStampBuilder(galsim.config.StampBuilder):
         """
         # The base class implementation for reference:
         galsim.config.AddSky(base,image)
-        if not skip:
-            current_var = galsim.config.AddNoise(base,image,current_var,logger)
+        base['current_noise_image'] = base['current_stamp']
+        current_var = galsim.config.AddNoise(base,image,current_var,logger)
         return image, current_var
 
     def makeTasks(self, config, base, jobs, logger):

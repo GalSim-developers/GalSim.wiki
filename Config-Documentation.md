@@ -1,4 +1,4 @@
-This documentation is for GalSim version 1.4.
+This documentation is for GalSim version 1.5.
 
 1. [Overview](#overview)
 2. [Top Level Fields](#top-level-fields)
@@ -32,8 +32,7 @@ dictionary will do. For example, the executable `galsim` also reads in and proce
 config files if you prefer.  
 
 If you would like a kind of tutorial that goes through typical uses of the config files, there
-are a series of demo config files in the GalSim [`examples`](https://github.com/GalSim-developers/GalSim/tree/master/examples) directory. See
-[Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) for more information.
+are a series of demo config files in the GalSim [`examples`](https://github.com/GalSim-developers/GalSim/tree/master/examples) directory. See [Tutorials](Tutorials) for more information.
 This documentation is meant to be more of a reference once you already have the basic idea of how
 the config files generally work.
 
@@ -136,8 +135,7 @@ default value. Also, sometimes no item is individually required, but one of seve
 The **psf** field defines the profile of the point-spread function (PSF). 
 Any object type is allowed for
 the **psf** type, although some types are obviously more appropriate to use as a PSF than others.
-See [Config Objects](https://github.com/GalSim-developers/GalSim/wiki/Config-Objects) for a
-list of all the available object types.
+See [Config Objects](Config-Objects) for a list of all the available object types.
 
 If this field is omitted, the PSF will effectively be a delta function.  I.e. the ideal 
 galaxy surface brightness profiles will be drawn directly on the image without any convolution.
@@ -147,8 +145,7 @@ galaxy surface brightness profiles will be drawn directly on the image without a
 The **gal** field defines the profile of the galaxy.
 As for the **psf** field, any object type is allowed for
 the **gal** type, although some types are obviously more appropriate to use as a galaxy than others.
-See [Config Objects](https://github.com/GalSim-developers/GalSim/wiki/Config-Objects) for a
-list of all the available object types.
+See [Config Objects](Config-Objects) for a list of all the available object types.
 
 Technically, the **gal** field is not 
 fundamental; its usage is defined by the **stamp** type.  One could for instance define a 
@@ -163,8 +160,7 @@ Other **stamp** types may require this field or may require some other field ins
 ### **stamp**
 
 The **stamp** field defines the relevant properties and parameters of the stamp-building process.
-See [Config Stamp](https://github.com/GalSim-developers/GalSim/wiki/Config-Stamp) for a
-list of all the available **stamp** types.
+See [Config Stamp](Config-Stamp) for a list of all the available **stamp** types.
 
 This field is often omitted, in which case the 'Basic' **stamp** type will be assumed.
 
@@ -172,8 +168,7 @@ This field is often omitted, in which case the 'Basic' **stamp** type will be as
 
 The **image** field defines the relevant properties and parameters of the full image-building
 process.
-See [Config Image](https://github.com/GalSim-developers/GalSim/wiki/Config-Image) for a
-list of all the available **image** types.
+See [Config Image](Config-Image) for a list of all the available **image** types.
 
 If this field is omitted, the 'Single' **image** type will be assumed.
 
@@ -181,20 +176,17 @@ If this field is omitted, the 'Single' **image** type will be assumed.
 
 The **input** field indicates where to find any files that you want to use in building the images
 or how to set up any objects that require initialization.
-See [Config Input](https://github.com/GalSim-developers/GalSim/wiki/Config-Input) for a
-list of all the available **input** types.
+See [Config Input](Config-Input) for a list of all the available **input** types.
 
 This field is only required if you use
-[object types](https://github.com/GalSim-developers/GalSim/wiki/Config-Objects)
-or [value types](https://github.com/GalSim-developers/GalSim/wiki/Config-Values)
-that use an input object.  Such types will indicate this requirement in their descriptions.
+[object types](Config-Objects) or [value types](Config-Values) that use an input object.
+Such types will indicate this requirement in their descriptions.
 
 ### **output**
 
 The **output** field indicates where to write the output files and what kind of output format they
 should have.
-See [Config Output](https://github.com/GalSim-developers/GalSim/wiki/Config-Output) for a
-list of all the available **output** types.
+See [Config Output](Config-Output) for a list of all the available **output** types.
 
 ## Special Fields
 
@@ -225,7 +217,7 @@ config file, which you only want to calculate once.
 
 You can put such values in a top-level **eval_variables** field.  They work just like
 variables that you define for 
-['Eval'](https://github.com/GalSim-developers/GalSim/wiki/Config-Values#eval-type)
+['Eval'](Config-Values#eval-type)
 items, but they can be placed separately from those evaluations.
 
 See [`examples/demo11.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo11.yaml), [`examples/des/draw_psf.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/des/draw_psf.yaml), and [`examples/great3/cgc.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc.yaml)
@@ -238,11 +230,11 @@ field with that file) and then possibly modify some components of that dict.
 
 To load in some other config file named `config.yaml`, you would write
 ```
-template : config.yaml
+template: config.yaml
 ```
 If you only want to load a particular field from that file, say the `image` field, you could write
 ```
-template : config.yaml:image
+template: config.yaml:image
 ```
 
 The template field may appear anywhere in the config file.  Wherever it appears, the contents
@@ -281,6 +273,26 @@ psf :
     items.1.strut_angle : { type : Random }
 ```
 Note that the modifications do not start with `psf.`, since the template processing is being done within the `psf` field.
+
+Finally, if you want to use a different field from the current config dict as a template, you can use the colon notation without the file. 
+E.g. To have a bulge plus disk that have the same kinds of parameters, except that the overall type is a DeVaucouleurs and Exponential respectively, you could do:
+```
+gal:
+    type: Sum
+    items:
+        -
+            type: DeVaucouleurs
+            half_light_radius: { type: Random, min: 0.2, max: 0.8 }
+            flux: { type: Random, min: 100, max: 1000 }
+            ellip:
+                type: Eta1Eta2
+                eta1: { type: RandomGaussian, sigma: 0.2 }
+                eta2: { type: RandomGaussian, sigma: 0.2 }
+        -
+            template: :gal.items.0
+            type: Exponential
+```
+This would gererate different values for the size, flux, and shape of each component.  But the way those numbers are drawn would be the same for each.
 
 See [`examples/great3/rgc.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/rgc.yaml) and [`examples/great3/cgc_psf.yaml`](https://github.com/GalSim-developers/GalSim/blob/master/examples/great3/cgc_psf.yaml) for examples of this feature.
 

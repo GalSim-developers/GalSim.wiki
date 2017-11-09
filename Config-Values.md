@@ -7,6 +7,7 @@ have been designating using the following italic names:
 - [*angle_value*](#angle_value) corresponds to a GalSim `Angle` instance.
 - [*shear_value*](#shear_value) corresponds to a GalSim `Shear` instance.
 - [*pos_value*](#pos_value) corresponds to a GalSim `PositionD` instance.
+- [*sky_value*](#pos_value) corresponds to a GalSim `CelestialCoord` instance.
 
 Each of the Python types can be given as a constant value using the normal Python conventions
 for how to specify such a value.  The GalSim *angle_value* and *pos_value* also have
@@ -287,6 +288,16 @@ Options are:
         * 'Sum'  The sum of two other *pos_value* items.
             * **items** = *list* (required)  A list of *pos_value* items to be added together.
         * 'Eval'  Evaluate a string.  See [Eval type](#eval-type) below.
+* A string that starts with '$' or '@'.  See [Shorthand Notation](#shorthand-notation) below.
+
+## sky_value
+
+Options are:
+* A dict with:
+    * **type** = *str* (required)  There is currenly only one valid option:
+        * 'RaDec' Specify x and y separately.
+            * **ra** = *angle_value* (required)
+            * **dec** = *angle_value* (required)
 * A string that starts with '$' or '@'.  See [Shorthand Notation](#shorthand-notation) below.
 
 ## 'Eval' type

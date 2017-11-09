@@ -8,7 +8,8 @@ are allowed for all image types are:
 * **sky_level** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/arcsec^2
 * **sky_level_pixel** = *float_value* (default = 0.0; only one of **sky_level** and **sky_level_pixel** is allowed)  The background level of the image in ADU/pixel
 * **index_convention** = *str_value* (default = 'FITS')  The convention for what to call the lower left pixel of the image.  The standard FITS convention is to call this pixel (1,1).  However, this can be counter-intuitive to people used to C or python indexing.  So if **index_convention** is 'C' or 'python' or '0', then the image origin will be considered (0,0) instead.  (While unnecessary to specify explicitly since it is the default, the (1,1) convention may be called 'FITS', 'Fortran' or '1'.)
-* **random_seed** = *int_value* (optional)  The initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to get a seed from the system (/dev/urandom if possible, otherwise based on the time).
+* **random_seed** = *int_value* or *list* (optional)  Normally, the initial random seed value to use for the first object. Each successive object gets the next integer value in sequence. We do it this way rather than just continue the random numbers from the random number generator so that the output is deterministic even when using multiple processes to build each image. The default is to get a seed from the system (/dev/urandom if possible, otherwise based on the time).
+    * If **random_seed** is a list, then multiple random number generators will be available for each object according to the multiple seed specifications.  This is normally used to have one random number repeat with some cadence (e.g. repeat for each image in an exposure to make sure you generate the same PSFs for multiple CCDs in an exposure).  Whenever you want to use an rng other than the first one, add **rng_num** to the field and set it to the number of the rng you want to use in this list.
 * **nproc** = *int_value*  (default = 1)  Specify the number of processors to use when drawing images. If nproc <= 0, then this means to try to automatically figure out the number of cpus and use that.
 
 ## Image Types
@@ -79,7 +80,7 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
         # ... Do any special setup you need
 
         # Probably also want to do the base class setup and use that return value.
-        return super(self.__class__, self).setup(config, base, image_num, obj_num, ignore, logger)
+        return super(CustomImageBuilder, self).setup(config, base, image_num, obj_num, ignore, logger)
 
     def buildImage(self, config, base, image_num, obj_num, logger):
         """Build an Image based on the parameters in the config dict.
@@ -111,6 +112,39 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
                 base, full_image, stamps, current_vars, logger)
 
         return image, current_var
+
+    def makeTasks(self, config, base, jobs, logger):
+        """Turn a list of jobs into a list of tasks.
+
+        Each task is performed separately in multi-processing runs, so this provides a mechanism
+        to have multiple jobs depend on each other without being messed up by multi-processing.
+        E.g. you could have blends where each task consists of building several overlapping
+        galaxies (each of which would be a single job).  Perhaps the first job would include
+        a calculation to determine where all the overlapping galaxies should go, and the later
+        jobs would use the results of this calculation and just place the later galaxies in the
+        appropriate place.
+
+        Normally, though, each task is just a single job, in which case, this function is very
+        simple.
+
+        For Single, this passes the job onto the MakeStampTasks function (which in turn is
+        normally quite simple).  Most other types though probably want one job per task, for which
+        the appropriate code would be:
+
+            return [ [ (job, k) ] for k, job in enumerate(jobs) ]
+
+        @param config       The configuration dict for the image field.
+        @param base         The base configuration dict.
+        @param jobs         A list of jobs to split up into tasks.  Each job in the list is a
+                            dict of parameters that includes 'image_num' and 'obj_num'.
+        @param logger       If given, a logger object to log progress.
+
+        @returns a list of tasks
+        """
+        # If you want the simple version, you do need to override this, since the base class
+        # does something different.
+        return [ [ (job, k) ] for k, job in enumerate(jobs) ]
+
 
     def addNoise(self, image, config, base, image_num, obj_num, current_var, logger):
         """Add the sky background and the final noise to the image if it was not already done
@@ -147,35 +181,6 @@ class CustomImageBuilder(galsim.config.ImageBuilder):
         """
         # ... Determine how many objects will be built as part of this image.
         return nobj
-
-    def makeTasks(self, config, base, jobs, logger):
-        """Turn a list of jobs into a list of tasks.
-
-        Each task is performed separately in multi-processing runs, so this provides a mechanism
-        to have multiple jobs depend on each other without being messed up by multi-processing.
-        E.g. you could have blends where each task consists of building several overlapping
-        galaxies (each of which would be a single job).  Perhaps the first job would include
-        a calculation to determine where all the overlapping galaxies should go, and the later
-        jobs would use the results of this calculation and just place the later galaxies in the
-        appropriate place.
-
-        Normally, though, each task is just a single job, in which case, this function is very
-        simple.
-
-        @param config       The configuration dict for the image field.
-        @param base         The base configuration dict.
-        @param jobs         A list of jobs to split up into tasks.  Each job in the list is a
-                            dict of parameters that includes 'image_num' and 'obj_num'.
-        @param logger       If given, a logger object to log progress.
-
-        @returns a list of tasks
-        """
-        # For Single, this passes the job onto the MakeStampTasks function.
-        return galsim.config.MakeStampTasks(base, jobs, logger)
-
-        # Most other types though probably want one job per task, for which the appropriate
-        # code would be:
-        return [ [ (job, k) ] for k, job in enumerate(jobs) ]
 
 ```
 The `base` parameter is the original full configuration dict that is being used for running the
@@ -223,11 +228,10 @@ that are defined by GalSim are:
 * 'Gaussian' is the simplest kind of noise.  Just Gaussian noise across the whole image with a given sigma (or variance).
     * **sigma** = *float_value* (either **sigma** or **variance** is required)  The rms of the noise in ADU.
     * **variance** = *float_value* (either **sigma** or **variance** is required)  The variance of the noise in ADU^2.
-* 'Poisson' adds Poisson noise for the flux value in each pixel, with an optional sky background level and an optional readout gain.
+* 'Poisson' adds Poisson noise for the flux value in each pixel, with an optional sky background level.  This is the default noise if you don't specify a different noise type.
     * **sky_level** = *float_value* (default = 0.0)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and **image.sky_level** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level**.
     * **sky_level_pixel** = *float_value* (default = 0.0)  The sky level in ADU/pixel to use for the noise.  If both this and **image.sky_level_pixel** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level_pixel**.
-    * **gain** = *float_value* (default = 1.0)  The CCD gain in e-/ADU.
-* 'CCDNoise' is usually what you want, so it is the default.  It includes both Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.
+* 'CCDNoise' includes both Poisson noise for the flux value in each pixel (with an optional gain) and an optional Gaussian read noise.
     * **sky_level** = *float_value* (default = 0.0)  The sky level in ADU/arcsec^2 to use for the noise.  If both this and **image.sky_level** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level**.
     * **sky_level_pixel** = *float_value* (default = 0.0)  The sky level in ADU/pixel to use for the noise.  If both this and **image.sky_level_pixel** are provided, then they will be added together for the purpose of the noise, but the background level in the final image will just be **image.sky_level_pixel**.
     * **gain** = *float_value* (default = 1.0)  The CCD gain in e-/ADU.
@@ -373,7 +377,7 @@ class CustomWCSBuilder(galsim.config.WCSBuilder):
 
         @returns the constructed WCS object.
         """
-        # ...
+        # ... Build some kind of galsim.BaseWCS object
         return wcs
 ```
 Then, as usual, you need to register this type using
