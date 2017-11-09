@@ -16,7 +16,6 @@ This documentation is for GalSim version 1.5.
   - [Changing or adding parameters](#changing-or-adding-parameters)
   - [Splitting up a config job](#splitting-up-a-config-job)
   - [Other command line options](#other-command-line-options)
-5. [TODO List](#todo-list)
 
 
 ## Overview

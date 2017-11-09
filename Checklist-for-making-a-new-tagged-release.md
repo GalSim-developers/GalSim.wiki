@@ -11,7 +11,7 @@ Before tagging:
 * Update the `__version__` number in `_version.py` to the full M.m.r version number.
 * Update README.md, Doxyfile, wiki pages with new version number.
 * Ask Joe to update the online Doxygen documentation to correspond to the current master branch, and change the link name to reflect the new version number.
-* Check that the online Config Documentation is correct.  (If going to a new major or minor number, there should be a file for you that isn't the one linked from the main page.  Update that.)
+* Check that the online Config Documentation is correct.  (For a new major release, first copy the old docs to a new directory named for the version number.)
 * Check that the [online tutorial guide](https://github.com/GalSim-developers/GalSim/wiki/Tutorials) is not out-of-date.  
 * Finally, update any broken links in the quick reference guide and check for any other ways that it might be out of date.
 
@@ -33,4 +33,3 @@ After tagging:
 * E-mail galsim-announce list about new tagged version.
 * Put CHANGELOG stuff into HISTORY (editing it down a bit for brevity), make new blank CHANGELOG
 * If not just a bugfix revision (i.e. the version is M.m.0), then update the "default branch" in the GitHub settings page to make the front page on GitHub point to the new branch for this release.
-* Also if not a bugfix revision, then update the link to the Config Documentation and make a new file for the next version.  (This last step is easier to do on the git cloned version of the wiki rather than online.)

@@ -19,7 +19,6 @@ If you've completed some piece of code that you want to have merged into master,
 * If you updated the tutorial functionality, update the [tutorial wiki page](https://github.com/GalSim-developers/GalSim/wiki/Tutorials).
 * Make sure any new files have BSD license at the top.
 * Depending on the nature of the change, check whether updates to README and INSTALL are needed.
-* If your update has changed the available options in config, then update the Config Documentation page on the wiki.  The edit should be made to the page for the next version, not the current release version (which is the default Config Documentation page).
 
 ## Making the request
 
