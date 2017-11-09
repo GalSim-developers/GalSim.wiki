@@ -141,6 +141,7 @@ We write the images out into a multi-extension fits file.
 - cat = galsim.Catalog(file_name, dir)
 - obj = galsim.Moffat(beta, fwhm, trunc)
 - obj = galsim.DeVaucouleurs(flux, half_light_radius)
+- obj = galsim.RandomWalk(npoints, half_light_radius, flux)
 - obj = galsim.Add([list of objects])
 - obj = obj.shift(dx,dy)
 - galsim.fits.writeMulti([list of images], file_name)
@@ -149,6 +150,7 @@ We write the images out into a multi-extension fits file.
 
 - obj type : Moffat (..., trunc)
 - obj type : DeVaucouleurs (flux, half_light_radius)
+- obj type : RandomWalk (npoints, half_light_radius, flux)
 - value type : Catalog (col)
 - obj : shift
 - shift type : XY (x, y)
@@ -181,7 +183,7 @@ shape noise.  The applied shear is the same for each galaxy.
 - ccdnoise = galsim.CCDNoise(ud)
 - image *= scalar
 - bounds = galsim.BoundsI(xmin, xmax, ymin, ymax)
-- pos = bounds.center()
+- pos = bounds.center
 - pos.x, pos.y
 - sub_image = image[bounds]
 - Build a single large image, and access sub-images within it.
@@ -223,7 +225,7 @@ slider to quickly move through the different images.
 
 - real_cat = galsim.RealGalaxyCatalog(file_name, dir)
 - obj = galsim.Gaussian(fwhm, flux)
-- obj = galsim.RealGalaxy(real_cat, index)
+- obj = galsim.RealGalaxy(real_cat, index, flux)
 - obj = obj.rotate(theta)
 - obj = obj.magnify(mu)
 - image += background
@@ -310,6 +312,7 @@ processing with them.  (e.g. Run your shape measurement code on the images from 
 #### New features in the YAML file:
 
 - stamp : retry_failures
+- shear type : Eta1Eta2 (eta1, eta2)
 - image : nproc
 
 ## Demo 9
@@ -334,13 +337,14 @@ output image that could be used for testing the accuracy of shape or flux measur
 - g1,g2 = nfw.getShear(pos, z)
 - mag = nfw.getMagnification(pos, z)
 - distdev = galsim.DistDeviate(rng, function, x_min, x_max)
-- pos = bounds.trueCenter()
+- pos = bounds.true_center
 - wcs = galsim.UVFunction(ufunc, vfunc, xfunc, yfunc, origin)
 - wcs.toWorld(profile, image_pos)
 - wcs.makeSkyImage(image, sky_level)
 - image_pos = wcs.toImage(pos)
 - image.invertSelf()
 - truth_cat = galsim.OutputCatalog(names, types)
+- bounds.isDefined()
 - Make multiple output files.
 - Place galaxies at random positions on a larger image.
 - Write a bad pixel mask and a weight image as the second and third HDUs in each file.
@@ -349,11 +353,12 @@ output image that could be used for testing the accuracy of shape or flux measur
 #### New features in the YAML file:
 
 - obj type : OpticalPSF (lam, diam, ..., trefoil1, trefoil2, nstruts, strut_thick, strut_angle)
+- obj type : InclinedExponential (scale_radius, scale_h_over_r, inclination)
+- angle type : Radians
 - shear type : NFWHaloShear (redshift)
 - float type : NFWHaloMagnification (redshift)
 - float type : RandomDistribution(function, x_min, x_max)
 - input : nfw_halo (mass, conc, redshift)
-- shear type : Eta1Eta2 (eta1, eta2)
 - shear type : Sum (items)
 - image type : Scattered (size, nobjects)
 - wcs type : UVFunction (ufunc, vfunc, xfunc, yfunc, origin)
@@ -433,7 +438,7 @@ The flux and size distribution are thus realistic for an I < 23.5 magnitude limi
 - psf = galsim.InterpolatedImage(psf_filename, scale, flux)
 - tab = galsim.LookupTable(file)
 - cosmos_cat = galsim.COSMOSCatalog(file_name, dir)
-- gal = cosmos_cat.makeGalaxy(index, gal_type, noise_pad_size, rng)
+- gal = cosmos_cat.makeGalaxy(gal_type, rng, noise_pad_size)
 - ps = galsim.PowerSpectrum(..., units)
 - gal = gal.lens(g1, g2, mu)
 - image.whitenNoise(correlated_noise)
@@ -463,6 +468,7 @@ The flux and size distribution are thus realistic for an I < 23.5 magnitude limi
 - Power spectrum shears and magnifications for non-gridded positions.
 - Reading a compressed FITS image (using BZip2 compression).
 - Writing a compressed FITS image (using Rice compression).
+- Using $ as a shorthand for Eval type.
 
 ## Demo 12
 [demo12.py](https://github.com/GalSim-developers/GalSim/blob/master/examples/demo12.py)
@@ -485,7 +491,6 @@ to draw a single Sersic galaxy in the LSST filters.
 - bandpass = galsim.Bandpass(filename, wave_type)
 - bandpass2 = bandpass.truncate(relative_throughput)
 - bandpass3 = bandpass2.thin(rel_err)
-- gal = galsim.Chromatic(GSObject, SED)
 - gal = GSObject * SED
 - obj = galsim.Add([list of ChromaticObjects])
 - ChromaticObject.drawImage(bandpass)
@@ -516,6 +521,7 @@ of noise at appropriate stages.
 #### New features in the Python file:
 
 - image.quantize()
+- obj = galsim.DeltaFunction(flux)
 - galsim.wfirst.addReciprocityFailure(image)
 - galsim.wfirst.applyNonlinearity(image)
 - galsim.wfirst.applyIPC(image)
