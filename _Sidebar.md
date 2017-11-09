@@ -12,10 +12,13 @@
 
 [Tutorials](Tutorials)
 
-Config Documentation
-* [v1.5](Config-Documentation)
-* [v1.4](v1.4/Config-Documentation)
-* [v1.3](v1.3/Config-Documentation)
+[Config Documentation](Config-Docuementation)
+* [Output](Config-Output)
+* [Input](Config-Input)
+* [Image](Config-Image)
+* [Stamp](Config-Stamp)
+* [Objects](Config-Objects)
+* [Values](Config-Values)
 
 [Rowe et al, 2015](http://arxiv.org/abs/1407.7676)
 
