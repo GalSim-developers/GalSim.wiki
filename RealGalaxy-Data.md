@@ -9,8 +9,4 @@ This modelling requires external data for the galaxy images and PSF models, whic
 
 near the bottom, under "Other Data Files".  The tar ball for the I<23.5 sample ([COSMOS_23.5_training_sample.tar.gz](http://great3.jb.man.ac.uk/leaderboard/data/public/COSMOS_23.5_training_sample.tar.gz)) is roughly 4 GB and contains catalogs and images with a README.  The tar ball for the I<25.2 sample ([COSMOS_25.2_training_sample.tar.gz](http://great3.jb.man.ac.uk/leaderboard/data/public/COSMOS_25.2_training_sample.tar.gz)) is of similar size and format.  As of GalSim v1.3, GalSim comes with a script galsim_download_cosmos that downloads the I<23.5 sample.  GalSim v1.4 will be updated to work with both samples, with the I<25.2 sample being the default but with keyword arguments to choose between the two.
 
-* For GalSim version 0.5 and earlier, a set of ∼26 000 real galaxy images (for galaxies with I<22.5), with original PSFs, can be downloaded from the following Public Dropbox folder:
-
-### https://www.dropbox.com/sh/ns2yh4q00trqs5r/JypUX8qwLw
-
-Once you are at the Dropbox folder, download (1) the catalog file, (2) the 27 `real_galaxy_images` files, and (3) the 27 `real_galaxy_PSF_images` files.  All files in the dropbox can be downloaded at once by clicking the `Download` box at the top right corner.  (Clicking on individual files will not download the correct file.)
+* The HST postage stamp data from [this paper](http://adsabs.harvard.edu/abs/2017arXiv171000885M), which includes studies of the impact of blending on shear estimation in HSC, was released as part of the HSC survey's second incremental data release.  The sample is larger than the above, goes to the depth of COSMOS, and does not have nearby objects masked.  The links to download it and the instructions on its use are [here](https://hsc-release.mtk.nao.ac.jp/doc/index.php/weak-lensing-simulation-catalog-pdr1/).
