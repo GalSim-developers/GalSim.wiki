@@ -1,3 +1,5 @@
+[New Installation FAQ for pip/setup.py]
+
 1. General questions, and basic SCons usage
     - [How do I "make clean" using SCons?](#how-do-i-make-clean-using-scons)
     - [How do I control the number of parallel jobs SCons uses?](#how-do-i-control-the-number-of-parallel-jobs-scons-uses)
