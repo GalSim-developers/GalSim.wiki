@@ -1,4 +1,4 @@
-[New Installation FAQ for pip/setup.py]
+This page covers questions about installing GalSim with SCons.  For questions about installing with pip or setup.py, go [here](https://github.com/GalSim-developers/GalSim/wiki/Installation-FAQ-for-pip-setup.py).
 
 1. General questions, and basic SCons usage
     - [How do I "make clean" using SCons?](#how-do-i-make-clean-using-scons)
