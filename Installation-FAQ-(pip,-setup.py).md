@@ -10,7 +10,7 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 4. Installing with conda
 
-5. Importing galsim after installation
+5. [Importing galsim after installation](#importerror-cannot-import-name-_galsim)
     - `ImportError: cannot import name '_galsim'`
 
 
