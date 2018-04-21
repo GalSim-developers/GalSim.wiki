@@ -14,17 +14,17 @@ Sorry this page is so spare currently.  This is a new installation process, so w
     - [`ImportError: cannot import name '_galsim'`](#importerror-cannot-import-name-_galsim)
 
 
-## Dependencies
+## 1. Dependencies
 
-## Installing with pip
+## 2. Installing with pip
 
-## Installing with setup.py
+## 3. Installing with setup.py
 
-## Installing with conda
+## 4. Installing with conda
 
-## Importing galsim after installation
+## 5. Importing galsim after installation
 
-### `ImportError: cannot import name '_galsim'`
+#### `ImportError: cannot import name '_galsim'`
 
 ##### This error can happen if you try to `import galsim` in the GalSim repository directory.  Python tries to import the `galsim` directory that it finds there, rather than the (correct) installed one.  Try changing to a different directory and running Python from there.
 
