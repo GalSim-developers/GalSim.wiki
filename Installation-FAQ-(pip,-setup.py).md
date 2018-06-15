@@ -13,6 +13,8 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 3. Installing with setup.py
 
+    - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython3.6m)
+
 4. Installing with conda
 
 5. Importing galsim after installation
@@ -93,6 +95,27 @@ There may be a different solution to fix the underlying problem with the SSL cer
 
 ----
 ## 3. Installing with setup.py
+
+#### `ld: cannot find -lpython3.6m`
+
+Bryan Gillis [reported](https://github.com/GalSim-developers/GalSim/issues/971) the following error when trying to build GalSim: (The error actually happened when compiling the dependency, LSSTDESC/Coord, but the error is unrelated to the module being compiled.)
+
+```
+gcc -pthread -Wno-unused-result -Wsign-compare -DDYNAMIC_ANNOTATIONS_ENABLED=1 -DNDEBUG -O2 -g -pipe -Wall -Wp,-D_FORTIFY_SOURCE=2 -fexceptions -fstack-protector-strong --param=ssp-buffer-size=4 -grecord-gcc-switches -m64 -mtune=generic -D_GNU_SOURCE -fPIC -fwrapv -fPIC -Iinclude -I/cvmfs/euclid-dev.in2p3.fr/CentOS7/EDEN-2.0/usr/include/python3.6m -c src/Angle.cpp -o build/temp.linux-x86_64-3.6/src/Angle.o
+    g++ -pthread -shared -Wl,-z,relro build/temp.linux-x86_64-3.6/src/Angle.o -L/usr/lib64 -lpython3.6m -o build/lib.linux-x86_64-3.6/coord/_coord.cpython-36m-x86_64-linux-gnu.so
+    /usr/bin/ld: cannot find -lpython3.6m
+    collect2: error: ld returned 1 exit status
+    error: command 'g++' failed with exit status 1
+```
+
+The problem was that the library `libpython3.6m.so` was not in his `LIBRARY_PATH`.  The directory with this library needs to be in both `LIBRARY_PATH` and `LD_LIBRARY_PATH`.  The former is where the linker looks at build time, and the latter is where the system looks at run time.  So you need to have both of these system variables set properly.
+
+The solution is to make sure both of the following are set properly, usually in your .bash_profile.  In his case, this looked like:
+```
+export LIBRARY_PATH=$LIBARY_PATH:/cvmfs/euclid-dev.in2p3.fr/CentOS7/EDEN-2.0/usr/lib64/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/cvmfs/euclid-dev.in2p3.fr/CentOS7/EDEN-2.0/usr/lib64/
+```
+Obviously, you should replace the directory name abouve with wherever your system has the `libpython*.so` library file.
 
 ----
 ## 4. Installing with conda
