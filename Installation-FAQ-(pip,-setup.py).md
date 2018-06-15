@@ -13,7 +13,7 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 3. Installing with setup.py
 
-    - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython3.6m)
+    - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython36m)
 
 4. Installing with conda
 
