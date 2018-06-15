@@ -6,7 +6,7 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 2. Installing with pip
 
-    - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version-38)
+    - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version--38)
 
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
 
