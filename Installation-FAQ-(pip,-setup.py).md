@@ -17,6 +17,8 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 5. Importing galsim after installation
     - [`ImportError: cannot import name '_galsim'`](#importerror-cannot-import-name-_galsim)
+
+    - [`ImportError: [...]/site-packages/galsim/_galsim.so: undefined symbol`](#importerror-site-packagesgalsim_galsimso-undefined-symbol)
 ----
 ----
 
