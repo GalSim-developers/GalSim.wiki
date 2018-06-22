@@ -117,6 +117,10 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/cvmfs/euclid-dev.in2p3.fr/CentOS7/EDEN-
 ```
 Obviously, you should replace the directory name abouve with wherever your system has the `libpython*.so` library file.
 
+#### `ccache: error: Failed to create temporary file [...] Permission denied`
+
+I'm not sure why this happens occasionally.  But rerunning `python setup.py install` worked, so I think this is just something that can intermittently happen with `ccache`.  Possibly some kind of race condition with multiple compilations trying to write the same file name maybe?  Not sure how to fix it.
+
 ----
 ## 4. Installing with conda
 
