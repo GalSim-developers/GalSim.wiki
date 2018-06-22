@@ -155,3 +155,46 @@ ImportError: /global/project/projectdirs/des/maccrann/py3/lib/python3.6/site-pac
 He found that deleting the files in this directory and doing a clean install fixed it.
 
 Sometimes, especially when switching from a SCons-based installation to a pip or setup.py installation, not all of the previous version's files are correctly removed or updated, so manual deleting may be required.  Further updates should work fine if you keep using the same installation method.
+
+#### `ImportError: dlopen([...]/site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found: __ZN6galsim11invertImageISt7complexIdEEEvNS_9ImageViewIT_EE`
+
+This is a slight modification of the above error.  Here, you probably have the right _galsim.so file, but it linked to the wrong libgalsim.so (or libgalsim.dylib on Mac).
+
+Most likely, you still have a libgalsim library installed somewhere in your LIBRARY_PATH, probably from an old SCons installation, and the linker found that before the newly built libgalsim library.
+
+If you installed directly with setup.py, rather than letting pip do it for you, you can check what _galsim.so is linking to using `ldd` (on Unix) or `otool -L` (on Mac):
+```
+$ otool -L build/*/galsim/_galsim.cpython-36m-darwin.so 
+build/lib.macosx-10.7-x86_64-3.6/galsim/_galsim.cpython-36m-darwin.so:
+	/sw/lib/libgalsim.2.0.dylib (compatibility version 2.0.0, current version 2.0.0)
+	/sw/lib/libfftw3.3.dylib (compatibility version 7.0.0, current version 7.2.0)
+	@rpath/libstdc++.6.dylib (compatibility version 7.0.0, current version 7.19.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1213.0.0)
+	/Users/Mike/anaconda3/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 1.0.0)
+```
+The above is an example of an erroneous build.  The `libgalsim` line should not be there, since we now statically link all the C++ code into the `_galsim.so` library.
+
+The solution is to delete the file in the above location (`/Users/Mike/lib/libgalsim.2.0.dylib` in the above case), remove the GalSim/build directory, and rerun `python setup.py install`.
+
+If you used pip to install, it might still have linked to this wrong library.  To force pip to reinstall, you can do
+```
+pip uninstall galsim  [possibly multiple times to make sure all versions are removed]
+pip install galsim
+```
+That should then rebuild and hopefully link properly.
+
+In the above example, after I removed the file `/sw/lib/libgalsim.2.0.dylib`, the output of `otool` is:
+```
+$ otool -L build/*/galsim/_galsim.cpython-36m-darwin.so 
+build/lib.macosx-10.7-x86_64-3.6/galsim/_galsim.cpython-36m-darwin.so:
+	/sw/lib/libfftw3.3.dylib (compatibility version 7.0.0, current version 7.2.0)
+	@rpath/libstdc++.6.dylib (compatibility version 7.0.0, current version 7.19.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1213.0.0)
+	/Users/Mike/anaconda3/lib/libgcc_s.1.dylib (compatibility version 1.0.0, current version 1.0.0)
+```
+
+#### `Segmentation faults when running scripts using galsim`
+
+Obviously, there are many possibilities here, but so far the main reason seems to be similar to the above ImportError problem.  There may be some incompatibility between the `_galsim` library and the back-end `libgalsim` library.  It may be that `import galsim` doesn't notice the incompatibility, but when the code tries to do something that uses the back-end C++ code, there is an incompatibility and you get a segmentation fault.
+
+The solution is the same.  Delete the old, now invalid libgalsim library, and rebuild GalSim.
