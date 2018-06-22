@@ -15,6 +15,8 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
     - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython36m)
 
+    - [`ccache: error: Failed to create temporary file [...] Permission denied`](#ccache-error-failed-to-create-temporary-file--permission-denied
+
 4. Installing with conda
 
 5. Importing galsim after installation
