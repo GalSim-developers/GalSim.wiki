@@ -121,7 +121,7 @@ Obviously, you should replace the directory name abouve with wherever your syste
 
 #### `ccache: error: Failed to create temporary file [...] Permission denied`
 
-I'm not sure why this happens occasionally.  But rerunning `python setup.py install` worked, so I think this is just something that can intermittently happen with `ccache`.  Possibly some kind of race condition with multiple compilations trying to write the same file name maybe?  Not sure how to fix it.
+If you build with sudo and then later build without sudo, this can happen.  The easiest resolution is probably to `sudo rm -r ~/.ccache` to blow away the current cache (with sudo) and start over.
 
 ----
 ## 4. Installing with conda
