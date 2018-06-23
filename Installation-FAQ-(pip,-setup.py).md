@@ -20,9 +20,7 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 4. Installing with conda
 
 5. Importing galsim after installation
-    - [`ImportError: cannot import name '_galsim'`](#importerror-cannot-import-name-_galsim)
-
-    - [`ImportError: [...]/site-packages/galsim/_galsim.so: undefined symbol`](#importerror-site-packagesgalsim_galsimso-undefined-symbol)
+    - [`ImportError` when importing galsim](#importerror-when-importing-galsim)
 ----
 ----
 
@@ -129,17 +127,43 @@ If you build with sudo and then later build without sudo, this can happen.  The 
 ----
 ## 5. Importing galsim after installation
 
-#### `ImportError: cannot import name '_galsim'`
+#### `ImportError: cannot import name '_galsim'` when importing galsim
 
-a) This error can happen if you try to `import galsim` in the GalSim repository directory.  Python tries to import the `galsim` directory that it finds there, rather than the (correct) installed one.  Try changing to a different directory and running Python from there.
+a) Are you doing `import galsim` in the GalSim source directory?
 
-b) Sometimes you can end up with multiple GalSim versions installed on your machine, and python can get confused about which one is the right one to use.  Especially if you have switched among the pip, SCons, and setup.py installation methods.  Try deleting any old versions of GalSim on your system and trying again.
+If so, you might see something like the following:
+```
+>>> import galsim
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/Users/Mike/GalSim/galsim/__init__.py", line 96, in <module>
+    from .position import Position, PositionI, PositionD
+  File "/Users/Mike/GalSim/galsim/position.py", line 22, in <module>
+    from . import _galsim
+ImportError: cannot import name '_galsim'
+```
+Python looks in the current directory first when importing something.  So in this case, it sees the `galsim` directory and tries to import that rather than from the installed location.  But the build process doesn't build the `_galsim.so` library there.  (It's in a subdirectory of the `build` directory.)  So you get this error.
 
-Note: If you aren't sure which GalSim installation python is trying to import, you can use the `imp` module.  `imp.find_module('galsim')` returns a tuple whose second element is the directory location of `galsim` that `import galsim` will try to import.
+The solution is to change to a different directory and running Python from there.
 
-#### `ImportError: [...]/site-packages/galsim/_galsim.so: undefined symbol`
+b) It may be finding the wrong installation of galsim.
 
-a) This probably means that the `_galsim.so` file that is installed is not the current version, and a clean installation will likely fix the problem.
+Sometimes you can end up with multiple GalSim versions installed on your machine, and python can get confused about which one is the right one to use.  Especially if you have switched among the pip, SCons, and setup.py installation methods.
+
+Normally you can check which version of something in imported by checking e.g. `galsim.__file__`.  But if it
+cannot import, this method doesn't work.  Instead, you need to do the following:
+```
+>>> import imp
+>>> imp.find_module('galsim')
+(None, '/Users/Mike/anaconda3/lib/python3.6/site-packages/galsim', ('', '', 5))
+```
+That second item in the tuple is the location that it is trying to import from when you do `import galsim`.  If that doesn't match the location that you think galsim is installed, then try deleting that installation and trying again.
+
+One easy way to make sure you only have one version of galsim installed is to do `pip uninstall galsim` repeatedly until it says there is no version of galsim installed.  Then reinstall it once.
+
+#### `ImportError: undefined symbol` when importing or using galsim.
+
+a) This is another possible error if you have multiple versions of galsim installed and it is finding the wrong one at run time.  
 
 E.g. Niall MacCrann reported the following error:
 ```
@@ -156,16 +180,30 @@ He found that deleting the files in this directory and doing a clean install fix
 
 Sometimes, especially when switching from a SCons-based installation to a pip or setup.py installation, not all of the previous version's files are correctly removed or updated, so manual deleting may be required.  Further updates should work fine if you keep using the same installation method.
 
-#### `ImportError: dlopen([...]/site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found: __ZN6galsim11invertImageISt7complexIdEEEvNS_9ImageViewIT_EE`
+b) Another possibility is that the `_galsim.so` file is correct, but it is linked to the wrong `libgalsim.so` library.  
 
-This is a slight modification of the above error.  Here, you probably have the right _galsim.so file, but it linked to the wrong libgalsim.so (or libgalsim.dylib on Mac).
-
-Most likely, you still have a libgalsim library installed somewhere in your LIBRARY_PATH, probably from an old SCons installation, and the linker found that before the newly built libgalsim library.
-
-If you installed directly with setup.py, rather than letting pip do it for you, you can check what _galsim.so is linking to using `ldd` (on Unix) or `otool -L` (on Mac):
+E.g. the following error:
 ```
-$ otool -L build/*/galsim/_galsim.cpython-36m-darwin.so 
-build/lib.macosx-10.7-x86_64-3.6/galsim/_galsim.cpython-36m-darwin.so:
+>>> import galsim
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/__init__.py", line 96, in <module>
+    from .position import Position, PositionI, PositionD
+  File "/Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/position.py", line 22, in <module>
+    from . import _galsim
+ImportError: dlopen(/Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found: __ZN6galsim11invertImageISt7complexIdEEEvNS_9ImageViewIT_EE
+  Referenced from: /Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so
+  Expected in: flat namespace
+ in /Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so
+>>> 
+```
+
+This probably means that there is some libgalsim.so file in your LIBRARY_PATH, which was found at compile time, probably from an older SCons installation procedure.  If setup.py finds that at link time, it can link to that older library, rather than the `libgalsim.a` library that it just compiled.
+
+The way to check is to use either `ldd` (on Unix) or `otool -L` (on Mac) to check what external libraries `_galsim.so` is linking to:
+```
+$ otool -L /Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so
+/Users/Mike/anaconda3/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so:
 	/sw/lib/libgalsim.2.0.dylib (compatibility version 2.0.0, current version 2.0.0)
 	/sw/lib/libfftw3.3.dylib (compatibility version 7.0.0, current version 7.2.0)
 	@rpath/libstdc++.6.dylib (compatibility version 7.0.0, current version 7.19.0)
