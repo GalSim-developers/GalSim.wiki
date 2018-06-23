@@ -220,7 +220,7 @@ The solution is to delete the file in the above location (`/Users/Mike/lib/libga
 If you used pip to install, it might still have linked to this wrong library.  To force pip to reinstall, you can do
 ```
 pip uninstall galsim  [possibly multiple times to make sure all versions are removed]
-pip install galsim
+pip --no-cache-dir install galsim
 ```
 That should then rebuild and hopefully link properly.
 
