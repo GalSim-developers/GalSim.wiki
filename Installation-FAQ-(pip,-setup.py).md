@@ -7,14 +7,12 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 2. Installing with pip
 
     - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version--38)
-
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
 
 
 3. Installing with setup.py
 
     - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython36m)
-
     - [`ccache: error: Failed to create temporary file [...] Permission denied`](#ccache-error-failed-to-create-temporary-file--permission-denied)
 
 4. Installing with conda
