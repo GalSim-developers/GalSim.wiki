@@ -20,7 +20,10 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 4. Installing with conda
 
 5. Importing galsim after installation
-    - [`ImportError` when importing galsim](#importerror-when-importing-galsim)
+    - [`ImportError: cannot import name '_galsim'` when importing galsim](#importerror-cannot-import-name-_galsim-when-importing-galsim)
+    - [`ImportError: undefined symbol` when importing or using galsim.](#importerror-undefined-symbol-when-importing-or-using-galsim)
+    - [`Segmentation faults when running scripts using galsim`](#segmentation-faults-when-running-scripts-using-galsim)
+
 ----
 ----
 
