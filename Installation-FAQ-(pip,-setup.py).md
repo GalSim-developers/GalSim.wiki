@@ -4,9 +4,10 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 1. Dependencies
 
+    - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version--38)
+
 2. Installing with pip
 
-    - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version--38)
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
 
 
@@ -27,9 +28,6 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 ## 1. Dependencies
 
-----
-## 2. Installing with pip
-
 #### `Installation requires setuptools version >= 38.`
 
 When running `pip install galsim`, you may get the message:
@@ -48,6 +46,10 @@ When running `pip install galsim`, you may get the message:
 ```
 
 The suggestion to run `pip install -U setuptools` is normally effective to get this working.
+
+----
+## 2. Installing with pip
+
 
 #### `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`
 
