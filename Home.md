@@ -28,7 +28,7 @@ Finally, please feel free to ask questions at [Stack Overflow](http://stackoverf
 
 #### [Developer Information](https://github.com/GalSim-developers/GalSim/wiki/Developer-Information)
 
-#### [Doxygen documentation of version 1.5](http://galsim-developers.github.io/GalSim/)
+#### [Doxygen documentation of version 2.0](http://galsim-developers.github.io/GalSim/)
 
 <!----  (This is pretty out of date now, and largely irrelevant at this point.)
 #### [Code Build Matrix](http://great3.pbworks.com/w/page/53305390/Code%20Build%20Matrix) -- all the systems on which the code is regularly (or semi-regularly) tested.
