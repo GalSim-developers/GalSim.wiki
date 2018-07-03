@@ -12,7 +12,7 @@
 
 [Tutorials](Tutorials)
 
-[Config Documentation](Config-Docuementation)
+[Config Documentation](Config-Documentation)
 * [Output](Config-Output)
 * [Input](Config-Input)
 * [Image](Config-Image)
