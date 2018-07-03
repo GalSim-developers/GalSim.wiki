@@ -11,7 +11,7 @@ dict and runs this through the config parsing module in GalSim.  For complicated
 we generally recommend using config files such as these, since they tend to be more quickly
 readable than the Python scripts, which makes it easy to see how to modify them to effect
 some desired change in the simulation.  For more information about running the `galsim`
-executable, see the main [Config Documentation page](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation-v1.4#the-galsim-executable)
+executable, see the main [Config Documentation page](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation#the-galsim-executable)
 
 Both versions of each demo produce identical output files.  Internally, this serves as a useful
 unit test of the config parsing code.  But it also serves as a kind of implicit documentation
