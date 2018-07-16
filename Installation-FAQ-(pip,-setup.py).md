@@ -18,6 +18,10 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
 4. Installing with conda
 
+    - [`Setup script exited with error: SandboxViolation`](#setup-script-exited-with-error-sandboxviolation)
+    - [`error: Could not find PyBind11`](#error-could-not-find-pybind11)
+    - [`ImportError: dlopen(.../site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found`](#importerror-dlopensite-packagesgalsim_galsimcpython-36m-darwinso-2-symbol-not-found)
+
 5. Importing galsim after installation
     - [`ImportError: cannot import name '_galsim'` when importing galsim](#importerror-cannot-import-name-_galsim-when-importing-galsim)
     - [`ImportError: undefined symbol` when importing or using galsim.](#importerror-undefined-symbol-when-importing-or-using-galsim)
