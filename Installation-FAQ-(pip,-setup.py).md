@@ -127,6 +127,105 @@ If you build with sudo and then later build without sudo, this can happen.  The 
 ----
 ## 4. Installing with conda
 
+#### `Setup script exited with error: SandboxViolation`
+
+David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978) the following problem using `pip install galsim` with Anaconda Python:
+```
+Collecting galsim
+  Downloading https://files.pythonhosted.org/packages/96/a1/4da265850d10f13b0aa99fa20db13a5ee81865fb8e07e7544fd69a3d0c5a/GalSim-2.0.2.tar.gz (36.8MB)
+    100% |████████████████████████████████| 36.8MB 737kB/s
+  Missing build time requirements in pyproject.toml for galsim from https://files.pythonhosted.org/packages/96/a1/4da265850d10f13b0aa99fa20db13a5ee81865fb8e07e7544fd69a3d0c5a/GalSim-2.0.2.tar.gz#sha256=659ba3d3b0c4fe2b77361822ce89ee1ed6a454fe1a8ed14f7a3e752b52304996: 'wheel'.
+  This version of pip does not implement PEP 517 so it cannot build a wheel without 'setuptools' and 'wheel'.
+  Installing build dependencies ... done
+    Complete output from command python setup.py egg_info:
+    warning: no files found matching 'eigency/*.pyd'
+    warning: no previously-included files found matching 'eigency/*.cpp'
+    warning: no previously-included files matching 'CMakeLists.txt' found under directory 'eigency/eigen_3.2.8/Eigen'
+
+...snip...
+
+    distutils.errors.DistutilsError: Setup script exited with error: SandboxViolation: mkdir('/private/var/var', 511) {}
+
+    The package setup script has attempted to modify files on your system
+    that are not within the EasyInstall build area, and has been aborted.
+
+    This package cannot be safely installed by EasyInstall, and may not
+    support alternate installation locations even if you run its setup
+    script by hand.  Please inform the package's author and the EasyInstall
+    maintainers to find out if a fix or workaround is available.
+
+    Using setuptools version 40.0.0
+    Python version =  3.6.2 |Continuum Analytics, Inc.| (default, Jul 20 2017, 13:14:59)
+    [GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.57)]
+    Adding eigency to build_dep
+    GalSim version is 2.0.2
+```
+
+This seems to be an error either in eigency or setuptools wherein eigency tries to write some temporary files in the normal place (e.g. either `/tmp` or `/private/var`), and setuptools doesn't allow it.
+
+This might not be conda-specific, but with conda there is a particularly easy workaround:
+```
+conda install eigen
+```
+to use its Eigen distribution rather than relying on eigency.  Then run `pip install galsim` again.
+
+
+#### `error: Could not find PyBind11`
+
+David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978#issuecomment-405234851) the following problem using `pip install galsim` with Anaconda Python:
+```
+Installing build dependencies ... done
+    Complete output from command python setup.py egg_info:
+    Using setuptools version 40.0.0
+    Python version =  3.6.2 |Continuum Analytics, Inc.| (default, Jul 20 2017, 13:14:59)
+    [GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.57)]
+    GalSim version is 2.0.2
+    running egg_info
+    creating pip-egg-info/GalSim.egg-info
+    writing pip-egg-info/GalSim.egg-info/PKG-INFO
+    writing dependency_links to pip-egg-info/GalSim.egg-info/dependency_links.txt
+    writing entry points to pip-egg-info/GalSim.egg-info/entry_points.txt
+    writing requirements to pip-egg-info/GalSim.egg-info/requires.txt
+    writing top-level names to pip-egg-info/GalSim.egg-info/top_level.txt
+    writing manifest file 'pip-egg-info/GalSim.egg-info/SOURCES.txt'
+    error: Could not find PyBind11
+    Include directory for fftw3 is  /usr/local/include
+    PyBind11 is version  2.2.3
+    Looking for pybind11 header files:
+       /Users/david/.local/include/python3.6m  (no)
+       /Users/david/anaconda3/envs/desi/include/python3.6m  (no)
+    Could not find pybind11 header files.
+    They should have been in one of the following two locations:
+        /Users/david/.local/include/python3.6m
+        /Users/david/anaconda3/envs/desi/include/python3.6m
+```
+
+I'm not sure why `pybind11` doesn't report its own location properly sometimes when installed with pip in a conda distribution.  However, using the conda-forge installation instead usually seems to work:
+```
+conda install -c conda-forge pybind11
+``
+Then repeat `pip install galsim`
+
+#### `ImportError: dlopen(.../site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found`
+
+David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978#issuecomment-405236614) the following problem importing galsim after installing with `pip install galsim` with Anaconda Python:
+```
+ImportError: dlopen(/Users/david/anaconda3/envs/desi/lib/python3.6/site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found: __ZN3tmv14BandMatrixViewINSt3__17complexIdEELi0EE13conjugateSelfEv
+  Referenced from: /usr/local/lib/libgalsim.1.3.dylib
+  Expected in: /usr/local/lib/libtmv_symband.0.dylib
+ in /usr/local/lib/libgalsim.1.3.dylib
+```
+
+This can happen when you have previously installed GalSim 1.x with the old SCons installation and are now installing GalSim 2.x with pip or setup.py.  If the old GalSim libraries are in your LIBRARY_PATH, then they can sometimes be linked rather than the new 2.0 library.  
+
+The easiest solution is to manually remove these obsolete libraries and reinstall.  E.g.
+```
+sudo rm /usr/local/lib/libgalsim*
+pip uninstall galsim
+pip install --no-cache-dir galsim
+```
+Note the `--no-cache-dir` option to make sure that pip actually rebuilds everything rather than just reusing the previous library with the bad linkage.
+
 ----
 ## 5. Importing galsim after installation
 
