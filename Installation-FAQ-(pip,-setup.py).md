@@ -203,7 +203,7 @@ Installing build dependencies ... done
 I'm not sure why `pybind11` doesn't report its own location properly sometimes when installed with pip in a conda distribution.  However, using the conda-forge installation instead usually seems to work:
 ```
 conda install -c conda-forge pybind11
-``
+```
 Then repeat `pip install galsim`
 
 #### `ImportError: dlopen(.../site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found`
