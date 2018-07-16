@@ -2,7 +2,7 @@
 
 [Installation Instructions](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md)
 
-[Installation FAQ](https://github.com/GalSim-developers/GalSim/wiki/Installation-FAQ-(SCons))
+[Installation FAQ](https://github.com/GalSim-developers/GalSim/wiki/Installation-FAQ-(pip,-setup.py))
 
 [RealGalaxy Data Download Page](RealGalaxy%20Data)
 
