@@ -10,7 +10,6 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
 
-
 3. Installing with setup.py
 
     - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython36m)
@@ -127,6 +126,18 @@ Obviously, you should replace the directory name abouve with wherever your syste
 #### `ccache: error: Failed to create temporary file [...] Permission denied`
 
 If you build with sudo and then later build without sudo, this can happen.  The easiest resolution is probably to `sudo rm -r ~/.ccache` to blow away the current cache (with sudo) and start over.
+
+#### `python setup.py install` doesn't supersede older GalSim installation
+
+Erin Sheldon reported that after installing GalSim with `python setup.py install`, the installed file is an `.egg` directory rather than a flat `galsim` directory.  This is normally not a problem, but if you previously installed GalSim with `pip`, it installs a wheel, which does include the flat `galsim` directory and a `.dist-info` file.
+
+The problem is that `import galsim` will favor the wheel installation over the newer egg installation.  This kind of thing is why many people gripe about egg installations and why the newer wheel installation is gaining favor.  However, I haven't been able to figure out how to make `python setup.py install` install either a wheel or the older `distutils`-style egg installation with a flat directory and an `.egg-info` file.
+
+The two workarounds for this issue are:
+
+a. Delete all older galsim installations before using `python setup.py install`.  The easiest way to do so is to run `pip uninstall galsim` repeatedly until it says that galsim is not installed.
+
+b. Use `pip install .` to install galsim rather than `python setup.py install`.  This will install a wheel, which will properly supersede previous versions.  The downside is that this takes a bit longer to run than running `setup.py install`, since it makes sure to resolve all dependencies each time, which during development is just wasted cycles.
 
 ----
 ## 4. Installing with conda
