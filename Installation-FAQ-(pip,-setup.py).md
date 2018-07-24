@@ -4,7 +4,7 @@ To star, see the installation instructions [here](https://github.com/GalSim-deve
 
 1. Dependencies
 
-    - [`Installation requires setuptools version >= 38.`](#instalation-requires-setuptools-version--38)
+    - [`Installation requires setuptools version >= 38.`](#installation-requires-setuptools-version--38)
 
 2. Installing with pip
 
