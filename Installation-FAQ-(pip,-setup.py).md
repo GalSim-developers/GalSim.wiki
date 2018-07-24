@@ -9,6 +9,7 @@ Sorry this page is so spare currently.  This is a new installation process, so w
 2. Installing with pip
 
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
+    - [`No matching distribution found for eigency>=1.77`, but eigency is installed.](#no-matching-distribution-found-for-eigency177-but-eigency-is-installed)
 
 3. Installing with setup.py
 
@@ -100,7 +101,7 @@ The result is that pip cannot automatically install the dependencies for you.  S
 
 There may be a different solution to fix the underlying problem with the SSL certificate, but manual installation of the dependencies worked, so I didn't investigate further.
 
-#### No matching distribution found for eigency>=1.77, but eigency is installed.
+#### `No matching distribution found for eigency>=1.77`, but eigency is installed.
 
 It seems that pip sometimes cannot see the locations where the dependencies are hosted.  With `pip install galsim`, this may result in the error:
 ```
