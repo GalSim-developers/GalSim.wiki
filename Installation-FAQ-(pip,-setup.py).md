@@ -100,6 +100,34 @@ The result is that pip cannot automatically install the dependencies for you.  S
 
 There may be a different solution to fix the underlying problem with the SSL certificate, but manual installation of the dependencies worked, so I didn't investigate further.
 
+#### No matching distribution found for eigency>=1.77, but eigency is installed.
+
+It seems that pip sometimes cannot see the locations where the dependencies are hosted.  With `pip install galsim`, this may result in the error:
+```
+Could not find a version that satisfies the requirement eigency>=1.77 (from versions: )
+No matching distribution found for eigency>=1.77
+```
+Getting more information with `pip install -v galsim` shows many lines like
+```
+  Analyzing links from page https://pypi.org/simple/setuptools/
+    Skipping link https://files.pythonhosted.org/packages/77/38/90cae8fd99c5dc402d25930e1c91f5fcf6de5c8e982fd152a5a061e3df56/setuptools-0.6b1-py2.3.egg#sha256=ae0a6ec6090a92d08fe7f3dbf9f1b2ce889bce2a3d7724b62322a29b92cf93f0 (from https://pypi.org/simple/setuptools/); unsupported archive format: .egg
+    Skipping link https://files.pythonhosted.org/packages/1f/ab/1ed6131b5112d1d47cb89e1cbea08f783f0ed49d6fc795ed2ff63f84d20c/setuptools-0.6b1-py2.4.egg#sha256=377ff1ce6d8e24842fbc5f7fdf1c64875f7fe9a1c4db9e7b7479cbce1377da86 (from https://pypi.org/simple/setuptools/); unsupported archive format: .egg
+
+[... snip ...]
+
+    Skipping link https://files.pythonhosted.org/packages/bc/bf/030ed2136c49a7753a9cc11be7454e16de1977f23ce1cff5fe5427579c2e/eigency-1.76.tar.gz#sha256=b5008d8b502d0ecdafbc6c288a98c24d098e594e3cb06a260fe070accf40a148 (from https://pypi.org/simple/eigency/); No sources permitted for eigency
+    Skipping link https://files.pythonhosted.org/packages/fb/6e/bc4359fbfb0bb0b588ec328251b0d0836bdd7c0a4c568959ea06df023e18/eigency-1.77.tar.gz#sha256=13cf96e00020fd900aa5f8905036488afd27c89212bfc07b60ac5412073ea7d7 (from https://pypi.org/simple/eigency/); No sources permitted for eigency
+  Could not find a version that satisfies the requirement eigency>=1.77 (from versions: )
+Cleaning up...
+  Removing source in /private/var/folders/h8/0h3_h20d4jdg8pk8fzwxmr380000gn/T/pip-req-build-3y5anoty
+No matching distribution found for eigency>=1.77
+```
+The solution that seems to work is to upgrade to pip version 18+:
+```
+pip install -U pip
+```
+and try again.
+
 ----
 ## 3. Installing with setup.py
 
