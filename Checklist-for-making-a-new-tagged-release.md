@@ -28,6 +28,7 @@ where M,m are major/minor version numbers, and r is the revision.  So, the tag i
 After tagging:
 * After a new major or minor version (i.e. not just a bugfix revision), update the version number in `galsim/_version.py` to M.(m+1) (with no revision number).
 * Ask Mike to get it on fink.
+* Ask Mike to upload to pypi.
 * Ask Dustin to get it on homebrew.
 * Ask Rachel to update macports Portfiles.
 * E-mail galsim-announce list about new tagged version.
