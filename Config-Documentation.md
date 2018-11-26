@@ -1,4 +1,4 @@
-This documentation is for GalSim version 2.0.
+This documentation is for the GalSim 2.x release line.  (Features that are new in some version will be indicated as such.)
 
 1. [Overview](#overview)
 2. [Top Level Fields](#top-level-fields)
