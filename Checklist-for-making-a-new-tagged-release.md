@@ -1,11 +1,11 @@
 Before tagging:
 * Ask GalSim-developers to all check compilation, unit tests, and demos one last time; fix any issues that arise.  
 * On each machine/system/configuration being tested, check the following:
- * scons tests
- * run_all_tests in GalSim/tests directory
- * check_yaml in GalSim/examples directory
- * check_json in GalSim/examples directory
- * check_des in GalSim/examples directory
+    * scons tests
+    * run_all_tests in GalSim/tests directory
+    * check_yaml in GalSim/examples directory
+    * check_json in GalSim/examples directory
+    * check_des in GalSim/examples directory
 * Check the status of [Travis CI builds](https://travis-ci.org/GalSim-developers/GalSim/builds).
 * Rachel to check that `check_json` doesn't have issues with demos being out of date, and/or update it and docstrings accordingly.
 * Update the `__version__` number in `_version.py` to the full M.m.r version number.
@@ -28,12 +28,12 @@ where M,m are major/minor version numbers, and r is the revision.  So, the tag i
 After tagging:
 * After a new major or minor version (i.e. not just a bugfix revision), update the version number in `galsim/_version.py` to M.(m+1) (with no revision number).
 * Upload to pypi:
- * `python setup.py install`
- * `rm -r GalSim.egg-info`
- * `python setup.py sdist`
- * `tar tfz dist/GalSim-M.m.r.tar.gz` Look it over to make sure it has what we want.
- * `python setup.py sdist upload`
- * From another computer, `pip install -U galsim`
+    * `python setup.py install`
+    * `rm -r GalSim.egg-info`
+    * `python setup.py sdist`
+    * `tar tfz dist/GalSim-M.m.r.tar.gz` Look it over to make sure it has what we want.
+    * `python setup.py sdist upload`
+    * From another computer, `pip install -U galsim`
 * Ask Mike to get it on fink.
 * Ask Dustin to get it on homebrew.
 * Ask Rachel to update macports Portfiles.
