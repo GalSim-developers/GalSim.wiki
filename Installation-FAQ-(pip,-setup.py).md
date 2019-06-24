@@ -171,7 +171,7 @@ b. Use `pip install .` to install galsim rather than `python setup.py install`. 
 
 #### `Setup script exited with error: SandboxViolation`
 
-David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978) the following problem using `pip install galsim` with Anaconda Python:
+David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978) the following problem using `pip install galsim` with Anaconda Python (See also [#1035](https://github.com/GalSim-developers/GalSim/issues/1035)):
 ```
 Collecting galsim
   Downloading https://files.pythonhosted.org/packages/96/a1/4da265850d10f13b0aa99fa20db13a5ee81865fb8e07e7544fd69a3d0c5a/GalSim-2.0.2.tar.gz (36.8MB)
