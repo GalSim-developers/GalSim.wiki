@@ -10,6 +10,7 @@ To star, see the installation instructions [here](https://github.com/GalSim-deve
 
     - [`[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`](#ssl-certificate_verify_failed-certificate-verify-failed)
     - [`No matching distribution found for eigency>=1.77`, but eigency is installed.](#no-matching-distribution-found-for-eigency177-but-eigency-is-installed)
+    - [`Setup script exited with error: SandboxViolation`](#setup-script-exited-with-error-sandboxviolation)
 
 3. Installing with setup.py
 
@@ -19,7 +20,6 @@ To star, see the installation instructions [here](https://github.com/GalSim-deve
 
 4. Installing with conda
 
-    - [`Setup script exited with error: SandboxViolation`](#setup-script-exited-with-error-sandboxviolation)
     - [`error: Could not find PyBind11`](#error-could-not-find-pybind11)
     - [`ImportError: dlopen(.../site-packages/galsim/_galsim.cpython-36m-darwin.so, 2): Symbol not found`](#importerror-dlopensite-packagesgalsim_galsimcpython-36m-darwinso-2-symbol-not-found)
 
@@ -169,9 +169,6 @@ a. Delete all older galsim installations before using `python setup.py install`.
 
 b. Use `pip install .` to install galsim rather than `python setup.py install`.  This will install a wheel, which will properly supersede previous versions.  The downside is that this takes a bit longer to run than running `setup.py install`, since it makes sure to resolve all dependencies each time, which during development is just wasted cycles.
 
-----
-## 4. Installing with conda
-
 #### `Setup script exited with error: SandboxViolation`
 
 David Kirkby [reported](https://github.com/GalSim-developers/GalSim/issues/978) the following problem using `pip install galsim` with Anaconda Python:
@@ -208,12 +205,23 @@ Collecting galsim
 
 This seems to be an error either in eigency or setuptools wherein eigency tries to write some temporary files in the normal place (e.g. either `/tmp` or `/private/var`), and setuptools doesn't allow it.
 
-This might not be conda-specific, but with conda there is a particularly easy workaround:
+One solution is to install eigen separately first.  E.g. if you have conda, then you can do
 ```
 conda install eigen
 ```
 to use its Eigen distribution rather than relying on eigency.  Then run `pip install galsim` again.
 
+Another solution is to use pip to install the dependencies separately before trying to install GalSim.  For instance, if you have the GalSim repository cloned, then you can do
+```
+pip install -r requirements.txt
+```
+or just install eigency, since that's the problematic one:
+```
+pip install rmjarvis.eigency>=1.77.1
+```
+
+----
+## 4. Installing with conda
 
 #### `error: Could not find PyBind11`
 
