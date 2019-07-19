@@ -17,6 +17,8 @@ To star, see the installation instructions [here](https://github.com/GalSim-deve
     - [`ld: cannot find -lpython3.6m`](#ld-cannot-find--lpython36m)
     - [`ccache: error: Failed to create temporary file [...] Permission denied`](#ccache-error-failed-to-create-temporary-file--permission-denied)
     - [`python setup.py install` doesn't supersede older GalSim installation](#python-setuppy-install-doesnt-supersede-older-galsim-installation)
+    - [`fatal error: 'cmath' file not found`](#fatal-error-cmath-file-not-found)
+    - [`setup script exited with error SandboxViolation`](#setup-script-exited-with-error-sandboxviolation)
 
 4. Installing with conda
 
@@ -168,6 +170,23 @@ The two workarounds for this issue are:
 a. Delete all older galsim installations before using `python setup.py install`.  The easiest way to do so is to run `pip uninstall galsim` repeatedly until it says that galsim is not installed.
 
 b. Use `pip install .` to install galsim rather than `python setup.py install`.  This will install a wheel, which will properly supersede previous versions.  The downside is that this takes a bit longer to run than running `setup.py install`, since it makes sure to resolve all dependencies each time, which during development is just wasted cycles.
+
+#### `fatal error: 'cmath' file not found`
+
+Installing with `setup.py python install` on Mac OS Mojave (10.14) may lead to the error:
+
+```
+warning: include path for stdlibc++ headers not found; pass '-std=libc++' on the command line to use the libc++ standard library instead [-Wstdlibcxx-not-found]
+... fatal error: 'cmath' file not found
+```
+
+This appears to be a problem with the default MACOSX_DEPLOYMENT_TARGET environment variable on Mac OS Mojave (10.14).  The solution is to execute
+
+`export MACOSX_DEPLOYMENT_TARGET=10.9` 
+
+before executing setup.py.
+
+(You may wish to add this to your .bashrc or equivalent shell startup script). 
 
 #### `Setup script exited with error: SandboxViolation`
 
