@@ -25,8 +25,7 @@ This page covers questions about installing GalSim with SCons.  For questions ab
     - [What should I do for an error "iomanip(64): error: expected an expression"?](#what-should-i-do-for-an-error-iomanip64-error-expected-an-expression)
     - [What should I do about "Undefined symbols for architecture x86_64:" errors?](#what-should-i-do-about-undefined-symbols-for-architecture-x86_64-errors)
     - [What should I do about "no newline at end of file" errors?](#what-should-i-do-about-no-newline-at-end-of-file-errors)
-    - [What should I do about "friend declaration specifying a default argument must be a definition" errors?]
-(#what-should-i-do-about-friend-declaration-specifying-a-default-argument-must-be-a-definition-errors)
+    - [What should I do about "friend declaration specifying a default argument must be a definition" errors?](#what-should-i-do-about-friend-declaration-specifying-a-default-argument-must-be-a-definition-errors)
 3. Runtime and testing errors
     - [What should I do if "scons tests" crashes without finishing?](#what-should-i-do-if-scons-tests-crashes-without-finishing)
     - [What should I do if "scons tests" gives errors about wrong architecture?](#what-should-i-do-if-scons-tests-gives-errors-about-wrong-architecture)
