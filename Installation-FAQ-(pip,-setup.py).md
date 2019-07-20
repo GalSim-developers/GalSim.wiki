@@ -1,6 +1,6 @@
 This page covers questions about installing GalSim with pip or setup.py.  For questions about installing with SCons, go [here](https://github.com/GalSim-developers/GalSim/wiki/Installation-FAQ-(SCons)).
 
-To star, see the installation instructions [here](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md).  If your problem is not yet listed on this FAQ, feel free to post an [issue](https://github.com/GalSim-developers/GalSim/issues).
+To start, see the installation instructions [here](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md).  If your problem is not yet listed on this FAQ, feel free to post an [issue](https://github.com/GalSim-developers/GalSim/issues).
 
 1. Dependencies
 
