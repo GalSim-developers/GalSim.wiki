@@ -9,10 +9,11 @@ Welcome to the GalSim Wiki!
 
 ## GalSim Documentation and User Guides
 
+#### [Sphinx documentation of version 2.1](http://galsim-developers.github.io/GalSim/) (still in development)
+
 #### [Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
 #### [Tutorials](https://github.com/GalSim-developers/GalSim/wiki/Tutorials)
 #### [Config Documentation](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation)
-#### [Doxygen documentation of version 2.0](http://galsim-developers.github.io/GalSim/)
 
 #### [Rowe et al, 2015](http://arxiv.org/abs/1407.7676) includes details of the algorithms and code validation
 #### [WFIRST module diagrams](https://github.com/GalSim-developers/GalSim/wiki/GalSim-WFIRST-module-diagrams)
