@@ -1,6 +1,6 @@
 [Home](https://github.com/GalSim-developers/GalSim/wiki/)
 
-[Installation Instructions](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.md)
+[Installation Instructions](https://github.com/GalSim-developers/GalSim/blob/master/INSTALL.rst)
 
 [Installation FAQ](https://github.com/GalSim-developers/GalSim/wiki/Installation-FAQ-(pip,-setup.py))
 
