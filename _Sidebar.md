@@ -22,7 +22,7 @@
 
 [Rowe et al, 2015](http://arxiv.org/abs/1407.7676)
 
-[WFIRST module diagrams](GalSim-WFIRST-module-diagrams)
+[Roman module diagrams](GalSim-Roman-module-diagrams)
 
 [Developer Information](Developer-Information)
 
