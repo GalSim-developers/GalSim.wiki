@@ -8,8 +8,6 @@
 
 [Building GalSim with the LSST stack](Building-GalSim-with-the-LSST-stack)
 
-[Quick Reference Guide](https://github.com/GalSim-developers/GalSim/blob/master/doc/GalSim_Quick_Reference.pdf?raw=true)
-
 [Tutorials](Tutorials)
 
 [Config Documentation](Config-Documentation)
@@ -26,7 +24,7 @@
 
 [Developer Information](Developer-Information)
 
-[Doxygen documentation of version 1.5](http://galsim-developers.github.io/GalSim/)
+[Documentation of version 2.2](http://galsim-developers.github.io/GalSim/)
 
 [Checklist for making a pull request](Checklist-for-making-a-pull-request)
 
