@@ -34,6 +34,15 @@ cd GalSim/examples
 
 4. Try out your own favorite script that uses GalSim to make sure things still seem to work correctly.
 
+5. Look through the v2.3 docs for errors, misspellings, etc.
+
+From the GalSim repo clone main directory:
+```
+git clone -b v2.3.0-rc.1 git@github.com:GalSim-developers/GalSim.git
+open GalSim/docs/_build/html/index.html
+```
+That's for a Mac. On other systems, the command may be different. Or just point your browser to that file location.
+
 ----
 
 If you have any problems, please let us know in any of the following ways (whichever is most convenient for you):
