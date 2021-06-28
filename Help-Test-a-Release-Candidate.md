@@ -34,7 +34,7 @@ cd GalSim/examples
 ./check_yaml
 ```
 
-Note: Demo 13 now requires having the two COSMOS catalogs downloaded, so if you don't the above will fail with a message saying to download it.  We generally recommend installing into some directory in your home page, rather than use the default (which will install into the GalSim installation directory).  E.g. I use the following:
+Note: Demo 13 now requires having the two COSMOS catalogs downloaded, so if you haven't done that, the above will fail with a message saying to download them.  We generally recommend installing into some directory in your home page, rather than use the default (which will install into the GalSim installation directory).  E.g. I use the following:
 ```
 galsim_download_cosmos -s 23.5 -d ~/share
 galsim_download_cosmos -s 25.2 -d ~/share
