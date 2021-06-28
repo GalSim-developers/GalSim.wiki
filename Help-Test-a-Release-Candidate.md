@@ -16,6 +16,10 @@ pip install git+https://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=
 ```
 
 2. Try running the unit tests:
+
+This will require completion of step 1.  Also you will need some additional packages given here: 
+https://github.com/GalSim-developers/GalSim/blob/releases/2.3/test_requirements.txt.
+
 ```
 git clone -b v2.3.0-rc.1 git@github.com:GalSim-developers/GalSim.git
 cd tests
