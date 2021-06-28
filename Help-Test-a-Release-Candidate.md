@@ -47,6 +47,7 @@ That's for a Mac. On other systems, the command may be different. Or just point 
 
 If you have any problems, please let us know in any of the following ways (whichever is most convenient for you):
 
+* Reply on the Slack thread where I solicited help for testing the release candidate
+* Slack direct message (e.g. in DES or LSST or Roman Slack workspaces) @mjarvis
 * Email michael [at] jarvis.net
-* Slack direct message (e.g. in DES or LSST or Roman Slack workspaces) @mjarvis or post on the thread about the GalSim release candidate.
 * Open an issue at https://github.com/GalSim-developers/GalSim/issues/new
