@@ -10,7 +10,7 @@ Here are a few things you can do:
 ```
 pip install -e git://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim
 ```
- or
+or
 ```
 pip install git+https://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim
 ```
