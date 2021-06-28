@@ -34,6 +34,13 @@ cd GalSim/examples
 ./check_yaml
 ```
 
+Note: Demo 13 now requires having the two COSMOS catalogs downloaded, so if you don't the above will fail with a message saying to download it.  We generally recommend installing into some directory in your home page, rather than use the default (which will install into the GalSim installation directory).  E.g. I use the following:
+```
+galsim_download_cosmos -s 23.5 -d ~/share
+galsim_download_cosmos -s 25.2 -d ~/share
+```
+After reinstalling GalSim, you will need to rerun those commands, but that will just involve updating a symlink, not re-downloading anything.
+
 4. Try out your own favorite script that uses GalSim to make sure things still seem to work correctly.
 
 5. Look through the v2.3 docs for errors, misspellings, etc.
