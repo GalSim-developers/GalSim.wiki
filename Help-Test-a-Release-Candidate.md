@@ -9,7 +9,7 @@ Here are a few things you can do:
 1. Try pip installing it:
 
 ```
-pip install -e git://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim.2.3.0-rc.1
+pip install -e git://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim
 ```
 
 2. Try running the unit tests:
