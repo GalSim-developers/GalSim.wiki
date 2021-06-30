@@ -1,4 +1,4 @@
-## Current Release Candidate: v2.3.0-rc.1
+## Current Release Candidate: v2.3.0-rc.2
 
 If you are interested in helping us test a release candidate before a full release, thank you!  It's very helpful to have people try out the installation and execution on a variety of systems to track down any problems that the developers' systems and the CI systems didn't catch.  Especially if you have an unusual python distro or an unusual C++ compiler, we would very much like to hear of any build problems that may turn up, which we may not have seen yet.
 
@@ -8,11 +8,11 @@ Here are a few things you can do:
 
 1. Try pip installing it:
 ```
-pip install -e git://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim
+pip install -e git://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.2#egg=galsim
 ```
 or
 ```
-pip install git+https://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.1#egg=galsim
+pip install git+https://github.com/GalSim-developers/GalSim.git@v2.3.0-rc.2#egg=galsim
 ```
 
 2. Try running the unit tests:
@@ -21,7 +21,7 @@ This will require completion of step 1.  Also you will need some additional pack
 https://github.com/GalSim-developers/GalSim/blob/releases/2.3/test_requirements.txt.
 
 ```
-git clone -b v2.3.0-rc.1 git@github.com:GalSim-developers/GalSim.git
+git clone -b v2.3.0-rc.2 git@github.com:GalSim-developers/GalSim.git
 cd tests
 pytest
 ```
@@ -33,7 +33,7 @@ nosetests
 3. Try running the demo scripts:
 
 ```
-git clone -b v2.3.0-rc.1 git@github.com:GalSim-developers/GalSim.git
+git clone -b v2.3.0-rc.2 git@github.com:GalSim-developers/GalSim.git
 cd GalSim/examples
 ./check_yaml
 ```
@@ -51,7 +51,7 @@ After reinstalling GalSim, you will need to rerun those commands, but that will 
 
 From the GalSim repo clone main directory:
 ```
-git clone -b v2.3.0-rc.1 git@github.com:GalSim-developers/GalSim.git
+git clone -b v2.3.0-rc.2 git@github.com:GalSim-developers/GalSim.git
 open GalSim/docs/_build/html/index.html
 ```
 That's for a Mac. On other systems, the command may be different. Or just point your browser to that file location.
