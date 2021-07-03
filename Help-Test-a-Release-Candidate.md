@@ -1,4 +1,4 @@
-## Current Release Candidate: v2.3.0-rc.2
+## Current Release Candidate: None currently.
 
 If you are interested in helping us test a release candidate before a full release, thank you!  It's very helpful to have people try out the installation and execution on a variety of systems to track down any problems that the developers' systems and the CI systems didn't catch.  Especially if you have an unusual python distro or an unusual C++ compiler, we would very much like to hear of any build problems that may turn up, which we may not have seen yet.
 
